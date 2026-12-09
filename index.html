@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -154,20 +155,9 @@
               <i data-lucide="share" class="w-3.5 h-3.5 text-orange-400"></i>
               <span>Share</span>
             </button>
-            <button id="btn-header-more" type="button" class="glass hover:bg-white/15 w-9 h-9 rounded-full text-zinc-200 flex items-center justify-center" title="More actions">
-              <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+            <button id="btn-trip-settings" type="button" class="glass hover:bg-white/15 w-9 h-9 rounded-full text-zinc-200 flex items-center justify-center" title="Trip Settings">
+              <i data-lucide="settings" class="w-4 h-4"></i>
             </button>
-            <div id="header-more-menu" class="hidden absolute right-0 top-11 w-44 rounded-2xl bg-zinc-900/95 backdrop-blur-xl border border-white/15 shadow-2xl p-1.5 z-40 space-y-1">
-              <button id="btn-export-json" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-200 hover:bg-white/10 flex items-center gap-2.5">
-                <i data-lucide="download" class="w-3.5 h-3.5 text-teal-300"></i><span>Export JSON</span>
-              </button>
-              <button id="btn-print" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-200 hover:bg-white/10 flex items-center gap-2.5">
-                <i data-lucide="printer" class="w-3.5 h-3.5 text-zinc-300"></i><span>Print / PDF</span>
-              </button>
-              <button id="btn-reset-prompt" type="button" class="edit-only w-full text-left px-3 py-2 rounded-xl text-xs text-rose-400 hover:bg-rose-500/15 flex items-center gap-2.5">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Reset Trip</span>
-              </button>
-            </div>
           </div>
         </div>
         <div class="mt-3">
@@ -176,68 +166,6 @@
             <p id="header-trip-dates" class="text-xs text-zinc-300/85 mt-0.5">Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults</p>
           </button>
         </div>
-      </div>
-
-      <!-- Prominent Obsidian & Coral Trip Budget Overview Card with Bottom Expandable Breakdown -->
-      <div class="personal-budget-el budget-glass rounded-2xl overflow-hidden">
-        <div class="p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-400">
-              <i data-lucide="wallet" class="w-4 h-4"></i>
-              <span>Trip Budget Overview (US$)</span>
-            </div>
-            <span id="kpi-pct-label" class="text-xs font-bold text-teal-300 bg-teal-500/15 border border-teal-500/30 px-2.5 py-0.5 rounded-full">76% used</span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
-            <div>
-              <div class="text-[11px] text-zinc-400 mb-0.5">Total Budget (tap to edit)</div>
-              <div class="inline-flex items-baseline gap-0.5 border-b border-orange-500/40 pb-0.5">
-                <span class="text-xl sm:text-2xl font-bold text-white">$</span>
-                <input id="input-total-budget" type="number" inputmode="decimal" min="0" step="50" class="w-24 bg-transparent text-xl sm:text-2xl font-bold text-white focus:outline-none" />
-              </div>
-            </div>
-            <div>
-              <div class="text-[11px] text-zinc-400">Committed + Spent</div>
-              <div id="kpi-total-spent" class="text-lg sm:text-xl font-bold text-white mt-0.5">$2,654</div>
-            </div>
-            <div>
-              <div class="text-[11px] text-zinc-400">Remaining Balance</div>
-              <div id="kpi-balance" class="text-lg sm:text-xl font-bold text-teal-300 mt-0.5">$846</div>
-            </div>
-            <div>
-              <div class="text-[11px] text-zinc-400">To Book · Hotels Avg</div>
-              <div class="text-sm font-semibold text-zinc-200 mt-0.5">
-                <span id="kpi-remaining" class="text-orange-300">$2,654</span> · <span id="kpi-hotels-avg" class="text-amber-300">$64/n</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-1">
-            <div class="w-full bg-zinc-900/90 rounded-full h-2.5 overflow-hidden border border-white/10">
-              <div id="kpi-balance-bar" class="bg-gradient-to-r from-orange-500 to-teal-400 h-2.5 rounded-full transition-all" style="width: 76%"></div>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-zinc-400">
-              <span id="kpi-spent-sub">$2,654 bookings + $0 spent</span>
-              <span id="alloc-summary-badge" class="text-zinc-300">Allocated: $3,450</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Expandable Category Breakdown Panel (expands directly below budget card) -->
-        <div id="budget-breakdown-panel" class="hidden border-t border-white/10 bg-zinc-950/60 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-zinc-200">Category Budget Allocations (US$)</span>
-            <span class="text-[11px] text-zinc-400">Tap any cap to adjust</span>
-          </div>
-          <div id="allocations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-        </div>
-
-        <!-- Bottom Breakdown Toggle Bar with Downward Arrow -->
-        <button id="btn-toggle-breakdown" type="button" class="no-print w-full py-2 px-4 bg-white/[0.04] hover:bg-white/[0.08] border-t border-white/10 text-xs font-semibold text-zinc-300 hover:text-white flex items-center justify-center gap-1.5 transition">
-          <span id="breakdown-btn-label">View Breakdown</span>
-          <i id="breakdown-arrow" data-lucide="chevron-down" class="w-4 h-4 text-orange-400 transition-transform duration-200"></i>
-        </button>
       </div>
 
       <!-- Compatibility KPI ids -->
@@ -251,25 +179,24 @@
 
     <!-- TAB 1: ITINERARY (DAY PICKER + RESPONSIVE CALENDAR + CATEGORY ICON CARDS + STAR RATINGS) -->
     <section id="tab-itinerary" class="space-y-4">
-      <div class="flex items-center justify-between gap-2 no-print">
-        <div class="inline-flex glass p-1 rounded-xl">
-          <button id="btn-view-day" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-gradient-to-r from-orange-500 to-rose-500 text-white">Day Picker</button>
-          <button id="btn-view-cal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-zinc-300 hover:text-white inline-flex items-center gap-1">
-            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-            <span>Calendar</span>
-          </button>
+      <!-- Frozen Sticky Itinerary Header: View Switcher + Edit Dates + Horizontal Day Picker -->
+      <div id="sticky-day-header" class="sticky top-0 z-20 -mx-3.5 px-3.5 sm:-mx-6 sm:px-6 py-2.5 bg-zinc-950/92 backdrop-blur-xl border-b border-white/10 space-y-2">
+        <div class="flex items-center justify-between gap-2 no-print">
+          <div class="inline-flex glass p-1 rounded-xl">
+            <button id="btn-view-day" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-gradient-to-r from-orange-500 to-rose-500 text-white">Day Picker</button>
+            <button id="btn-view-cal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-zinc-300 hover:text-white inline-flex items-center gap-1">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              <span>Calendar</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-zinc-400 edit-only hidden sm:inline">Tap any field to edit · Rate food/bars 1–5 ★</span>
+            <button id="btn-edit-trip-dates" type="button" class="edit-only glass hover:bg-white/15 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-200 inline-flex items-center gap-1.5 transition">
+              <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-orange-400"></i>
+              <span>Edit Dates</span>
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] text-zinc-400 edit-only hidden sm:inline">Tap any field to edit · Rate food/bars 1–5 ★</span>
-          <button id="btn-edit-trip-dates" type="button" class="edit-only glass hover:bg-white/15 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-200 inline-flex items-center gap-1.5 transition">
-            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-orange-400"></i>
-            <span>Edit Dates</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Sticky Day Picker Pills Only (sticks when scrolling down, unsticks at top) -->
-      <div id="sticky-day-header" class="sticky top-0 z-20 -mx-3.5 px-3.5 sm:-mx-6 sm:px-6 py-2 bg-zinc-950/88 backdrop-blur-xl border-b border-white/10">
         <div id="day-picker" class="flex items-center gap-2 overflow-x-auto no-scrollbar no-print"></div>
       </div>
 
@@ -288,19 +215,15 @@
     <!-- TAB 2: BOOKINGS -->
     <section id="tab-bookings" class="hidden space-y-4">
       <div class="glass rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-white">Flights, Hotels &amp; Ferries</h2>
-            <p class="text-[11px] text-zinc-400">Tap any price or status to update. Max hotel cap: <strong class="text-orange-300">$100/n</strong>.</p>
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-white">Saved Bookmarks</h2>
+            <p class="text-[11px] text-zinc-400">Flights, hotels, ferries &amp; saved places.</p>
           </div>
-          <div class="flex items-center gap-2 no-print edit-only">
-            <label class="text-[11px] text-zinc-400 flex items-center gap-1">
-              <span>Cap $:</span>
-              <input id="input-hotel-cap" type="number" inputmode="decimal" min="20" max="500" class="w-16 px-2 py-1.5 text-base sm:text-sm bg-zinc-900 border border-white/15 rounded-xl text-white" />
-            </label>
-            <button id="btn-add-booking" type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold min-h-[40px]">
+          <div class="flex items-center gap-2 shrink-0 no-print edit-only">
+            <button id="btn-add-booking" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold min-h-[40px] shadow-lg shadow-orange-500/20">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Add</span>
+              <span>Add Bookmark</span>
             </button>
           </div>
         </div>
@@ -310,6 +233,66 @@
 
     <!-- TAB 3: EXPENSES & FX (INCLUDES HOTELS & FLIGHTS + LOCAL CURRENCY AUTO-USD) -->
     <section id="tab-expenses" class="hidden space-y-4">
+      <!-- Clean Expenses-Only Budget Overview + Analytics Launcher -->
+      <div class="personal-budget-el budget-glass rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-400">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+              <span>Trip Budget (US$)</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="kpi-pct-label" class="whitespace-nowrap text-xs font-bold text-teal-300 bg-teal-500/15 border border-teal-500/30 px-2.5 py-0.5 rounded-full">76% used</span>
+              <button id="btn-open-analytics" type="button" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition" title="Open Trip Analytics">
+                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-orange-400"></i>
+                <span>Analytics</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 items-end">
+            <div>
+              <div class="text-[11px] text-zinc-400 mb-0.5">Budget</div>
+              <div class="inline-flex items-baseline gap-0.5 border-b border-orange-500/40 pb-0.5">
+                <span class="text-lg sm:text-2xl font-bold text-white">$</span>
+                <input id="input-total-budget" type="number" inputmode="decimal" min="0" step="50" class="w-20 sm:w-24 bg-transparent text-lg sm:text-2xl font-bold text-white focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-400">Used</div>
+              <div id="kpi-total-spent" class="text-lg sm:text-2xl font-bold text-white mt-0.5">$2,654</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-zinc-400">Left</div>
+              <div id="kpi-balance" class="text-lg sm:text-2xl font-bold text-teal-300 mt-0.5">$846</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="w-full bg-zinc-900/90 rounded-full h-2.5 overflow-hidden border border-white/10">
+              <div id="kpi-balance-bar" class="bg-gradient-to-r from-orange-500 to-teal-400 h-2.5 rounded-full transition-all" style="width: 76%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-zinc-400">
+              <span id="kpi-spent-sub">$2,654 bookings + $0 spent</span>
+              <span id="alloc-summary-badge" class="hidden"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="budget-breakdown-panel" class="hidden border-t border-white/10 bg-zinc-950/60 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-zinc-200">Category Budget Caps (US$)</span>
+            <span class="text-[11px] text-zinc-400">Tap any cap to adjust</span>
+          </div>
+          <div id="allocations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <button id="btn-toggle-breakdown" type="button" class="no-print w-full py-2 px-4 bg-white/[0.04] hover:bg-white/[0.08] border-t border-white/10 text-xs font-semibold text-zinc-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <span id="breakdown-btn-label">View Breakdown</span>
+          <i id="breakdown-arrow" data-lucide="chevron-down" class="w-4 h-4 text-orange-400 transition-transform duration-200"></i>
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="glass rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -397,35 +380,53 @@
 
     <!-- TAB 4: ANALYTICS -->
     <section id="tab-analytics" class="hidden space-y-4">
-      <!-- Top KPIs: Pre-Trip Bookings vs. Live On-Trip Spend -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-back-to-expenses" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-200 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-orange-400"></i>
+          <span>Expenses</span>
+        </button>
+        <h2 class="text-sm sm:text-base font-bold text-white">Trip Analytics</h2>
+        <span class="w-16"></span>
+      </div>
+
+      <!-- Top 4 Key Numbers -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="glass rounded-2xl p-3.5">
-          <div class="text-[11px] text-zinc-400">Pre-Trip Bookings</div>
+          <div class="text-[11px] text-zinc-400">Bookings</div>
           <div id="ana-book-total" class="text-lg sm:text-2xl font-bold text-white mt-0.5">$0</div>
           <div id="ana-book-sub" class="text-[11px] text-zinc-400 mt-0.5">Booked $0 · To Book $0</div>
         </div>
         <div class="glass rounded-2xl p-3.5">
-          <div class="text-[11px] text-zinc-400">On-Trip Daily Spend</div>
+          <div class="text-[11px] text-zinc-400">On-Trip Spend</div>
           <div id="ana-exp-total" class="text-lg sm:text-2xl font-bold text-orange-400 mt-0.5">$0</div>
           <div id="ana-exp-count" class="text-[11px] text-zinc-400 mt-0.5">0 txns · $0/day</div>
         </div>
         <div class="glass rounded-2xl p-3.5">
-          <div class="text-[11px] text-zinc-400">Daily Allowance Left</div>
+          <div class="text-[11px] text-zinc-400">Daily Allowance</div>
           <div id="ana-daily-left" class="text-lg sm:text-2xl font-bold text-teal-300 mt-0.5">$0/day</div>
           <div id="ana-daily-sub" class="text-[11px] text-zinc-400 mt-0.5">13 trip days</div>
         </div>
         <div class="glass rounded-2xl p-3.5">
-          <div class="text-[11px] text-zinc-400">Total Budget Used</div>
-          <div id="ana-budget-pct" class="text-lg sm:text-2xl font-bold text-emerald-400 mt-0.5">0%</div>
-          <div id="ana-budget-note" class="text-[11px] text-zinc-400 mt-0.5">$0 left</div>
+          <div class="text-[11px] text-zinc-400">Budget Left</div>
+          <div id="ana-budget-pct" class="text-lg sm:text-2xl font-bold text-emerald-400 mt-0.5">$0</div>
+          <div id="ana-budget-note" class="text-[11px] text-zinc-400 mt-0.5">0% used</div>
         </div>
+      </div>
+
+      <!-- Where Your Money Goes (Readable Horizontal Bars) -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-bold text-white">Where Your Money Goes</h3>
+          <span id="ana-money-total" class="text-[11px] text-zinc-400">$0 total</span>
+        </div>
+        <div id="ana-category-bars" class="space-y-3"></div>
       </div>
 
       <!-- Planning Readiness + Payment & Currency Mix -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         <div class="glass rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs sm:text-sm font-bold text-white">Pre-Trip &amp; Itinerary Readiness</h3>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Trip Readiness</h3>
             <span id="ana-book-pct-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300">0% Booked</span>
           </div>
           <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
@@ -437,7 +438,7 @@
 
         <div class="glass rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs sm:text-sm font-bold text-white">On-Trip Cash vs. Card &amp; Currencies</h3>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Cash vs. Card &amp; Currencies</h3>
             <span id="ana-top-cat-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-300">Top: —</span>
           </div>
           <div class="space-y-1.5">
@@ -456,33 +457,10 @@
       <!-- Spend by Trip Leg -->
       <div class="glass rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-bold text-white">Spend by Trip Leg (Logged vs. Planned)</h3>
-          <span class="text-[11px] text-zinc-400">Excludes pre-trip flights &amp; hotels</span>
+          <h3 class="text-xs sm:text-sm font-bold text-white">Spend by Trip Leg</h3>
+          <span class="text-[11px] text-zinc-400">Logged vs. planned</span>
         </div>
         <div id="ana-legs-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-      </div>
-
-      <!-- Charts -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="glass rounded-2xl p-4">
-          <h3 class="text-xs sm:text-sm font-bold text-white mb-3">Allocated vs. Actual (US$)</h3>
-          <div class="relative h-64">
-            <canvas id="chart-budget-vs-actual"></canvas>
-          </div>
-        </div>
-        <div class="glass rounded-2xl p-4">
-          <h3 class="text-xs sm:text-sm font-bold text-white mb-3">Total Trip Breakdown (US$)</h3>
-          <div class="relative h-64">
-            <canvas id="chart-spend-pie"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass rounded-2xl p-4">
-        <h3 class="text-xs sm:text-sm font-bold text-white mb-3">Daily Logged Spend vs. Planned Itinerary (US$)</h3>
-        <div class="relative h-64">
-          <canvas id="chart-daily-trend"></canvas>
-        </div>
       </div>
     </section>
 
@@ -493,7 +471,11 @@
           <button id="btn-sub-tasks" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-gradient-to-r from-orange-500 to-rose-500 text-white">Book-Ahead Tasks</button>
           <button id="btn-sub-shopping" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-zinc-300 hover:text-white inline-flex items-center gap-1.5">
             <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-pink-400"></i>
-            <span>Shopping List</span>
+            <span>Shopping</span>
+          </button>
+          <button id="btn-sub-docs" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-zinc-300 hover:text-white inline-flex items-center gap-1.5">
+            <i data-lucide="folder" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span>Trip Docs</span>
           </button>
         </div>
       </div>
@@ -540,6 +522,30 @@
         </form>
         <ul id="shopping-list" class="divide-y divide-white/5"></ul>
       </div>
+
+      <div id="subtab-docs" class="hidden glass rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="folder-open" class="w-4 h-4 text-teal-400"></i>
+              <span>Trip Docs</span>
+            </h2>
+            <p class="text-[11px] text-zinc-400">Keep passports, IDs, visas, e-tickets &amp; booking vouchers handy.</p>
+          </div>
+          <button id="btn-add-doc" type="button" class="edit-only no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold min-h-[40px]">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Upload Doc</span>
+          </button>
+        </div>
+        <div id="docs-filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-doc-filter="all" class="doc-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/20 border border-teal-500/40 text-teal-300 shrink-0 inline-flex items-center gap-1.5"><i data-lucide="folder" class="w-3 h-3"></i>All</button>
+          <button type="button" data-doc-filter="Passport / ID" class="doc-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 shrink-0 inline-flex items-center gap-1.5"><i data-lucide="folder" class="w-3 h-3 text-sky-400"></i>Passport / ID</button>
+          <button type="button" data-doc-filter="Visa" class="doc-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 shrink-0 inline-flex items-center gap-1.5"><i data-lucide="folder" class="w-3 h-3 text-amber-400"></i>Visa</button>
+          <button type="button" data-doc-filter="Booking" class="doc-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 shrink-0 inline-flex items-center gap-1.5"><i data-lucide="folder" class="w-3 h-3 text-emerald-400"></i>Bookings</button>
+          <button type="button" data-doc-filter="Other" class="doc-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 shrink-0 inline-flex items-center gap-1.5"><i data-lucide="folder" class="w-3 h-3 text-zinc-400"></i>Other</button>
+        </div>
+        <div id="docs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
     </section>
   </div>
 
@@ -550,22 +556,18 @@
 
   <!-- Sticky iOS Bottom Navigation Bar -->
   <nav id="bottom-nav" class="hidden fixed bottom-0 inset-x-0 glass-strong z-40 no-print pb-[env(safe-area-inset-bottom)]" aria-label="Bottom Navigation">
-    <div class="max-w-5xl mx-auto grid grid-cols-5 px-1 py-1.5">
+    <div class="max-w-5xl mx-auto grid grid-cols-4 px-1 py-1.5">
       <button type="button" data-tab="itinerary" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold text-orange-400 min-h-[44px]">
         <i data-lucide="calendar-days" class="w-5 h-5"></i>
         <span>Itinerary</span>
       </button>
       <button type="button" data-tab="bookings" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium text-zinc-400 min-h-[44px]">
-        <i data-lucide="wallet" class="w-5 h-5"></i>
-        <span>Bookings</span>
+        <i data-lucide="bookmark" class="w-5 h-5"></i>
+        <span>Bookmark</span>
       </button>
       <button type="button" data-tab="expenses" class="tab-btn personal-budget-el flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium text-zinc-400 min-h-[44px]">
         <i data-lucide="receipt" class="w-5 h-5"></i>
         <span>Expenses</span>
-      </button>
-      <button type="button" data-tab="analytics" class="tab-btn personal-budget-el flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium text-zinc-400 min-h-[44px]">
-        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-        <span>Analytics</span>
       </button>
       <button type="button" data-tab="checklist" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium text-zinc-400 min-h-[44px]">
         <i data-lucide="check-square" class="w-5 h-5"></i>
@@ -629,10 +631,6 @@
           <input id="home-cover-file" type="file" accept="image/*" class="hidden" />
 
           <div class="space-y-3">
-            <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Route</label>
-              <input id="nt-route" type="text" placeholder="MLE → NRT → KIX" class="w-full bg-transparent text-base font-semibold text-white placeholder-zinc-500 focus:outline-none" />
-            </div>
             <div class="grid grid-cols-2 gap-3">
               <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
                 <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Budget ($)</label>
@@ -650,6 +648,160 @@
   </div>
 
   <!-- Tripsy-Style Interactive Range Calendar Picker Modal -->
+  <!-- Upload Trip Doc Modal -->
+  <div id="modal-upload-doc" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="folder-plus" class="w-4 h-4 text-teal-400"></i>
+          <h3 class="text-base font-bold text-white">Upload Trip Doc</h3>
+        </div>
+        <button id="btn-close-upload-doc" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-upload-doc" class="space-y-3">
+        <div>
+          <input id="doc-file-input" type="file" accept="image/*,application/pdf" class="hidden" />
+          <button id="btn-doc-pick-file" type="button" class="w-full rounded-2xl border border-dashed border-teal-500/40 hover:border-teal-400/70 bg-teal-500/[0.06] hover:bg-teal-500/10 p-4 text-center transition space-y-1">
+            <i data-lucide="upload-cloud" class="w-6 h-6 text-teal-400 mx-auto"></i>
+            <div id="doc-pick-label" class="text-xs font-bold text-white">Choose Photo or PDF</div>
+            <div class="text-[10px] text-zinc-400">Passports, IDs, Visas, E-Tickets, Hotel Vouchers</div>
+          </button>
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Document Title</label>
+          <input id="doc-title-input" type="text" placeholder="e.g., Passport — Adam, Bali e-Visa" required class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Folder / Category</label>
+          <select id="doc-cat-input" class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white">
+            <option value="Passport / ID">Passport / ID</option>
+            <option value="Visa">Visa</option>
+            <option value="Booking">Booking / Ticket</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Note (optional)</label>
+          <input id="doc-note-input" type="text" placeholder="e.g., Expires 2031, Ref ABC123" class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-sm font-bold shadow-lg shadow-orange-500/20">Save to Trip Docs</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Trip Doc Modal -->
+  <div id="modal-view-doc" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-lg w-full p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="view-doc-cat" class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Passport / ID</div>
+          <h3 id="view-doc-title" class="text-base font-bold text-white truncate">Document</h3>
+        </div>
+        <button id="btn-close-view-doc" type="button" class="text-zinc-400 hover:text-white p-1 shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="view-doc-body" class="rounded-2xl bg-zinc-950 border border-white/10 p-2 flex items-center justify-center min-h-[200px]"></div>
+      <div id="view-doc-note" class="text-xs text-zinc-400"></div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="btn-delete-doc" type="button" class="edit-only px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300 inline-flex items-center gap-1.5">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Delete</span>
+        </button>
+        <a id="btn-download-doc" href="#" download class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white inline-flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-teal-300"></i><span>Download</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gear Trip Settings Modal -->
+  <div id="modal-trip-settings" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4 text-orange-400"></i>
+          <h3 class="text-base font-bold text-white">Trip Settings</h3>
+        </div>
+        <button id="btn-close-trip-settings" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-trip-settings" class="space-y-3">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Trip Name</label>
+          <input id="settings-trip-title" type="text" required class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Trip Dates</label>
+          <button id="btn-settings-dates" type="button" class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 hover:border-orange-500/40 rounded-xl text-white flex items-center justify-between transition">
+            <span id="settings-dates-label" class="font-medium">Dec 25, 2026 – Jan 6, 2027</span>
+            <i data-lucide="calendar" class="w-4 h-4 text-orange-400"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Travelers</label>
+            <input id="settings-travelers" type="number" inputmode="numeric" min="1" max="20" class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Total Budget ($)</label>
+            <input id="settings-budget" type="number" inputmode="decimal" min="0" step="50" class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+          </div>
+        </div>
+        <button type="submit" class="edit-only w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-sm font-bold shadow-lg shadow-orange-500/20">Save Trip Settings</button>
+      </form>
+      <div class="pt-3 border-t border-white/10 space-y-2">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Trip Actions</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-export-json" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-teal-300"></i><span>Export JSON</span>
+          </button>
+          <button id="btn-print" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-zinc-300"></i><span>Print / PDF</span>
+          </button>
+        </div>
+        <button id="btn-reset-prompt" type="button" class="edit-only w-full px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-xs font-semibold text-rose-400 flex items-center justify-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Reset Trip to Default</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Dark-Mode Time Picker Modal -->
+  <div id="modal-time-picker" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="tp-title" class="text-base font-bold text-white">Select Time</h3>
+        <button id="btn-close-tp" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="text-center space-y-1">
+        <div class="text-[11px] uppercase tracking-wider text-zinc-400">Selected Time</div>
+        <div id="tp-preview" class="text-3xl font-bold text-white tracking-tight">15:00</div>
+      </div>
+      <div class="flex items-center justify-center gap-1.5 flex-wrap">
+        <button type="button" data-tp-preset="09:00" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-zinc-200">09:00</button>
+        <button type="button" data-tp-preset="12:00" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-zinc-200">12:00</button>
+        <button type="button" data-tp-preset="15:00" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-zinc-200">15:00</button>
+        <button type="button" data-tp-preset="18:00" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-zinc-200">18:00</button>
+        <button type="button" data-tp-preset="20:00" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-zinc-200">20:00</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <div class="text-[11px] font-semibold text-zinc-400 text-center mb-1.5">Hour</div>
+          <div id="tp-hours" class="max-h-44 overflow-y-auto space-y-1 pr-1 no-scrollbar"></div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-zinc-400 text-center mb-1.5">Minute</div>
+          <div id="tp-minutes" class="max-h-44 overflow-y-auto space-y-1 pr-1 no-scrollbar"></div>
+          <div class="flex items-center justify-center gap-1.5 mt-2">
+            <button id="tp-min-minus" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-zinc-300">-1m</button>
+            <button id="tp-min-plus" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-zinc-300">+1m</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button id="btn-tp-clear" type="button" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-300">Clear</button>
+        <button id="btn-tp-apply" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-sm font-bold shadow-lg shadow-orange-500/20">Set 15:00</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-date-range" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
     <div class="bg-zinc-950 border border-white/15 rounded-3xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-white/10 bg-zinc-900/90">
@@ -707,12 +859,6 @@
       </div>
 
       <div id="auth-oauth-wrap" class="space-y-2.5">
-        <button id="btn-auth-apple" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-zinc-950 hover:bg-zinc-900 border border-white/25 text-white text-xs sm:text-sm font-bold shadow-lg inline-flex items-center justify-center gap-2.5 min-h-[44px] transition active:scale-[0.98]">
-          <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/>
-          </svg>
-          <span>Continue with Apple</span>
-        </button>
         <button id="btn-auth-google" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-xs sm:text-sm font-bold shadow-lg inline-flex items-center justify-center gap-2.5 min-h-[44px] transition active:scale-[0.98]">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
@@ -1009,6 +1155,18 @@
         </div>
         <div id="act-usd-preview" class="text-[11px] text-teal-300 text-right">≈ $0.00 USD</div>
         <div>
+          <input id="act-map-url" type="hidden" />
+          <label class="block text-xs text-zinc-400 mb-1">Country (improves Maps pin)</label>
+          <input id="act-country" type="text" placeholder="e.g., Indonesia, Malaysia" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            <button type="button" data-country-target="act-country" data-country-val="Indonesia" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Indonesia</button>
+            <button type="button" data-country-target="act-country" data-country-val="Malaysia" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Malaysia</button>
+            <button type="button" data-country-target="act-country" data-country-val="Maldives" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Maldives</button>
+            <button type="button" data-country-target="act-country" data-country-val="Thailand" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Thailand</button>
+            <button type="button" data-country-target="act-country" data-country-val="Japan" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Japan</button>
+          </div>
+        </div>
+        <div>
           <label id="act-notes-label" class="block text-xs text-zinc-400 mb-1">Notes / Transit / Hours</label>
           <input id="act-notes" type="text" placeholder="e.g., 15 min Grab from hotel" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
         </div>
@@ -1028,6 +1186,7 @@
         <button id="btn-close-book-modal" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-booking" class="space-y-3">
+
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-xs text-zinc-400 mb-1">Category</label>
@@ -1223,6 +1382,19 @@
             <input id="book-ref" type="text" placeholder="e.g., Ref, breakfast incl." class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
           </div>
         </div>
+        <div>
+          <input id="book-map-url" type="hidden" />
+          <label class="block text-xs text-zinc-400 mb-1">Country (auto-links Hotel / Place to Maps)</label>
+          <input id="book-country" type="text" placeholder="e.g., Indonesia, Malaysia" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            <button type="button" data-country-target="book-country" data-country-val="Indonesia" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Indonesia</button>
+            <button type="button" data-country-target="book-country" data-country-val="Malaysia" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Malaysia</button>
+            <button type="button" data-country-target="book-country" data-country-val="Maldives" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Maldives</button>
+            <button type="button" data-country-target="book-country" data-country-val="Thailand" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Thailand</button>
+            <button type="button" data-country-target="book-country" data-country-val="Japan" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-semibold text-zinc-300">Japan</button>
+          </div>
+          <p class="text-[10px] text-teal-300/80 mt-1.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i><span>Maps auto-links from Name + City/Area + Country</span></p>
+        </div>
         <div class="flex justify-end gap-2 pt-1">
           <button id="btn-cancel-book" type="button" class="px-4 py-2 rounded-xl border border-white/15 text-xs text-zinc-300 min-h-[44px]">Cancel</button>
           <button id="btn-submit-book" type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold min-h-[44px]">Save</button>
@@ -1354,20 +1526,20 @@
     </div>
   </div>
 
-  <!-- Users & Live Share Modal -->
+  <!-- Simplified Share Trip Modal -->
   <div id="modal-share" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Users &amp; Live Share</h3>
+        <div class="space-y-1">
+          <h3 class="text-base font-bold text-white">Share Trip</h3>
+          <span id="sync-badge-modal" class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">Live Cloud Sync Active</span>
+        </div>
         <button id="btn-close-share-modal" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <!-- Collaborators / Users -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-white">Trip Users</span>
-          <span id="sync-badge-modal" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">Local Only</span>
-        </div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Trip Collaborators</div>
         <form id="form-add-user" class="flex items-center gap-1.5">
           <input id="new-user-name" type="text" placeholder="Name (e.g., Partner)" required class="flex-1 min-w-0 px-2.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white min-h-[40px]" />
           <select id="new-user-role" class="px-2 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-zinc-200 min-h-[40px]">
@@ -1379,61 +1551,35 @@
         <div id="users-list" class="space-y-1.5"></div>
       </div>
 
-      <!-- Live Cloud Sync (Supabase) -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2 text-xs">
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-white flex items-center gap-1.5"><i data-lucide="cloud" class="w-3.5 h-3.5 text-teal-300"></i> Live Cloud Sync (Supabase)</span>
-          <button id="btn-copy-sql" type="button" class="text-[11px] text-teal-300 hover:underline">Copy SQL</button>
-        </div>
-        <p class="text-[11px] text-zinc-400">Connect a free Supabase project to sync live edits across both iPhones.</p>
-        <input id="sync-trip-id" type="text" placeholder="Trip Room ID (e.g., bali-kl-2026)" class="w-full px-2.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white" />
-        <input id="sync-url" type="url" placeholder="Supabase Project URL (https://xxx.supabase.co)" class="w-full px-2.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white" />
-        <input id="sync-key" type="password" placeholder="Supabase Anon Key" class="w-full px-2.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white" />
-        <div class="flex gap-2">
-          <button id="btn-save-sync" type="button" class="flex-1 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold min-h-[40px]">Connect &amp; Sync</button>
-          <button id="btn-disconnect-sync" type="button" class="px-3 py-2 rounded-xl border border-white/15 text-zinc-300 hover:text-white min-h-[40px]">Disconnect</button>
-        </div>
-      </div>
-
-      <!-- Scoped Read-Only Link & JSON -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2 text-xs">
-        <label class="flex items-center gap-2.5 cursor-pointer">
-          <input id="share-hide-budget" type="checkbox" checked class="w-4 h-4 accent-orange-500 rounded" />
-          <span class="text-zinc-200 font-medium">Hide personal budget, expenses &amp; FX on Viewer links</span>
-        </label>
-        <div class="pt-1 border-t border-white/10">
-          <div class="text-[11px] text-zinc-400 mb-1.5">Include trip legs (for read-only link):</div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="kl-out" checked class="share-leg w-3.5 h-3.5 accent-teal-500" /><span>KL &amp; Sanur (Dec 25–26)</span></label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="lembongan" checked class="share-leg w-3.5 h-3.5 accent-teal-500" /><span>Lembongan (Dec 27–29)</span></label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="bali" checked class="share-leg w-3.5 h-3.5 accent-teal-500" /><span>Bali &amp; NYE (Dec 29–Jan 2)</span></label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="kl-ret" checked class="share-leg w-3.5 h-3.5 accent-teal-500" /><span>KL Return (Jan 3–6)</span></label>
+      <!-- Budget Privacy Toggle for View-Only Links -->
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2 text-xs">
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <div>
+            <div class="text-zinc-100 font-semibold">Hide budget &amp; expenses on view-only links</div>
+            <div class="text-[11px] text-zinc-400">Keeps cost details private on read-only itineraries</div>
           </div>
+          <input id="share-hide-budget" type="checkbox" checked class="w-4 h-4 accent-orange-500 rounded shrink-0" />
+        </label>
+        <div class="hidden">
+          <input type="checkbox" value="kl-out" checked class="share-leg" />
+          <input type="checkbox" value="lembongan" checked class="share-leg" />
+          <input type="checkbox" value="bali" checked class="share-leg" />
+          <input type="checkbox" value="kl-ret" checked class="share-leg" />
         </div>
       </div>
 
-      <div class="space-y-2">
-        <button id="btn-copy-coedit-link" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/35 text-xs font-semibold text-white min-h-[44px]">
+      <div class="space-y-2.5">
+        <button id="btn-copy-coedit-link" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/35 text-xs sm:text-sm font-bold text-white min-h-[46px] transition">
           <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-teal-300"></i> Copy Live Co-Edit Link</span>
-          <span class="text-[11px] text-teal-300">Share Sync</span>
+          <span class="text-[11px] text-teal-300">Real-time sync</span>
         </button>
-        <button id="btn-copy-share-link" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/20 to-rose-500/20 hover:from-orange-500/30 hover:to-rose-500/30 border border-orange-500/30 text-xs font-semibold text-white min-h-[44px]">
-          <span class="flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-orange-400"></i> Copy Scoped Read-Only Link</span>
-          <span class="text-[11px] text-orange-300">Copy URL</span>
+        <button id="btn-copy-share-link" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-gradient-to-r from-orange-500/25 to-rose-500/25 hover:from-orange-500/35 hover:to-rose-500/35 border border-orange-500/35 text-xs sm:text-sm font-bold text-white min-h-[46px] transition">
+          <span class="flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-orange-400"></i> Copy View-Only Link</span>
+          <span class="text-[11px] text-orange-300">Read-only</span>
         </button>
-        <button id="btn-toggle-guest" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white min-h-[44px]">
-          <span class="flex items-center gap-2"><i data-lucide="eye" class="w-4 h-4 text-teal-400"></i> Preview Read-Only Guest View</span>
-          <span id="guest-mode-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">Off</span>
-        </button>
-        <button id="btn-import-json-trigger" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white min-h-[44px]">
-          <span class="flex items-center gap-2"><i data-lucide="upload" class="w-4 h-4 text-amber-400"></i> Load Shared JSON File</span>
-          <span class="text-[11px] text-zinc-400">Import</span>
-        </button>
-        <input id="input-import-json" type="file" accept=".json" class="hidden" />
       </div>
     </div>
   </div>
-
 
   <!-- Edit Stop Cost Modal (16px inputs + local currency auto-USD) -->
   <div id="modal-stop-cost" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
@@ -1631,10 +1777,13 @@
       'Teedo': 'https://maps.google.com/maps?cid=4310790478854603801'
     };
 
-    function getMapUrl(text) {
+    function getMapUrl(text, customUrl) {
+      if (customUrl && /^(https?:|maps:)/i.test(String(customUrl).trim())) return String(customUrl).trim();
       for (const k of Object.keys(MAP_LINKS)) {
         if (text && text.toLowerCase().includes(k.toLowerCase())) return MAP_LINKS[k];
       }
+      const clean = String(text || '').trim();
+      if (clean && clean !== '—') return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clean)}`;
       return null;
     }
 
@@ -1842,6 +1991,8 @@
         days.push({
           id: 'd' + idx,
           shortDate: `${mo} ${dt}`,
+          pillNum: String(dt).padStart(2, '0'),
+          pillDay: wd,
           date: `${wd}, ${mo} ${dt}`,
           phase: 'custom',
           phaseLabel: meta.route || meta.title,
@@ -2083,7 +2234,29 @@
       }
     }
 
+    function deriveTripRouteFromFlights() {
+      const codes = [];
+      (state.days || []).forEach(d => {
+        (d.stops || []).forEach(s => {
+          if (s.cat === 'flight' && s.flightMeta?.fromCode && s.flightMeta?.toCode) {
+            if (!codes.length || codes[codes.length - 1] !== s.flightMeta.fromCode) codes.push(s.flightMeta.fromCode);
+            if (codes[codes.length - 1] !== s.flightMeta.toCode) codes.push(s.flightMeta.toCode);
+          }
+        });
+      });
+      if (codes.length >= 2) {
+        const routeStr = codes.join(' → ');
+        state.tripMeta = { ...(state.tripMeta || {}), route: routeStr };
+        const regIdx = tripsRegistry.findIndex(t => t.id === activeTripId);
+        if (regIdx >= 0) {
+          tripsRegistry[regIdx].route = routeStr;
+          saveTripsRegistry(tripsRegistry);
+        }
+      }
+    }
+
     function saveState() {
+      deriveTripRouteFromFlights();
       try { localStorage.setItem(getTripStorageKey(activeTripId), JSON.stringify(state)); } catch (e) {}
       if (!applyingRemote && supaClient && !state.guestMode) {
         clearTimeout(syncPushTimer);
@@ -2175,7 +2348,7 @@
       activeDetailRef = { dayId, stopId };
 
       const body = document.getElementById('detail-body');
-      const mapUrl = getMapUrl(stop.title) || getMapUrl(stop.location);
+      const mapUrl = getMapUrl([stop.title, stop.location !== 'TBD' ? stop.location : '', stop.country].filter(Boolean).join(', '), stop.mapUrl);
 
       if (stop.cat === 'flight') {
         const fm = autoBuildFlightMeta(stop, day);
@@ -2332,7 +2505,7 @@
       if (!b) return;
       activeDetailRef = { bookingId: b.id };
       const body = document.getElementById('detail-body');
-      const mapUrl = getMapUrl(b.name);
+      const mapUrl = getMapUrl([b.name, b.hotelMeta?.area || b.extraMeta?.location || '', b.country || ''].filter(Boolean).join(', '), b.mapUrl);
       document.getElementById('detail-title').textContent = b.name;
       document.getElementById('detail-subtitle').textContent = `${b.category} · ${b.dates || 'Dates TBD'} · ${b.status}`;
 
@@ -2497,7 +2670,9 @@
       document.getElementById('act-location').value = stop.location;
       document.getElementById('act-cost').value = stop.origAmount || stop.costUsd || 0;
       document.getElementById('act-curr').value = stop.origCurr || 'USD';
-      document.getElementById('act-notes').value = stop.notes || '';
+      document.getElementById('act-map-url').value = stop.mapUrl || '';
+          if (document.getElementById('act-country')) document.getElementById('act-country').value = stop.country || '';
+          document.getElementById('act-notes').value = stop.notes || '';
       if (stop.cat === 'flight') {
         const dayObj = state.days.find(d => d.id === activeDetailRef.dayId);
         const fm = autoBuildFlightMeta(stop, dayObj);
@@ -2532,7 +2707,7 @@
         document.getElementById('act-ex1').value = ex.field1 || '';
         document.getElementById('act-ex2').value = ex.field2 || '';
       }
-      openModal('modal-activity'); updateUsdPreviews();
+      syncAllTimePickerButtons(); openModal('modal-activity'); updateUsdPreviews();
     });
 
     document.getElementById('detail-file-input').addEventListener('change', async (e) => {
@@ -2693,11 +2868,11 @@
 
     function renderKPIs() {
       const t = computeTotals();
-      document.getElementById('input-total-budget').value = t.budget;
-      document.getElementById('kpi-total-spent').textContent = `$${Math.round(t.totalCommittedSpent).toLocaleString()}`;
-      document.getElementById('kpi-spent-sub').textContent = `$${Math.round(t.bookingsTotal).toLocaleString()} bookings + $${Math.round(t.expensesTotal).toLocaleString()} spent`;
-      document.getElementById('kpi-remaining').textContent = `$${Math.round(t.remaining).toLocaleString()}`;
-      document.getElementById('kpi-hotels-avg').textContent = t.unbookedNights ? `$${t.avgNight}/n` : '$0/n';
+      const tbEl = document.getElementById('input-total-budget'); if (tbEl) tbEl.value = t.budget;
+      const tsEl = document.getElementById('kpi-total-spent'); if (tsEl) tsEl.textContent = `$${Math.round(t.totalCommittedSpent).toLocaleString()}`;
+      const ssEl = document.getElementById('kpi-spent-sub'); if (ssEl) ssEl.textContent = `$${Math.round(t.bookingsTotal).toLocaleString()} bookings + $${Math.round(t.expensesTotal).toLocaleString()} spent`;
+      const remEl = document.getElementById('kpi-remaining'); if (remEl) remEl.textContent = `$${Math.round(t.remaining).toLocaleString()}`;
+      const haEl = document.getElementById('kpi-hotels-avg'); if (haEl) haEl.textContent = t.unbookedNights ? `$${t.avgNight}/n` : '$0/n';
 
       const balEl = document.getElementById('kpi-balance');
       balEl.textContent = `${t.balance < 0 ? '-$' : '$'}${Math.abs(Math.round(t.balance)).toLocaleString()}`;
@@ -2755,11 +2930,13 @@
       const picker = document.getElementById('day-picker');
       const activeId = (state.selectedDayId && state.selectedDayId !== 'all') ? state.selectedDayId : (state.days[0]?.id || 'd1');
       picker.innerHTML = state.days.map(d => {
+        const pDay = d.pillDay || (d.date ? d.date.split(',')[0].trim() : '');
+        const pNum = d.pillNum || (d.shortDate ? d.shortDate.replace(/\D+/g, '').padStart(2, '0') : '');
         const active = activeId === d.id;
         return `
           <button type="button" data-day-select="${d.id}" class="day-pill shrink-0 min-w-[58px] px-3 py-2 rounded-2xl text-center transition min-h-[54px] ${active ? 'bg-gradient-to-br from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/25' : 'glass text-zinc-300 hover:bg-white/10'}">
-            <div class="day-pill-sub text-[11px] font-bold uppercase tracking-wider ${active ? 'text-orange-100' : 'text-zinc-400'}">${escapeHtml(d.pillDay)}</div>
-            <div class="text-base font-bold leading-tight mt-0.5">${escapeHtml(d.pillNum)}</div>
+            <div class="day-pill-sub text-[11px] font-bold uppercase tracking-wider ${active ? 'text-orange-100' : 'text-zinc-400'}">${escapeHtml(pDay)}</div>
+            <div class="text-base font-bold leading-tight mt-0.5">${escapeHtml(pNum)}</div>
           </button>
         `;
       }).join('');
@@ -2797,13 +2974,14 @@
       const grid = document.getElementById('calendar-grid');
       const leadingSpacers = Array(4).fill('<div class="hidden lg:block rounded-2xl border border-white/5 bg-white/[0.02] min-h-[120px]"></div>').join('');
       const cards = state.days.map(d => {
+        const pDay = d.pillDay || (d.date ? d.date.split(',')[0].trim() : '');
         const active = state.selectedDayId === d.id;
         const dayEst = d.stops.reduce((acc, s) => acc + (Number(s.costUsd) || 0), 0);
         return `
           <button type="button" data-cal-day="${d.id}" class="text-left glass rounded-2xl p-3.5 min-h-[134px] flex flex-col justify-between transition hover:border-orange-500/40 ${active ? 'border-orange-500/60 bg-orange-500/10' : ''}">
             <div class="flex items-start justify-between gap-2 w-full">
               <div>
-                <div class="text-[11px] font-medium text-zinc-400">${escapeHtml(d.pillDay)}</div>
+                <div class="text-[11px] font-medium text-zinc-400">${escapeHtml(pDay)}</div>
                 <div class="text-lg font-bold text-white leading-tight">${escapeHtml(d.shortDate)}</div>
               </div>
               <span class="w-2.5 h-2.5 rounded-full ${d.dotColor || 'bg-orange-400'} mt-1 shrink-0"></span>
@@ -2827,7 +3005,7 @@
       renderCalendarView();
 
       const isCal = state.itineraryView === 'calendar';
-      document.getElementById('sticky-day-header').classList.toggle('hidden', isCal);
+      document.getElementById('day-picker')?.classList.toggle('hidden', isCal);
       document.getElementById('calendar-view').classList.toggle('hidden', !isCal);
       document.getElementById('days-container').classList.toggle('hidden', isCal);
 
@@ -2860,7 +3038,7 @@
             <div class="space-y-2.5 min-h-[24px]" data-day-stops="${day.id}">
               ${day.stops.map(stop => {
                 const st = CAT_STYLES[stop.cat] || CAT_STYLES.sightseeing;
-                const mapUrl = getMapUrl(stop.title) || getMapUrl(stop.location);
+                const mapUrl = getMapUrl([stop.title, stop.location !== 'TBD' ? stop.location : '', stop.country].filter(Boolean).join(', '), stop.mapUrl);
                 const r = Number(stop.rating) || 0;
                 const status = stop.status || (stop.booked ? 'Booked' : 'Planned');
                 const statusPill = status === 'Done'
@@ -2935,7 +3113,7 @@
     }
 
     function renderBookings() {
-      document.getElementById('input-hotel-cap').value = state.hotelCapUsd;
+      const capEl = document.getElementById('input-hotel-cap'); if (capEl) capEl.value = state.hotelCapUsd;
       document.getElementById('bookings-cards').innerHTML = state.bookings.map(b => {
         const nightly = b.category === 'Hotel' && b.nights > 0 ? Math.round((Number(b.costUsd) || 0) / b.nights) : null;
         const overCap = nightly !== null && nightly > state.hotelCapUsd;
@@ -2957,7 +3135,7 @@
                     <span class="text-[11px] text-zinc-400 px-1">${escapeHtml(b.dates)}</span>
                   </div>
                   <div class="text-sm font-bold text-white px-1">${escapeHtml(b.name)}</div>
-                  ${nightly !== null ? `<div class="text-[11px] px-1 ${overCap ? 'text-rose-400 font-semibold' : 'text-zinc-400'}">$${nightly}/night (${b.nights}n)${overCap ? ' · Over cap' : ''}</div>` : ''}
+                  ${nightly !== null ? `<div class="text-[11px] px-1 text-zinc-400">$${nightly}/night (${b.nights}n)</div>` : ''}
                 </div>
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
@@ -3085,15 +3263,52 @@
       document.getElementById('ana-exp-count').textContent = `${state.expenses.length} txns · $${dailyAvg.toFixed(1)}/day`;
       document.getElementById('ana-daily-left').textContent = t.balance >= 0 ? `$${Math.round(dailyLeft)}/day` : '$0/day';
       document.getElementById('ana-daily-sub').textContent = t.balance >= 0 ? `across ${tripDays} trip days` : 'Budget exceeded';
-      document.getElementById('ana-budget-pct').textContent = `${pct}%`;
-      document.getElementById('ana-budget-pct').className = `text-lg sm:text-2xl font-bold mt-0.5 ${pct > 100 ? 'text-rose-400' : pct > 85 ? 'text-amber-400' : 'text-emerald-400'}`;
-      document.getElementById('ana-budget-note').textContent = t.balance >= 0 ? `$${Math.round(t.balance).toLocaleString()} left` : `Over $${Math.abs(Math.round(t.balance)).toLocaleString()}`;
+      const budLeftEl = document.getElementById('ana-budget-pct');
+      budLeftEl.textContent = t.balance >= 0 ? `$${Math.round(t.balance).toLocaleString()}` : `-$${Math.abs(Math.round(t.balance)).toLocaleString()}`;
+      budLeftEl.className = `text-lg sm:text-2xl font-bold mt-0.5 ${pct > 100 ? 'text-rose-400' : pct > 85 ? 'text-amber-400' : 'text-emerald-400'}`;
+      document.getElementById('ana-budget-note').textContent = `${pct}% of $${Math.round(t.budget).toLocaleString()} used`;
 
-      // Pre-Trip Booking Readiness + Itinerary Progress
+      // Where Your Money Goes (Readable Horizontal Bars)
+      const catMeta = [
+        { key: 'Flights', label: 'Flights', icon: 'plane', bar: 'from-orange-500 to-rose-500', text: 'text-orange-400' },
+        { key: 'Hotels', label: 'Hotels', icon: 'bed-double', bar: 'from-teal-500 to-emerald-400', text: 'text-teal-300' },
+        { key: 'FerriesTransfers', label: 'Ferries & Transfers', icon: 'ship', bar: 'from-sky-500 to-cyan-400', text: 'text-sky-300' },
+        { key: 'Food', label: 'Food & Dining', icon: 'utensils', bar: 'from-amber-500 to-orange-400', text: 'text-amber-300' },
+        { key: 'Activities', label: 'Activities & Club', icon: 'sparkles', bar: 'from-purple-500 to-fuchsia-400', text: 'text-purple-300' },
+        { key: 'Shopping', label: 'Shopping', icon: 'shopping-bag', bar: 'from-pink-500 to-rose-400', text: 'text-pink-300' },
+        { key: 'Misc', label: 'Misc', icon: 'circle-dot', bar: 'from-zinc-400 to-zinc-300', text: 'text-zinc-300' }
+      ];
+      const catTotal = Math.max(1, catMeta.reduce((s, c) => s + (Number(t.actualByCat[c.key]) || 0), 0));
+      const moneyTotEl = document.getElementById('ana-money-total');
+      if (moneyTotEl) moneyTotEl.textContent = `$${Math.round(t.totalCommittedSpent).toLocaleString()} total`;
+      const barsEl = document.getElementById('ana-category-bars');
+      if (barsEl) {
+        const activeCats = catMeta
+          .map(c => ({ ...c, val: Math.round(t.actualByCat[c.key] || 0) }))
+          .filter(c => c.val > 0)
+          .sort((a, b) => b.val - a.val);
+        barsEl.innerHTML = activeCats.length ? activeCats.map(c => {
+          const share = Math.round((c.val / catTotal) * 100);
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="inline-flex items-center gap-2 font-semibold text-zinc-200"><i data-lucide="${c.icon}" class="w-3.5 h-3.5 ${c.text}"></i>${c.label}</span>
+                <span class="font-bold text-white">$${c.val.toLocaleString()} <span class="text-zinc-400 font-normal">(${share}%)</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r ${c.bar}" style="width:${Math.max(4, share)}%"></div>
+              </div>
+            </div>`;
+        }).join('') : '<div class="text-xs text-zinc-400 text-center py-3">No bookings or expenses logged yet.</div>';
+      }
+
+      // Trip Readiness (Bookings + Packing + Itinerary)
       const totalBooks = state.bookings.length;
       const bookedPct = totalBooks > 0 ? Math.round((t.bookedCount / totalBooks) * 100) : 0;
       document.getElementById('ana-book-pct-pill').textContent = `${bookedPct}% Booked (${t.bookedCount}/${totalBooks})`;
       document.getElementById('ana-book-bar').style.width = `${bookedPct}%`;
+      const packTotal = (state.checklist || []).length;
+      const packDone = (state.checklist || []).filter(c => c.done).length;
       document.getElementById('ana-readiness-stats').innerHTML = `
         <div class="bg-white/5 border border-white/10 rounded-xl p-2">
           <div class="text-[10px] text-zinc-400">Booked</div>
@@ -3104,8 +3319,8 @@
           <div class="text-sm font-bold text-amber-300">$${Math.round(t.remaining).toLocaleString()}</div>
         </div>
         <div class="bg-white/5 border border-white/10 rounded-xl p-2">
-          <div class="text-[10px] text-zinc-400">Nightly Cap</div>
-          <div class="text-sm font-bold text-white">$${state.hotelCapUsd}/n</div>
+          <div class="text-[10px] text-zinc-400">Checklist</div>
+          <div class="text-sm font-bold text-white">${packDone}/${packTotal}</div>
         </div>
       `;
 
@@ -3119,142 +3334,75 @@
       }));
       const avgStar = ratedCount > 0 ? (ratedSum / ratedCount).toFixed(1) : '—';
       document.getElementById('ana-itin-progress').innerHTML = `
-        <span>Itinerary: <strong class="text-white">${stopTotal}</strong> stops (<span class="text-emerald-300">${stopDone} Done</span> · <span class="text-teal-300">${stopBooked} Booked</span>)</span>
-        <span class="text-amber-300 font-semibold">★ ${avgStar}${ratedCount ? ` (${ratedCount})` : ''}</span>
+        <span>Itinerary: <strong class="text-white">${stopDone}</strong> Done · <strong class="text-teal-300">${stopBooked}</strong> Booked · <strong class="text-zinc-300">${stopTotal - stopDone - stopBooked}</strong> Planned</span>
+        <span>Avg Rating: <strong class="text-amber-300">${avgStar} ★</strong></span>
       `;
 
-      // Payment (Cash vs Card) & Currency Mix
+      // Cash vs Card & Currency Mix
       let cashUsd = 0, cardUsd = 0;
-      const byCurr = { IDR: { local: 0, usd: 0 }, MYR: { local: 0, usd: 0 }, MVR: { local: 0, usd: 0 }, USD: { local: 0, usd: 0 } };
-      const expCatTotals = { Food: 0, Shopping: 0, Transport: 0, Activities: 0, Misc: 0 };
+      const curTotals = { IDR: 0, MYR: 0, MVR: 0, USD: 0 };
+      const expCatMap = {};
       state.expenses.forEach(ex => {
-        const usd = ex.usdAmount !== undefined ? Number(ex.usdAmount) : toUsd(ex.amount, ex.currency);
-        if ((ex.method || '').toLowerCase() === 'card') cardUsd += usd;
-        else cashUsd += usd;
-        const c = byCurr[ex.currency] ? ex.currency : 'USD';
-        byCurr[c].local += Number(ex.amount) || 0;
-        byCurr[c].usd += usd;
-        expCatTotals[ex.category] = (expCatTotals[ex.category] || 0) + usd;
+        const u = ex.usdAmount !== undefined ? Number(ex.usdAmount) : toUsd(ex.amount, ex.currency);
+        if (ex.method === 'Card') cardUsd += u; else cashUsd += u;
+        if (curTotals[ex.currency] !== undefined) curTotals[ex.currency] += Number(ex.amount) || 0;
+        expCatMap[ex.category] = (expCatMap[ex.category] || 0) + u;
       });
-      const payTotal = cashUsd + cardUsd;
-      const cashPct = payTotal > 0 ? Math.round((cashUsd / payTotal) * 100) : 50;
-      const cardPct = payTotal > 0 ? (100 - cashPct) : 50;
-      document.getElementById('ana-cash-label').textContent = `Cash: $${Math.round(cashUsd).toLocaleString()} (${payTotal > 0 ? cashPct : 0}%)`;
-      document.getElementById('ana-card-label').textContent = `Card: $${Math.round(cardUsd).toLocaleString()} (${payTotal > 0 ? cardPct : 0}%)`;
+      const mixTotal = Math.max(1, cashUsd + cardUsd);
+      const cashPct = state.expenses.length ? Math.round((cashUsd / mixTotal) * 100) : 50;
+      const cardPct = state.expenses.length ? 100 - cashPct : 50;
+      document.getElementById('ana-cash-label').textContent = `Cash: $${Math.round(cashUsd).toLocaleString()} (${state.expenses.length ? cashPct : 0}%)`;
+      document.getElementById('ana-card-label').textContent = `Card: $${Math.round(cardUsd).toLocaleString()} (${state.expenses.length ? cardPct : 0}%)`;
       document.getElementById('ana-cash-bar').style.width = `${cashPct}%`;
+      const topCatEntry = Object.entries(expCatMap).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('ana-top-cat-pill').textContent = topCatEntry ? `Top: ${topCatEntry[0]} ($${Math.round(topCatEntry[1])})` : 'Top: —';
+      document.getElementById('ana-currency-chips').innerHTML = [
+        { code: 'IDR', label: 'Rp ' + Math.round(curTotals.IDR).toLocaleString(), cls: 'text-amber-300' },
+        { code: 'MYR', label: 'RM ' + Math.round(curTotals.MYR).toLocaleString(), cls: 'text-sky-300' },
+        { code: 'MVR', label: 'Rf ' + Math.round(curTotals.MVR).toLocaleString(), cls: 'text-teal-300' },
+        { code: 'USD', label: '$' + Math.round(curTotals.USD).toLocaleString(), cls: 'text-white' }
+      ].map(c => `<div class="bg-white/5 border border-white/10 rounded-xl p-2 text-center"><div class="text-[10px] text-zinc-400">${c.code}</div><div class="text-xs font-bold ${c.cls} mt-0.5 truncate">${c.label}</div></div>`).join('');
 
-      const topExpCat = Object.entries(expCatTotals).sort((a, b) => b[1] - a[1])[0];
-      document.getElementById('ana-top-cat-pill').textContent = (topExpCat && topExpCat[1] > 0) ? `Top: ${topExpCat[0]} ($${Math.round(topExpCat[1])})` : 'Top: —';
-
-      document.getElementById('ana-currency-chips').innerHTML = Object.entries(byCurr).map(([code, v]) => `
-        <div class="bg-white/5 border border-white/10 rounded-xl p-2">
-          <div class="text-[10px] font-bold text-zinc-400">${code}</div>
-          <div class="text-xs font-bold text-white truncate">${code === 'USD' ? '$' : ''}${Math.round(v.local).toLocaleString()}</div>
-          <div class="text-[10px] text-teal-300">≈ $${Math.round(v.usd)}</div>
-        </div>
-      `).join('');
-
-      // Spend by Trip Leg (dynamic based on day phaseLabel)
-      const legMap = new Map();
-      state.days.forEach(d => {
-        const key = d.phaseLabel || 'Trip';
-        if (!legMap.has(key)) legMap.set(key, []);
-        legMap.get(key).push(d);
-      });
-      const legStats = [...legMap.entries()].map(([name, legDays]) => {
-        const sub = legDays.length > 1 ? `${legDays[0].shortDate}–${legDays[legDays.length - 1].shortDate}` : (legDays[0]?.shortDate || '');
-        const shortDates = new Set(legDays.map(d => d.shortDate));
-        const logged = state.expenses.filter(ex => shortDates.has(ex.date)).reduce((s, ex) => s + (ex.usdAmount !== undefined ? Number(ex.usdAmount) : toUsd(ex.amount, ex.currency)), 0);
+      // Spend by Trip Leg
+      const legs = [
+        { key: 'kl-out', title: 'Leg 1 · KL Stopover', dates: 'Dec 25–26', dot: 'bg-sky-400' },
+        { key: 'sanur', title: 'Leg 2 · Sanur Beach', dates: 'Dec 26–27', dot: 'bg-teal-400' },
+        { key: 'lembongan', title: 'Leg 3 · Nusa Lembongan', dates: 'Dec 27–29', dot: 'bg-emerald-400' },
+        { key: 'bali-main', title: 'Leg 4 · Bali & NYE', dates: 'Dec 29–Jan 3', dot: 'bg-orange-400' },
+        { key: 'kl-back', title: 'Leg 5 · KL Return', dates: 'Jan 3–6', dot: 'bg-indigo-400' }
+      ];
+      document.getElementById('ana-legs-list').innerHTML = legs.map(leg => {
+        const legDays = state.days.filter(d => d.phase === leg.key);
+        const legDatesSet = new Set(legDays.map(d => d.shortDate));
         const planned = legDays.reduce((s, d) => s + d.stops.reduce((ss, st) => ss + (Number(st.costUsd) || 0), 0), 0);
-        return { name, sub, logged: Math.round(logged), planned: Math.round(planned) };
-      });
-      const maxLeg = Math.max(1, ...legStats.map(l => Math.max(l.logged, l.planned)));
-      document.getElementById('ana-legs-list').innerHTML = legStats.map(l => {
-        const logPct = Math.min(100, Math.round((l.logged / maxLeg) * 100));
-        const planPct = Math.min(100, Math.round((l.planned / maxLeg) * 100));
+        const logged = state.expenses.filter(ex => legDatesSet.has(ex.date)).reduce((s, ex) => s + (ex.usdAmount !== undefined ? Number(ex.usdAmount) : toUsd(ex.amount, ex.currency)), 0);
         return `
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-bold text-white">${l.name}</div>
-                <div class="text-[10px] text-zinc-400">${l.sub}</div>
-              </div>
-              <div class="text-right text-[11px]">
-                <span class="font-bold text-orange-300">$${l.logged.toLocaleString()}</span>
-                <span class="text-zinc-500"> / </span>
-                <span class="font-semibold text-teal-300">$${l.planned.toLocaleString()} est</span>
-              </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold text-white"><span class="w-2 h-2 rounded-full ${leg.dot}"></span>${leg.title}</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">${leg.dates} · ${legDays.length} days</div>
             </div>
-            <div class="space-y-1">
-              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-orange-400 rounded-full" style="width:${logPct}%"></div></div>
-              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-teal-400/70 rounded-full" style="width:${planPct}%"></div></div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-orange-300">$${Math.round(logged).toLocaleString()} <span class="text-[10px] font-normal text-zinc-400">logged</span></div>
+              <div class="text-[11px] text-zinc-400">$${Math.round(planned).toLocaleString()} planned</div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
-
-      if (!window.Chart) return;
-      Chart.defaults.color = '#a1a1aa';
-      Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
-
-      const cats = ['Flights', 'Hotels', 'Ferries', 'Food', 'Activities', 'Shopping', 'Misc'];
-      const keys = ['Flights', 'Hotels', 'FerriesTransfers', 'Food', 'Activities', 'Shopping', 'Misc'];
-      const allocVals = keys.map(k => Number(state.allocations[k]) || 0);
-      const actualVals = keys.map(k => Math.round(t.actualByCat[k] || 0));
-      const pieTotal = Math.max(1, actualVals.reduce((a, b) => a + b, 0));
-      const pieLabels = cats.map((c, i) => `${c} (${Math.round((actualVals[i] / pieTotal) * 100)}%)`);
-
-      if (charts.budgetBar) charts.budgetBar.destroy();
-      charts.budgetBar = new Chart(document.getElementById('chart-budget-vs-actual'), {
-        type: 'bar',
-        data: {
-          labels: cats,
-          datasets: [
-            { label: 'Allocated ($)', data: allocVals, backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: 6 },
-            { label: 'Actual ($)', data: actualVals, backgroundColor: '#f97316', borderRadius: 6 }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-      });
-
-      if (charts.spendPie) charts.spendPie.destroy();
-      charts.spendPie = new Chart(document.getElementById('chart-spend-pie'), {
-        type: 'doughnut',
-        data: {
-          labels: pieLabels,
-          datasets: [{ data: actualVals, borderWidth: 0, backgroundColor: ['#f97316', '#10b981', '#14b8a6', '#f59e0b', '#a855f7', '#ec4899', '#64748b'] }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-      });
-
-      const dayLabels = state.days.map(d => d.shortDate);
-      const dayLogged = state.days.map(d => Math.round(
-        state.expenses.filter(ex => ex.date === d.shortDate).reduce((s, ex) => s + (ex.usdAmount !== undefined ? Number(ex.usdAmount) : toUsd(ex.amount, ex.currency)), 0)
-      ));
-      const dayPlanned = state.days.map(d => Math.round(
-        d.stops.reduce((s, st) => s + (Number(st.costUsd) || 0), 0)
-      ));
-
-      if (charts.dailyTrend) charts.dailyTrend.destroy();
-      charts.dailyTrend = new Chart(document.getElementById('chart-daily-trend'), {
-        type: 'bar',
-        data: {
-          labels: dayLabels,
-          datasets: [
-            { label: 'Logged Spend ($)', data: dayLogged, backgroundColor: '#f97316', borderRadius: 5 },
-            { label: 'Planned Itinerary ($)', data: dayPlanned, backgroundColor: 'rgba(20, 184, 166, 0.55)', borderRadius: 5 }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-      });
     }
 
     function renderChecklist() {
-      const isShop = state.checklistSubTab === 'shopping';
-      document.getElementById('subtab-tasks').classList.toggle('hidden', isShop);
+      const sub = state.checklistSubTab || 'tasks';
+      const isTasks = sub === 'tasks';
+      const isShop = sub === 'shopping';
+      const isDocs = sub === 'docs';
+      document.getElementById('subtab-tasks').classList.toggle('hidden', !isTasks);
       document.getElementById('subtab-shopping').classList.toggle('hidden', !isShop);
-      document.getElementById('btn-sub-tasks').className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${!isShop ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white' : 'text-zinc-300 hover:text-white'}`;
-      document.getElementById('btn-sub-shopping').className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5 ${isShop ? 'bg-pink-600 text-white' : 'text-zinc-300 hover:text-white'}`;
+      document.getElementById('subtab-docs')?.classList.toggle('hidden', !isDocs);
+      document.getElementById('btn-sub-tasks').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isTasks ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white' : 'text-zinc-300 hover:text-white'}`;
+      document.getElementById('btn-sub-shopping').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5 ${isShop ? 'bg-pink-600 text-white' : 'text-zinc-300 hover:text-white'}`;
+      const docsBtn = document.getElementById('btn-sub-docs');
+      if (docsBtn) docsBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5 ${isDocs ? 'bg-teal-600 text-white' : 'text-zinc-300 hover:text-white'}`;
+      if (isDocs) renderDocs();
 
       const list = document.getElementById('checklist-list');
       const total = state.checklist.length;
@@ -3320,8 +3468,8 @@
 
     function renderTabs() {
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === state.activeTab;
-        btn.className = `tab-btn ${btn.dataset.tab === 'expenses' || btn.dataset.tab === 'analytics' ? 'personal-budget-el' : ''} flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] min-h-[44px] transition ${active ? 'font-semibold text-orange-400' : 'font-medium text-zinc-400 hover:text-zinc-200'}`;
+        const active = btn.dataset.tab === state.activeTab || (btn.dataset.tab === 'expenses' && state.activeTab === 'analytics');
+        btn.className = `tab-btn ${btn.dataset.tab === 'expenses' ? 'personal-budget-el' : ''} flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] min-h-[44px] transition ${active ? 'font-semibold text-orange-400' : 'font-medium text-zinc-400 hover:text-zinc-200'}`;
       });
       ['itinerary', 'bookings', 'expenses', 'analytics', 'checklist'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', state.activeTab !== t);
@@ -3335,7 +3483,7 @@
       document.getElementById('guest-banner-text').innerHTML = state.hidePersonalBudget
         ? '<strong>Guest View:</strong> Read-only · Personal budget &amp; expenses hidden.'
         : '<strong>Guest View:</strong> Read-only mode active.';
-      document.getElementById('guest-mode-pill').textContent = state.guestMode ? 'On' : 'Off';
+      const gPill = document.getElementById('guest-mode-pill'); if (gPill) gPill.textContent = state.guestMode ? 'On' : 'Off';
       document.getElementById('input-total-budget').disabled = !!state.guestMode;
     }
 
@@ -3496,7 +3644,7 @@
             document.getElementById('act-ex1').value = ex.field1 || '';
             document.getElementById('act-ex2').value = ex.field2 || '';
           }
-          openModal('modal-activity');
+          syncAllTimePickerButtons(); openModal('modal-activity');
           updateUsdPreviews();
         }
       } else if (action === 'open-edit-shop') {
@@ -3680,12 +3828,13 @@
     document.getElementById('btn-view-cal').addEventListener('click', () => { state.itineraryView = 'calendar'; saveState(); renderDays(); if (window.lucide) window.lucide.createIcons(); });
     document.getElementById('btn-sub-tasks').addEventListener('click', () => { state.checklistSubTab = 'tasks'; saveState(); renderChecklist(); if (window.lucide) window.lucide.createIcons(); });
     document.getElementById('btn-sub-shopping').addEventListener('click', () => { state.checklistSubTab = 'shopping'; saveState(); renderChecklist(); if (window.lucide) window.lucide.createIcons(); });
+    document.getElementById('btn-sub-docs')?.addEventListener('click', () => { state.checklistSubTab = 'docs'; saveState(); renderChecklist(); if (window.lucide) window.lucide.createIcons(); });
 
     document.getElementById('input-total-budget').addEventListener('change', (e) => {
       state.totalBudgetUsd = Math.max(0, Number(e.target.value) || 0);
       saveState(); renderKPIs(); if (state.activeTab === 'analytics') renderAnalytics();
     });
-    document.getElementById('input-hotel-cap').addEventListener('change', (e) => {
+    document.getElementById('input-hotel-cap')?.addEventListener('change', (e) => {
       state.hotelCapUsd = Math.max(20, Number(e.target.value) || 100);
       saveState(); renderBookings(); if (window.lucide) window.lucide.createIcons();
     });
@@ -3839,6 +3988,8 @@
       const amt = Math.max(0, Number(document.getElementById('act-cost').value) || 0);
       const cur = document.getElementById('act-curr').value;
       const usd = Math.round(toUsd(amt, cur));
+      const actCountry = (document.getElementById('act-country')?.value || '').trim();
+      const mapUrlVal = (document.getElementById('act-map-url')?.value || '').trim();
       const notes = document.getElementById('act-notes').value.trim();
 
       let title = document.getElementById('act-title').value.trim();
@@ -3909,7 +4060,7 @@
       if (editingStopRef) {
         const stop = state.days.find(d => d.id === editingStopRef.dayId)?.stops.find(s => s.id === editingStopRef.stopId);
         if (stop) {
-          stop.cat = cat; stop.time = time; stop.title = title; stop.location = location; stop.notes = notes;
+          stop.cat = cat; stop.time = time; stop.title = title; stop.location = location; stop.country = actCountry; stop.mapUrl = mapUrlVal; stop.notes = notes;
           stop.costUsd = usd; stop.origAmount = amt; stop.origCurr = cur;
           if (extraMeta.flightMeta) stop.flightMeta = extraMeta.flightMeta;
           if (extraMeta.hotelMeta) stop.hotelMeta = extraMeta.hotelMeta;
@@ -3936,16 +4087,368 @@
 
     let editingBookingId = null, editingExpenseId = null, editingFxId = null;
 
-    document.getElementById('btn-header-more').addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.getElementById('header-more-menu').classList.toggle('hidden');
+    // Analytics Launcher & Back Button
+    document.getElementById('btn-open-analytics')?.addEventListener('click', () => {
+      state.activeTab = 'analytics';
+      saveState(); renderTabs(); renderAnalytics();
+      if (window.lucide) window.lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    document.getElementById('btn-back-to-expenses')?.addEventListener('click', () => {
+      state.activeTab = 'expenses';
+      saveState(); renderTabs();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    // Gear Trip Settings Modal
+    function getActiveTripMeta() {
+      const regItem = tripsRegistry.find(t => t.id === activeTripId);
+      if (!state.tripMeta) state.tripMeta = regItem ? { ...regItem } : { ...DEFAULT_TRIPS[0] };
+      return state.tripMeta;
+    }
+    function openTripSettingsModal() {
+      const meta = getActiveTripMeta();
+      document.getElementById('settings-trip-title').value = meta.title || '';
+      document.getElementById('settings-dates-label').textContent = meta.datesText || `${state.days.length} Days`;
+      document.getElementById('settings-travelers').value = meta.travelers || 2;
+      document.getElementById('settings-budget').value = Number(state.totalBudgetUsd) || 0;
+      openModal('modal-trip-settings');
+      if (window.lucide) window.lucide.createIcons();
+    }
+    document.getElementById('btn-trip-settings')?.addEventListener('click', openTripSettingsModal);
+    document.getElementById('btn-close-trip-settings')?.addEventListener('click', () => closeModal('modal-trip-settings'));
+    document.getElementById('btn-settings-dates')?.addEventListener('click', () => {
+      const firstIso = getDayIso(state.days[0], 0);
+      const lastIso = getDayIso(state.days[state.days.length - 1], state.days.length - 1);
+      openCalendarPicker({
+        mode: 'range',
+        startIso: firstIso,
+        endIso: lastIso,
+        onConfirm: (sIso, eIso) => {
+          ensureDayForIso(sIso);
+          ensureDayForIso(eIso);
+          saveState();
+          renderAll();
+          const updatedMeta = getActiveTripMeta();
+          document.getElementById('settings-dates-label').textContent = updatedMeta.datesText || `${state.days.length} Days`;
+          showToast('Trip dates updated');
+        }
+      });
+    });
+    document.getElementById('form-trip-settings')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('settings-trip-title').value.trim();
+      const travelers = Math.max(1, Number(document.getElementById('settings-travelers').value) || 2);
+      const budget = Math.max(0, Number(document.getElementById('settings-budget').value) || 0);
+      const meta = getActiveTripMeta();
+      if (title) meta.title = title;
+      meta.travelers = travelers;
+      meta.budget = budget;
+      if (meta.datesText) {
+        meta.datesText = meta.datesText.replace(/·\s*\d+\s*Adults?/i, `· ${travelers} Adult${travelers === 1 ? '' : 's'}`);
+      }
+      state.tripMeta = meta;
+      state.totalBudgetUsd = budget;
+      const idx = tripsRegistry.findIndex(t => t.id === activeTripId);
+      if (idx >= 0) tripsRegistry[idx] = { ...tripsRegistry[idx], ...meta };
+      saveTripsRegistry(tripsRegistry);
+      saveState();
+      renderHeaderMeta();
+      renderKPIs();
+      renderAnalytics();
+      closeModal('modal-trip-settings');
+      showToast('Trip settings saved');
+    });
+
+    // Country Quick-Pick Chips
     document.addEventListener('click', (e) => {
-      const menu = document.getElementById('header-more-menu');
-      if (menu && !menu.classList.contains('hidden') && !e.target.closest('#btn-header-more')) {
-        menu.classList.add('hidden');
+      const cBtn = e.target.closest('[data-country-target]');
+      if (!cBtn) return;
+      const inp = document.getElementById(cBtn.dataset.countryTarget);
+      if (inp) { inp.value = cBtn.dataset.countryVal; inp.focus(); }
+    });
+
+    // Trip Docs Vault (Checklist -> Trip Docs)
+    let activeDocFilter = 'all';
+    let pendingDocData = null;
+    let viewingDocId = null;
+
+    function renderDocs() {
+      const docs = state.tripDocs || [];
+      document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+        const active = btn.dataset.docFilter === activeDocFilter;
+        btn.className = `doc-filter-btn px-3 py-1 rounded-full text-xs shrink-0 inline-flex items-center gap-1.5 transition ${active ? 'font-semibold bg-teal-500/20 border border-teal-500/40 text-teal-300' : 'font-medium bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10'}`;
+      });
+      const filtered = activeDocFilter === 'all' ? docs : docs.filter(d => d.category === activeDocFilter);
+      const grid = document.getElementById('docs-grid');
+      if (!grid) return;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-6 text-center text-xs text-zinc-400">No documents here yet — tap <strong class="text-orange-400">+ Upload Doc</strong> to store passports, visas, or booking PDFs.</div>`;
+        return;
+      }
+      const badgeColors = {
+        'Passport / ID': 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+        'Visa': 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+        'Booking': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        'Other': 'bg-zinc-500/20 text-zinc-300 border-zinc-500/30'
+      };
+      grid.innerHTML = filtered.map(doc => {
+        const badgeCls = badgeColors[doc.category] || badgeColors.Other;
+        const preview = doc.type === 'image' && doc.dataUrl
+          ? `<img src="${doc.dataUrl}" alt="${escapeHtml(doc.title)}" class="w-full h-24 object-cover rounded-xl border border-white/10" />`
+          : `<div class="w-full h-24 rounded-xl bg-zinc-950 border border-white/10 flex flex-col items-center justify-center gap-1 text-teal-300"><i data-lucide="folder" class="w-7 h-7"></i><span class="text-[10px] uppercase tracking-wider font-bold text-zinc-400">${doc.type === 'pdf' ? 'PDF' : 'FILE'}</span></div>`;
+        return `
+          <button type="button" data-open-doc="${doc.id}" class="text-left bg-zinc-900/95 hover:bg-zinc-800/90 border border-white/10 hover:border-white/20 rounded-2xl p-2.5 space-y-2 transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeCls} truncate">${escapeHtml(doc.category)}</span>
+              <i data-lucide="folder" class="w-3.5 h-3.5 text-zinc-500 shrink-0"></i>
+            </div>
+            ${preview}
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(doc.title)}</div>
+              <div class="text-[10px] text-zinc-400 truncate">${escapeHtml(doc.note || doc.fileName || '')}</div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    document.getElementById('docs-filter-pills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-doc-filter]');
+      if (!btn) return;
+      activeDocFilter = btn.dataset.docFilter;
+      renderDocs();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('docs-grid')?.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-open-doc]');
+      if (!card) return;
+      const doc = (state.tripDocs || []).find(d => d.id === card.dataset.openDoc);
+      if (!doc) return;
+      viewingDocId = doc.id;
+      document.getElementById('view-doc-cat').textContent = doc.category || 'Document';
+      document.getElementById('view-doc-title').textContent = doc.title || 'Document';
+      document.getElementById('view-doc-note').textContent = doc.note || '';
+      const dl = document.getElementById('btn-download-doc');
+      dl.href = doc.dataUrl || '#';
+      dl.download = doc.fileName || `${doc.title || 'document'}`;
+      const body = document.getElementById('view-doc-body');
+      if (doc.type === 'image' && doc.dataUrl) {
+        body.innerHTML = `<img src="${doc.dataUrl}" alt="${escapeHtml(doc.title)}" class="max-h-[55vh] w-auto rounded-xl object-contain" />`;
+      } else if (doc.type === 'pdf' && doc.dataUrl) {
+        body.innerHTML = `<iframe src="${doc.dataUrl}" class="w-full h-[50vh] rounded-xl bg-white"></iframe>`;
+      } else {
+        body.innerHTML = `<div class="p-6 text-center text-xs text-zinc-400">File attached: ${escapeHtml(doc.fileName || doc.title)}</div>`;
+      }
+      openModal('modal-view-doc');
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('btn-close-view-doc')?.addEventListener('click', () => closeModal('modal-view-doc'));
+    document.getElementById('btn-delete-doc')?.addEventListener('click', () => {
+      if (!viewingDocId) return;
+      state.tripDocs = (state.tripDocs || []).filter(d => d.id !== viewingDocId);
+      viewingDocId = null;
+      saveState(); renderDocs();
+      if (window.lucide) window.lucide.createIcons();
+      closeModal('modal-view-doc');
+      showToast('Document deleted');
+    });
+
+    document.getElementById('btn-add-doc')?.addEventListener('click', () => {
+      pendingDocData = null;
+      document.getElementById('form-upload-doc').reset();
+      document.getElementById('doc-pick-label').textContent = 'Choose Photo or PDF';
+      openModal('modal-upload-doc');
+      if (window.lucide) window.lucide.createIcons();
+    });
+    document.getElementById('btn-close-upload-doc')?.addEventListener('click', () => closeModal('modal-upload-doc'));
+    document.getElementById('btn-doc-pick-file')?.addEventListener('click', () => document.getElementById('doc-file-input')?.click());
+
+    document.getElementById('doc-file-input')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById('doc-pick-label').textContent = file.name;
+      if (!document.getElementById('doc-title-input').value.trim()) {
+        document.getElementById('doc-title-input').value = file.name.replace(/\.[^.]+$/, '');
+      }
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, 1200 / img.width);
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            pendingDocData = { fileName: file.name, type: 'image', dataUrl: c.toDataURL('image/jpeg', 0.78) };
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        if (file.size > 2.5 * 1024 * 1024) {
+          showToast('PDFs under 2.5MB work best for offline storage');
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingDocData = { fileName: file.name, type: 'pdf', dataUrl: reader.result };
+        };
+        reader.readAsDataURL(file);
       }
     });
+
+    document.getElementById('form-upload-doc')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!pendingDocData) { showToast('Please choose a photo or PDF first'); return; }
+      const title = document.getElementById('doc-title-input').value.trim() || pendingDocData.fileName;
+      const category = document.getElementById('doc-cat-input').value;
+      const note = document.getElementById('doc-note-input').value.trim();
+      if (!Array.isArray(state.tripDocs)) state.tripDocs = [];
+      state.tripDocs.unshift({
+        id: uid('doc'),
+        title,
+        category,
+        note,
+        fileName: pendingDocData.fileName,
+        type: pendingDocData.type,
+        dataUrl: pendingDocData.dataUrl,
+        addedAt: new Date().toISOString()
+      });
+      saveState(); renderDocs();
+      if (window.lucide) window.lucide.createIcons();
+      closeModal('modal-upload-doc');
+      showToast('Document saved to Trip Docs');
+    });
+
+    // Universal Dark-Mode Time Picker
+    let tpState = { hour: 15, minute: 0, onApply: null };
+    const TIME_PICKER_FIELDS = [
+      { id: 'act-time', title: 'Activity Time', fallback: '15:00' },
+      { id: 'act-flt-arr', title: 'Arrival Time', fallback: '' },
+      { id: 'act-htl-in', title: 'Check-In Time', fallback: '14:00' },
+      { id: 'act-htl-out', title: 'Check-Out Time', fallback: '12:00' },
+      { id: 'act-fer-arr', title: 'Ferry Arrival', fallback: '' },
+      { id: 'book-flt-dep', title: 'Departure Time', fallback: '' },
+      { id: 'book-flt-arr', title: 'Arrival Time', fallback: '' },
+      { id: 'book-htl-in', title: 'Check-In Time', fallback: '14:00' },
+      { id: 'book-htl-out', title: 'Check-Out Time', fallback: '12:00' },
+      { id: 'book-fer-dep', title: 'Ferry Departure', fallback: '' },
+      { id: 'book-fer-arr', title: 'Ferry Arrival', fallback: '' },
+      { id: 'book-trf-time', title: 'Pickup Time', fallback: '' },
+      { id: 'book-time', title: 'Start Time', fallback: '' }
+    ];
+
+    function fmtTime(h, m) {
+      return `${String(Math.max(0, Math.min(23, h))).padStart(2, '0')}:${String(Math.max(0, Math.min(59, m))).padStart(2, '0')}`;
+    }
+
+    function renderTimePickerUI() {
+      const val = fmtTime(tpState.hour, tpState.minute);
+      document.getElementById('tp-preview').textContent = val;
+      document.getElementById('btn-tp-apply').textContent = `Set ${val}`;
+
+      const hoursEl = document.getElementById('tp-hours');
+      hoursEl.innerHTML = Array.from({ length: 24 }, (_, h) => {
+        const active = h === tpState.hour;
+        return `<button type="button" data-tp-hour="${h}" class="w-full py-2 rounded-xl text-sm font-semibold transition ${active ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200'}">${String(h).padStart(2, '0')}</button>`;
+      }).join('');
+
+      const minsEl = document.getElementById('tp-minutes');
+      const minOpts = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+      minsEl.innerHTML = minOpts.map(m => {
+        const active = m === tpState.minute;
+        return `<button type="button" data-tp-min="${m}" class="w-full py-2 rounded-xl text-sm font-semibold transition ${active ? 'bg-teal-500 text-zinc-950 font-bold shadow' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200'}">${String(m).padStart(2, '0')}</button>`;
+      }).join('');
+    }
+
+    function openTimePicker(currentVal, title, onApply) {
+      const m = String(currentVal || '').match(/^(\d{1,2}):(\d{2})$/);
+      tpState.hour = m ? Math.min(23, Math.max(0, Number(m[1]))) : 15;
+      tpState.minute = m ? Math.min(59, Math.max(0, Number(m[2]))) : 0;
+      tpState.onApply = onApply;
+      document.getElementById('tp-title').textContent = title || 'Select Time';
+      renderTimePickerUI();
+      openModal('modal-time-picker');
+      setTimeout(() => {
+        document.querySelector('#tp-hours [data-tp-hour="' + tpState.hour + '"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        document.querySelector('#tp-minutes [data-tp-min="' + tpState.minute + '"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 60);
+    }
+
+    document.getElementById('tp-hours')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tp-hour]');
+      if (!btn) return;
+      tpState.hour = Number(btn.dataset.tpHour);
+      renderTimePickerUI();
+    });
+    document.getElementById('tp-minutes')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tp-min]');
+      if (!btn) return;
+      tpState.minute = Number(btn.dataset.tpMin);
+      renderTimePickerUI();
+    });
+    document.getElementById('tp-min-minus')?.addEventListener('click', () => {
+      tpState.minute = (tpState.minute + 59) % 60;
+      renderTimePickerUI();
+    });
+    document.getElementById('tp-min-plus')?.addEventListener('click', () => {
+      tpState.minute = (tpState.minute + 1) % 60;
+      renderTimePickerUI();
+    });
+    document.getElementById('modal-time-picker')?.addEventListener('click', (e) => {
+      const pBtn = e.target.closest('[data-tp-preset]');
+      if (!pBtn) return;
+      const [hh, mm] = pBtn.dataset.tpPreset.split(':').map(Number);
+      tpState.hour = hh; tpState.minute = mm;
+      renderTimePickerUI();
+    });
+    document.getElementById('btn-tp-apply')?.addEventListener('click', () => {
+      if (tpState.onApply) tpState.onApply(fmtTime(tpState.hour, tpState.minute));
+      closeModal('modal-time-picker');
+    });
+    document.getElementById('btn-tp-clear')?.addEventListener('click', () => {
+      if (tpState.onApply) tpState.onApply('');
+      closeModal('modal-time-picker');
+    });
+    document.getElementById('btn-close-tp')?.addEventListener('click', () => closeModal('modal-time-picker'));
+
+    function syncAllTimePickerButtons() {
+      TIME_PICKER_FIELDS.forEach(cfg => {
+        const inp = document.getElementById(cfg.id);
+        const btn = document.getElementById(`tp-btn-${cfg.id}`);
+        if (!inp || !btn) return;
+        const lbl = btn.querySelector('.tp-btn-label');
+        const val = (inp.value || '').trim();
+        if (lbl) {
+          lbl.textContent = val || 'Set time';
+          lbl.className = `tp-btn-label truncate ${val ? 'text-white font-semibold' : 'text-zinc-500'}`;
+        }
+      });
+    }
+
+    function initTimePickers() {
+      TIME_PICKER_FIELDS.forEach(cfg => {
+        const inp = document.getElementById(cfg.id);
+        if (!inp || document.getElementById(`tp-btn-${cfg.id}`)) return;
+        inp.type = 'hidden';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `tp-btn-${cfg.id}`;
+        btn.className = 'w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 hover:border-orange-500/40 rounded-xl text-white flex items-center justify-between gap-1.5 transition min-h-[38px]';
+        btn.innerHTML = `<span class="tp-btn-label truncate">${inp.value || 'Set time'}</span><i data-lucide="clock" class="w-3.5 h-3.5 text-orange-400 shrink-0"></i>`;
+        btn.addEventListener('click', () => {
+          openTimePicker(inp.value || cfg.fallback || '15:00', cfg.title, (newVal) => {
+            inp.value = newVal;
+            syncAllTimePickerButtons();
+          });
+        });
+        inp.insertAdjacentElement('afterend', btn);
+      });
+      syncAllTimePickerButtons();
+    }
+    initTimePickers();
 
     function adaptBookingFormUI(cat) {
       const isFlt = cat === 'Flight', isHtl = cat === 'Hotel', isFer = cat === 'Ferry', isTrf = cat === 'Transfer';
@@ -4003,6 +4506,8 @@
       document.getElementById('book-name').value = b.name || '';
       document.getElementById('book-dates').value = b.dates || '';
       document.getElementById('book-dates-btn-label').textContent = b.dates || 'Select dates';
+      document.getElementById('book-map-url').value = b.mapUrl || '';
+      if (document.getElementById('book-country')) document.getElementById('book-country').value = b.country || '';
       document.getElementById('book-ref').value = b.ref || '';
       document.getElementById('book-nights').value = b.nights || 0;
       document.getElementById('book-cost').value = b.costUsd || 0;
@@ -4045,7 +4550,7 @@
       document.getElementById('book-ex2').value = ex.field2 || '';
 
       updateUsdPreviews();
-      openModal('modal-booking');
+      syncAllTimePickerButtons(); openModal('modal-booking');
     }
 
     document.getElementById('book-cat').addEventListener('change', (e) => adaptBookingFormUI(e.target.value));
@@ -4057,7 +4562,7 @@
       document.getElementById('book-dates').value = '';
       document.getElementById('book-dates-btn-label').textContent = 'Select dates';
       adaptBookingFormUI(document.getElementById('book-cat').value);
-      openModal('modal-booking'); updateUsdPreviews();
+      syncAllTimePickerButtons(); openModal('modal-booking'); updateUsdPreviews();
     });
     document.getElementById('btn-close-book-modal').addEventListener('click', () => closeModal('modal-booking'));
     document.getElementById('btn-cancel-book').addEventListener('click', () => closeModal('modal-booking'));
@@ -4088,6 +4593,8 @@
       const usd = Math.round(toUsd(amt, cur));
       const name = document.getElementById('book-name').value.trim();
       const dates = document.getElementById('book-dates').value.trim();
+      const bookCountry = (document.getElementById('book-country')?.value || '').trim();
+      const mapUrlVal = (document.getElementById('book-map-url')?.value || '').trim();
       const refVal = document.getElementById('book-ref').value.trim();
       const nights = cat === 'Hotel' ? Math.max(0, Number(document.getElementById('book-nights').value) || 0) : 0;
       const extraMeta = {};
@@ -4158,6 +4665,8 @@
         dates,
         nights,
         costUsd: usd,
+        country: bookCountry,
+        mapUrl: mapUrlVal,
         ref: refVal || (cur === 'USD' ? 'Added manually' : `${amt.toLocaleString()} ${cur} → $${usd} USD`),
         status: 'To Book',
         ...extraMeta
@@ -4189,7 +4698,15 @@
       }
     });
     document.getElementById('btn-add-expense').addEventListener('click', openExpenseModal);
-    document.getElementById('btn-fab-expense').addEventListener('click', openExpenseModal);
+    document.getElementById('btn-fab-expense').addEventListener('click', () => {
+      if (state.activeTab === 'bookings') {
+        document.getElementById('btn-add-booking')?.click();
+      } else if (state.activeTab === 'checklist' && state.checklistSubTab === 'docs') {
+        document.getElementById('btn-add-doc')?.click();
+      } else {
+        openExpenseModal();
+      }
+    });
     document.getElementById('btn-close-exp-modal').addEventListener('click', () => closeModal('modal-expense'));
     document.getElementById('btn-cancel-exp').addEventListener('click', () => closeModal('modal-expense'));
     document.getElementById('form-expense').addEventListener('submit', (e) => {
@@ -4340,9 +4857,9 @@
 
     function openShareModal() {
       const cfg = { ...getSyncConfig(), tripId: activeTripId };
-      document.getElementById('sync-trip-id').value = cfg.tripId || 'bali-kl-2026';
-      document.getElementById('sync-url').value = cfg.url || '';
-      document.getElementById('sync-key').value = cfg.anonKey || '';
+      if (document.getElementById('sync-trip-id')) document.getElementById('sync-trip-id').value = cfg.tripId || 'bali-kl-2026';
+      if (document.getElementById('sync-url')) document.getElementById('sync-url').value = cfg.url || '';
+      if (document.getElementById('sync-key')) document.getElementById('sync-key').value = cfg.anonKey || '';
       renderUsersList();
       updateSyncStatusUI(!!supaClient);
       openModal('modal-share');
@@ -4362,13 +4879,13 @@
       e.target.reset(); showToast(`Added ${name} (${role})`);
     });
 
-    document.getElementById('btn-copy-sql').addEventListener('click', async () => {
+    document.getElementById('btn-copy-sql')?.addEventListener('click', async () => {
       const sql = `create table if not exists trip_rooms (\n  id text primary key,\n  data jsonb not null,\n  updated_by text,\n  updated_at timestamptz default now()\n);\nalter table trip_rooms enable row level security;\ncreate policy "public_room_access" on trip_rooms for all using (true) with check (true);\nalter publication supabase_realtime add table trip_rooms;`;
       try { await navigator.clipboard.writeText(sql); showToast('Supabase SQL copied!'); }
       catch (e) { showToast('Copy failed'); }
     });
 
-    document.getElementById('btn-save-sync').addEventListener('click', () => {
+    document.getElementById('btn-save-sync')?.addEventListener('click', () => {
       const tripId = document.getElementById('sync-trip-id').value.trim() || 'bali-kl-2026';
       const url = document.getElementById('sync-url').value.trim();
       const anonKey = document.getElementById('sync-key').value.trim();
@@ -4378,7 +4895,7 @@
       initSupabaseSync(true);
     });
 
-    document.getElementById('btn-disconnect-sync').addEventListener('click', () => {
+    document.getElementById('btn-disconnect-sync')?.addEventListener('click', () => {
       if (supaChannel && supaClient) supaClient.removeChannel(supaChannel);
       supaClient = null; supaChannel = null;
       setSyncConfig({ url: '', anonKey: '', tripId: 'bali-kl-2026', userName: 'You', role: 'owner', disconnected: true });
@@ -4386,7 +4903,7 @@
       showToast('Disconnected from Cloud Sync');
     });
     document.getElementById('btn-close-share-modal').addEventListener('click', () => closeModal('modal-share'));
-    document.getElementById('btn-toggle-guest').addEventListener('click', () => {
+    document.getElementById('btn-toggle-guest')?.addEventListener('click', () => {
       state.guestMode = !state.guestMode;
       state.hidePersonalBudget = document.getElementById('share-hide-budget').checked && state.guestMode;
       saveState(); renderAll(); closeModal('modal-share');
@@ -4423,8 +4940,8 @@
       try { document.execCommand('copy'); showToast('Scoped share link copied!'); } catch (e) {}
       document.body.removeChild(ta);
     }
-    document.getElementById('btn-import-json-trigger').addEventListener('click', () => document.getElementById('input-import-json').click());
-    document.getElementById('input-import-json').addEventListener('change', (e) => {
+    document.getElementById('btn-import-json-trigger')?.addEventListener('click', () => document.getElementById('input-import-json').click());
+    document.getElementById('input-import-json')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
@@ -4685,10 +5202,15 @@
       const lastIso = state.days[state.days.length - 1]?.isoDate || firstIso;
       const makeDayObj = (iso) => {
         const f = formatDisplayDay(iso);
+        const [yy, mm, dd] = iso.split('-').map(Number);
+        const dtObj = new Date(yy, mm - 1, dd);
+        const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dtObj.getDay()];
         return {
           id: 'd_' + iso.replace(/-/g, ''),
           isoDate: iso,
           shortDate: f.shortDate,
+          pillNum: String(dd).padStart(2, '0'),
+          pillDay: wd,
           date: f.date,
           phase: 'custom',
           phaseLabel: state.tripMeta?.route || state.tripMeta?.title || 'Extended Trip',
@@ -4866,7 +5388,7 @@
     document.getElementById('form-new-trip').addEventListener('submit', (e) => {
       e.preventDefault();
       const title = document.getElementById('nt-title').value.trim();
-      const route = document.getElementById('nt-route').value.trim() || title;
+      const route = 'Planned Trip';
       const startDate = document.getElementById('nt-start').value || '2026-12-10';
       const endDate = document.getElementById('nt-end').value || startDate;
       const budget = Math.max(0, Number(document.getElementById('nt-budget').value) || 0);
@@ -4913,8 +5435,8 @@
       const grad = HERO_PALETTES[gradIdx % HERO_PALETTES.length];
       return `
         <div class="group relative rounded-3xl overflow-hidden border ${isCurrent ? 'border-emerald-400/50 shadow-2xl shadow-orange-500/15' : 'border-white/15 shadow-xl'} ${isPast ? 'opacity-80' : ''} transition hover:scale-[1.01]">
-          <div class="absolute inset-0 bg-gradient-to-br ${grad}"></div>
-          ${isPhoto ? `<img src="${coverSource}" alt="${escapeHtml(t.title)}" loading="lazy" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+          <div class="absolute inset-0 ${isPhoto ? 'bg-zinc-900' : `bg-gradient-to-br ${grad}`}"></div>
+          ${isPhoto ? `<img src="${coverSource}" alt="${escapeHtml(t.title)}" decoding="async" fetchpriority="${isCurrent ? 'high' : 'auto'}" onload="this.classList.remove('opacity-0')" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.className='absolute inset-0 bg-gradient-to-br ${grad}'" class="home-hero-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300" />` : ''}
           <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/45 to-zinc-950/20"></div>
 
           <div class="relative p-5 space-y-4">
@@ -5009,6 +5531,9 @@
       const archSec = document.getElementById('home-archived-section');
       const archCnt = document.getElementById('home-archived-count');
       const archGrid = document.getElementById('home-archived-grid');
+      document.querySelectorAll('#view-home .home-hero-img').forEach(img => {
+        if (img.complete && img.naturalWidth > 0) img.classList.remove('opacity-0');
+      });
       if (archSec && archCnt && archGrid) {
         archCnt.textContent = String(archivedTrips.length);
         archSec.classList.toggle('hidden', archivedTrips.length === 0);
@@ -5276,7 +5801,6 @@
         msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
       }
     }
-    document.getElementById('btn-auth-apple').addEventListener('click', () => startOAuthLogin('apple'));
     document.getElementById('btn-auth-google').addEventListener('click', () => startOAuthLogin('google'));
 
     document.getElementById('form-auth').addEventListener('submit', async (e) => {
@@ -5426,7 +5950,7 @@
         document.getElementById('act-title').value = `${prefillFlight.from} → ${prefillFlight.to} (${prefillFlight.code})`;
         document.getElementById('act-location').value = `${prefillFlight.from} → ${prefillFlight.to}`;
       }
-      openModal('modal-activity');
+      syncAllTimePickerButtons(); openModal('modal-activity');
       updateUsdPreviews();
     }
 
