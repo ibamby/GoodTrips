@@ -60,15 +60,26 @@
   </div>
 
   <!-- GoodTrips Home (Design 2: Destination Hero Cards) -->
-  <div id="home-screen" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 space-y-6">
+  <div id="home-screen" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12 space-y-6">
     <div class="flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <h1 class="text-2xl font-bold tracking-tight text-white">GoodTrips</h1>
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
         </span>
+        <span id="home-trips-count" class="hidden md:inline-block text-xs font-medium text-zinc-400 ml-1">1 trip</span>
       </div>
-      <span id="home-trips-count" class="text-xs font-medium text-zinc-400">1 trip</span>
+      <span class="md:hidden text-xs font-medium text-zinc-400" id="home-trips-count-mobile">1 trip</span>
+      <div class="hidden md:flex items-center gap-2.5">
+        <button id="btn-home-auth-desktop" type="button" class="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center gap-2 min-h-[40px] transition">
+          <i data-lucide="user-circle-2" class="w-4 h-4 text-teal-300"></i>
+          <span id="home-auth-label-desktop" class="truncate max-w-[160px]">Log in / Sign up</span>
+        </button>
+        <button id="btn-home-new-trip-desktop" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/30 inline-flex items-center gap-1.5 min-h-[40px] transition active:scale-[0.98]">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>New Trip</span>
+        </button>
+      </div>
     </div>
 
     <!-- Upcoming & Current Destination Hero Cards -->
@@ -82,10 +93,22 @@
       </div>
       <div id="home-past-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </div>
+
+    <!-- Recoverable Archived Trips Section -->
+    <div id="home-archived-section" class="hidden space-y-3 pt-1">
+      <button id="btn-toggle-archived" type="button" class="w-full flex items-center justify-between text-left py-1 group">
+        <span class="text-sm font-bold text-zinc-300 group-hover:text-white inline-flex items-center gap-2">
+          <i data-lucide="archive" class="w-4 h-4 text-amber-400"></i>
+          <span>Archived Trips (<span id="home-archived-count">0</span>)</span>
+        </span>
+        <i id="archived-chevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform"></i>
+      </button>
+      <div id="home-archived-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
   </div>
 
   <!-- Home Screen Fixed Bottom Bar: Login / Account + New Trip -->
-  <div id="home-bottom-bar" class="fixed bottom-0 inset-x-0 z-30 bg-zinc-950/90 backdrop-blur-xl border-t border-white/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+  <div id="home-bottom-bar" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-zinc-950/90 backdrop-blur-xl border-t border-white/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
       <button id="btn-home-auth" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center justify-center gap-2 min-h-[44px] transition">
         <i data-lucide="user-circle-2" class="w-4 h-4 text-teal-300"></i>
@@ -236,7 +259,13 @@
             <span>Calendar</span>
           </button>
         </div>
-        <span class="text-[11px] text-zinc-400 edit-only hidden sm:inline">Tap any field to edit · Rate food/bars 1–5 ★</span>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-zinc-400 edit-only hidden sm:inline">Tap any field to edit · Rate food/bars 1–5 ★</span>
+          <button id="btn-edit-trip-dates" type="button" class="edit-only glass hover:bg-white/15 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-200 inline-flex items-center gap-1.5 transition">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>Edit Dates</span>
+          </button>
+        </div>
       </div>
 
       <!-- Sticky Day Picker Pills Only (sticks when scrolling down, unsticks at top) -->
@@ -635,6 +664,24 @@
     </div>
   </div>
 
+
+  <!-- Are You Sure Confirmation Modal (Archive / Permanent Delete) -->
+  <div id="modal-confirm" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-[65]">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-sm w-full p-5 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center mx-auto">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 id="confirm-title" class="text-base font-bold text-white">Are you sure?</h3>
+        <p id="confirm-msg" class="text-xs text-zinc-400 leading-relaxed"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="btn-confirm-cancel" type="button" class="py-2.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-200 min-h-[44px]">Cancel</button>
+        <button id="btn-confirm-ok" type="button" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-xs font-bold text-white shadow-lg shadow-orange-500/25 min-h-[44px]">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Supabase Auth Login / Register Modal -->
   <div id="modal-auth" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
@@ -756,10 +803,15 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-zinc-950 border border-white/10">
-        <i data-lucide="calendar" class="w-4 h-4 text-zinc-400 shrink-0"></i>
-        <input id="fs-date" type="text" value="25 Dec 2026" class="w-full bg-transparent text-base sm:text-sm text-white focus:outline-none" />
-      </div>
+      <input id="fs-date" type="hidden" value="25 Dec 2026" />
+      <input id="fs-date-iso" type="hidden" value="2026-12-25" />
+      <button id="btn-fs-date" type="button" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-zinc-950 border border-white/15 hover:border-orange-500/40 text-base sm:text-sm text-white transition">
+        <span class="flex items-center gap-2.5">
+          <i data-lucide="calendar" class="w-4 h-4 text-orange-400 shrink-0"></i>
+          <span id="fs-date-label" class="font-medium">25 Dec 2026</span>
+        </span>
+        <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400"></i>
+      </button>
 
       <div id="fs-results" class="space-y-2"></div>
 
@@ -779,6 +831,18 @@
       </div>
       <form id="form-activity" class="space-y-3">
         <input type="hidden" id="act-day-id" />
+        <input type="hidden" id="act-date-iso" />
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Date</label>
+          <button id="btn-act-date" type="button" class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 hover:border-orange-500/40 rounded-xl text-white flex items-center justify-between transition">
+            <span id="act-date-label" class="font-medium">Dec 25, 2026</span>
+            <i data-lucide="calendar" class="w-4 h-4 text-orange-400 shrink-0"></i>
+          </button>
+          <div id="act-extend-badge" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-[11px] font-semibold text-teal-300">
+            <i data-lucide="calendar-plus" class="w-3 h-3"></i>
+            <span id="act-extend-text">Extends trip</span>
+          </div>
+        </div>
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label id="act-time-label" class="block text-xs text-zinc-400 mb-1">Time</label>
@@ -1148,7 +1212,11 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label id="book-dates-label" class="block text-xs text-zinc-400 mb-1">Dates</label>
-            <input id="book-dates" type="text" placeholder="e.g., Dec 27–29" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+            <input id="book-dates" type="hidden" value="" />
+            <button id="btn-book-dates" type="button" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 hover:border-orange-500/40 rounded-xl text-white flex items-center justify-between gap-1.5 transition min-h-[40px]">
+              <span id="book-dates-btn-label" class="truncate text-left">Select dates</span>
+              <i data-lucide="calendar" class="w-4 h-4 text-orange-400 shrink-0"></i>
+            </button>
           </div>
           <div>
             <label id="book-notes-label" class="block text-xs text-zinc-400 mb-1">Ref / Notes</label>
@@ -1345,6 +1413,10 @@
       </div>
 
       <div class="space-y-2">
+        <button id="btn-copy-coedit-link" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/35 text-xs font-semibold text-white min-h-[44px]">
+          <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-teal-300"></i> Copy Live Co-Edit Link</span>
+          <span class="text-[11px] text-teal-300">Share Sync</span>
+        </button>
         <button id="btn-copy-share-link" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/20 to-rose-500/20 hover:from-orange-500/30 hover:to-rose-500/30 border border-orange-500/30 text-xs font-semibold text-white min-h-[44px]">
           <span class="flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-orange-400"></i> Copy Scoped Read-Only Link</span>
           <span class="text-[11px] text-orange-300">Copy URL</span>
@@ -2414,6 +2486,10 @@
       editingStopRef = { dayId: activeDetailRef.dayId, stopId: activeDetailRef.stopId };
       document.getElementById('modal-activity-title').textContent = 'Edit Activity';
       document.getElementById('act-day-id').value = activeDetailRef.dayId;
+      const _e1Idx = Math.max(0, state.days.findIndex(d => d.id === activeDetailRef.dayId));
+      const _e1Iso = getDayIso(state.days[_e1Idx], _e1Idx);
+      document.getElementById('act-date-iso').value = _e1Iso;
+      updateActivityExtendBadge(_e1Iso);
       document.getElementById('act-time').value = stop.time;
       document.getElementById('act-cat').value = stop.cat || 'sightseeing';
       adaptActivityFormUI(stop.cat || 'sightseeing');
@@ -3374,6 +3450,10 @@
         if (stop) {
           editingStopRef = { dayId: actEl.dataset.dayId, stopId: actEl.dataset.stopId };
           document.getElementById('act-day-id').value = actEl.dataset.dayId;
+          const _e2Idx = Math.max(0, state.days.findIndex(d => d.id === actEl.dataset.dayId));
+          const _e2Iso = getDayIso(state.days[_e2Idx], _e2Idx);
+          document.getElementById('act-date-iso').value = _e2Iso;
+          updateActivityExtendBadge(_e2Iso);
           document.getElementById('act-time').value = stop.time;
           document.getElementById('act-cat').value = stop.cat || 'sightseeing';
           document.getElementById('act-title').value = stop.title;
@@ -3702,8 +3782,58 @@
     document.getElementById('act-cat').addEventListener('change', (e) => adaptActivityFormUI(e.target.value));
     document.getElementById('btn-close-act-modal').addEventListener('click', () => closeModal('modal-activity'));
     document.getElementById('btn-cancel-act').addEventListener('click', () => closeModal('modal-activity'));
+    document.getElementById('btn-act-date').addEventListener('click', () => {
+      const isHotel = document.getElementById('act-cat').value === 'hotel';
+      openCalendarPicker({
+        mode: isHotel ? 'range' : 'single',
+        startIso: document.getElementById('act-date-iso').value || getTripStartIso(),
+        endIso: document.getElementById('act-date-iso').value || getTripStartIso(),
+        onConfirm: (sIso, eIso) => {
+          document.getElementById('act-date-iso').value = sIso;
+          updateActivityExtendBadge(sIso);
+          if (isHotel && eIso >= sIso) {
+            const [y1, m1, d1] = sIso.split('-').map(Number);
+            const [y2, m2, d2] = eIso.split('-').map(Number);
+            const n = Math.max(1, Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000));
+            document.getElementById('act-htl-nights').value = `${n} night${n === 1 ? '' : 's'}`;
+          }
+        }
+      });
+    });
+
+    document.getElementById('btn-edit-trip-dates').addEventListener('click', () => {
+      const firstIso = getDayIso(state.days[0], 0);
+      const lastIso = getDayIso(state.days[state.days.length - 1], state.days.length - 1);
+      openCalendarPicker({
+        mode: 'range',
+        startIso: firstIso,
+        endIso: lastIso,
+        onConfirm: (sIso, eIso) => {
+          ensureDayForIso(sIso);
+          ensureDayForIso(eIso);
+          saveState();
+          renderAll();
+          showToast('Trip dates updated');
+        }
+      });
+    });
+
     document.getElementById('form-activity').addEventListener('submit', (e) => {
       e.preventDefault();
+      const chosenIso = document.getElementById('act-date-iso').value;
+      if (chosenIso) {
+        const resolvedDayId = ensureDayForIso(chosenIso);
+        if (editingStopRef && editingStopRef.dayId !== resolvedDayId) {
+          const oldDay = state.days.find(d => d.id === editingStopRef.dayId);
+          const idx = oldDay ? oldDay.stops.findIndex(s => s.id === editingStopRef.stopId) : -1;
+          if (idx >= 0) {
+            const [moved] = oldDay.stops.splice(idx, 1);
+            const newDay = state.days.find(d => d.id === resolvedDayId);
+            if (newDay) { newDay.stops.push(moved); editingStopRef.dayId = resolvedDayId; }
+          }
+        }
+        document.getElementById('act-day-id').value = resolvedDayId;
+      }
       const cat = document.getElementById('act-cat').value;
       const time = document.getElementById('act-time').value.trim() || '12:00';
       const amt = Math.max(0, Number(document.getElementById('act-cost').value) || 0);
@@ -3872,6 +4002,7 @@
       adaptBookingFormUI(cat);
       document.getElementById('book-name').value = b.name || '';
       document.getElementById('book-dates').value = b.dates || '';
+      document.getElementById('book-dates-btn-label').textContent = b.dates || 'Select dates';
       document.getElementById('book-ref').value = b.ref || '';
       document.getElementById('book-nights').value = b.nights || 0;
       document.getElementById('book-cost').value = b.costUsd || 0;
@@ -3923,11 +4054,32 @@
       document.getElementById('modal-booking-title').textContent = 'Add Booking';
       document.getElementById('btn-submit-book').textContent = 'Add Booking';
       document.getElementById('form-booking').reset();
+      document.getElementById('book-dates').value = '';
+      document.getElementById('book-dates-btn-label').textContent = 'Select dates';
       adaptBookingFormUI(document.getElementById('book-cat').value);
       openModal('modal-booking'); updateUsdPreviews();
     });
     document.getElementById('btn-close-book-modal').addEventListener('click', () => closeModal('modal-booking'));
     document.getElementById('btn-cancel-book').addEventListener('click', () => closeModal('modal-booking'));
+    document.getElementById('btn-book-dates').addEventListener('click', () => {
+      const isHotel = document.getElementById('book-cat').value === 'Hotel';
+      openCalendarPicker({
+        mode: isHotel ? 'range' : 'single',
+        startIso: getTripStartIso(),
+        endIso: getTripStartIso(),
+        onConfirm: (sIso, eIso) => {
+          const txt = formatBookingRange(sIso, eIso);
+          document.getElementById('book-dates').value = txt;
+          document.getElementById('book-dates-btn-label').textContent = txt;
+          if (isHotel) {
+            const [y1, m1, d1] = sIso.split('-').map(Number);
+            const [y2, m2, d2] = eIso.split('-').map(Number);
+            const n = Math.max(1, Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000));
+            document.getElementById('book-nights').value = n;
+          }
+        }
+      });
+    });
     document.getElementById('form-booking').addEventListener('submit', (e) => {
       e.preventDefault();
       const cat = document.getElementById('book-cat').value;
@@ -4426,7 +4578,6 @@
     }
 
     function openTripsModal() {
-      renderTripsList();
       renderPresetPhotoThumbs();
       const s = document.getElementById('nt-start').value || '2026-12-10';
       const e = document.getElementById('nt-end').value || '2026-12-24';
@@ -4467,23 +4618,153 @@
       r.readAsDataURL(f);
     });
 
-    // Range Calendar Picker
+    // Universal Calendar Picker (single or range mode) + Trip Date Extension Helpers
+    let drMode = 'range';
+    let drCallback = null;
+
+    function getTripStartIso() {
+      return state.tripMeta?.startDate || '2026-12-25';
+    }
+
+    function addDaysIso(iso, delta) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDayIso(day, idx) {
+      if (day?.isoDate) return day.isoDate;
+      return addDaysIso(getTripStartIso(), idx);
+    }
+
+    function formatDisplayDay(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const wdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const dt = new Date(y, m - 1, d);
+      return {
+        shortDate: `${months[m - 1]} ${d}`,
+        date: `${wdays[dt.getDay()]}, ${months[m - 1]} ${d}`,
+        fullDate: `${d} ${months[m - 1]} ${y}`
+      };
+    }
+
+    function formatBookingRange(sIso, eIso) {
+      const [sy, sm, sd] = sIso.split('-').map(Number);
+      const [ey, em, ed] = eIso.split('-').map(Number);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      if (sIso === eIso) return `${months[sm - 1]} ${sd}`;
+      if (sm === em && sy === ey) return `${months[sm - 1]} ${sd}–${ed}`;
+      return `${months[sm - 1]} ${sd} – ${months[em - 1]} ${ed}`;
+    }
+
+    function syncTripMetaDates() {
+      if (!state.days.length) return;
+      const firstIso = getDayIso(state.days[0], 0);
+      const lastIso = getDayIso(state.days[state.days.length - 1], state.days.length - 1);
+      const [sy, sm, sd] = firstIso.split('-').map(Number);
+      const [ey, em, ed] = lastIso.split('-').map(Number);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const paxLabel = state.tripMeta?.travelers || '2 Adults';
+      const datesText = `${months[sm - 1]} ${sd}, ${sy} – ${months[em - 1]} ${ed}, ${ey} · ${state.days.length} Days · ${paxLabel}`;
+      state.tripMeta = { ...(state.tripMeta || {}), startDate: firstIso, endDate: lastIso, datesText };
+      const regIdx = tripsRegistry.findIndex(t => t.id === activeTripId);
+      if (regIdx >= 0) {
+        tripsRegistry[regIdx] = { ...tripsRegistry[regIdx], startDate: firstIso, endDate: lastIso, datesText };
+        saveTripsRegistry(tripsRegistry);
+      }
+    }
+
+    function ensureDayForIso(targetIso) {
+      if (!targetIso) return state.selectedDayId || state.days[0]?.id || 'd1';
+      state.days.forEach((d, i) => { if (!d.isoDate) d.isoDate = getDayIso(d, i); });
+      const existing = state.days.find(d => d.isoDate === targetIso);
+      if (existing) return existing.id;
+
+      const firstIso = state.days[0]?.isoDate || getTripStartIso();
+      const lastIso = state.days[state.days.length - 1]?.isoDate || firstIso;
+      const makeDayObj = (iso) => {
+        const f = formatDisplayDay(iso);
+        return {
+          id: 'd_' + iso.replace(/-/g, ''),
+          isoDate: iso,
+          shortDate: f.shortDate,
+          date: f.date,
+          phase: 'custom',
+          phaseLabel: state.tripMeta?.route || state.tripMeta?.title || 'Extended Trip',
+          lodging: 'TBD',
+          stops: []
+        };
+      };
+
+      if (targetIso > lastIso) {
+        let cur = addDaysIso(lastIso, 1);
+        let guard = 0;
+        while (cur <= targetIso && guard < 45) {
+          state.days.push(makeDayObj(cur));
+          cur = addDaysIso(cur, 1);
+          guard++;
+        }
+      } else if (targetIso < firstIso) {
+        let cur = addDaysIso(firstIso, -1);
+        let guard = 0;
+        while (cur >= targetIso && guard < 45) {
+          state.days.unshift(makeDayObj(cur));
+          cur = addDaysIso(cur, -1);
+          guard++;
+        }
+      }
+      syncTripMetaDates();
+      return state.days.find(d => d.isoDate === targetIso)?.id || state.days[0].id;
+    }
+
+    function updateActivityExtendBadge(iso) {
+      const badge = document.getElementById('act-extend-badge');
+      const txt = document.getElementById('act-extend-text');
+      const lbl = document.getElementById('act-date-label');
+      if (lbl && iso) lbl.textContent = formatDisplayDay(iso).fullDate;
+      if (!badge || !txt || !iso || !state.days.length) return;
+      const firstIso = getDayIso(state.days[0], 0);
+      const lastIso = getDayIso(state.days[state.days.length - 1], state.days.length - 1);
+      if (iso > lastIso) {
+        const [y1, m1, d1] = lastIso.split('-').map(Number);
+        const [y2, m2, d2] = iso.split('-').map(Number);
+        const diff = Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+        txt.textContent = `Extends trip +${diff} day${diff === 1 ? '' : 's'} (to ${formatDisplayDay(iso).shortDate})`;
+        badge.classList.remove('hidden');
+      } else if (iso < firstIso) {
+        const [y1, m1, d1] = firstIso.split('-').map(Number);
+        const [y2, m2, d2] = iso.split('-').map(Number);
+        const diff = Math.round((new Date(y1, m1 - 1, d1) - new Date(y2, m2 - 1, d2)) / 86400000);
+        txt.textContent = `Extends trip ${diff} day${diff === 1 ? '' : 's'} earlier (${formatDisplayDay(iso).shortDate})`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
     function renderDateRangeCalendar() {
       const wrap = document.getElementById('dr-months-wrap');
       const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       const shortM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const todayIso = new Date().toISOString().slice(0, 10);
-      const sIso = drStart <= drEnd ? drStart : drEnd;
-      const eIso = drStart <= drEnd ? drEnd : drStart;
+      const sIso = (!drEnd || drStart <= drEnd) ? drStart : drEnd;
+      const eIso = (!drEnd || drStart <= drEnd) ? (drEnd || drStart) : drStart;
       const fmtHdr = (iso) => {
-        const [, m, d] = iso.split('-').map(Number);
+        if (!iso) return 'Select';
+        const [y, m, d] = iso.split('-').map(Number);
         return `${d} ${shortM[m - 1]}`;
       };
-      document.getElementById('dr-header-range').textContent = drEnd ? `${fmtHdr(sIso)} → ${fmtHdr(eIso)}` : `${fmtHdr(sIso)} → End`;
+      if (drMode === 'single') {
+        document.getElementById('dr-header-range').textContent = sIso ? formatDisplayDay(sIso).fullDate : 'Select Date';
+      } else {
+        document.getElementById('dr-header-range').textContent = drEnd ? `${fmtHdr(sIso)} → ${fmtHdr(eIso)}` : `${fmtHdr(sIso)} → End`;
+      }
 
-      const startBase = new Date(2026, 11, 1);
+      const [baseY, baseM] = (sIso || '2026-12-01').split('-').map(Number);
+      const startBase = new Date(Math.min(baseY, 2026), baseY < 2026 ? baseM - 1 : 10, 1);
       let htmlOut = '';
-      for (let mOff = 0; mOff < 13; mOff++) {
+      for (let mOff = 0; mOff < 16; mOff++) {
         const dt = new Date(startBase.getFullYear(), startBase.getMonth() + mOff, 1);
         const y = dt.getFullYear();
         const m = dt.getMonth();
@@ -4494,10 +4775,10 @@
         for (let d = 1; d <= daysInMonth; d++) {
           const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
           const isStart = iso === sIso;
-          const isEnd = iso === eIso;
-          const inRange = drEnd && iso > sIso && iso < eIso;
+          const isEnd = drMode === 'range' && iso === eIso;
+          const inRange = drMode === 'range' && drEnd && iso > sIso && iso < eIso;
           const isToday = iso === todayIso;
-          const wrapCls = inRange ? 'bg-white/10' : (isStart && drEnd && sIso !== eIso ? 'bg-gradient-to-r from-transparent via-white/10 to-white/10' : (isEnd && sIso !== eIso ? 'bg-gradient-to-l from-transparent via-white/10 to-white/10' : ''));
+          const wrapCls = inRange ? 'bg-white/10' : (isStart && drMode === 'range' && drEnd && sIso !== eIso ? 'bg-gradient-to-r from-transparent via-white/10 to-white/10' : (isEnd && sIso !== eIso ? 'bg-gradient-to-l from-transparent via-white/10 to-white/10' : ''));
           const btnCls = (isStart || isEnd)
             ? 'bg-orange-500 text-white font-bold shadow-lg shadow-orange-500/40'
             : (inRange ? 'text-white font-semibold' : 'text-zinc-200 hover:bg-white/10');
@@ -4518,18 +4799,32 @@
       wrap.innerHTML = htmlOut;
     }
 
-    document.getElementById('btn-nt-change-dates').addEventListener('click', () => {
-      drStart = document.getElementById('nt-start').value || '2026-12-10';
-      drEnd = document.getElementById('nt-end').value || '2026-12-24';
+    function openCalendarPicker({ mode = 'range', startIso = '2026-12-25', endIso = '2026-12-25', onConfirm }) {
+      drMode = mode;
+      drStart = startIso || '2026-12-25';
+      drEnd = mode === 'single' ? drStart : (endIso || drStart);
       drPickingEnd = false;
+      drCallback = onConfirm;
       renderDateRangeCalendar();
       openModal('modal-date-range');
+    }
+
+    document.getElementById('btn-nt-change-dates').addEventListener('click', () => {
+      openCalendarPicker({
+        mode: 'range',
+        startIso: document.getElementById('nt-start').value || '2026-12-10',
+        endIso: document.getElementById('nt-end').value || '2026-12-24',
+        onConfirm: (s, e) => updateNewTripDatesUI(s, e)
+      });
     });
     document.getElementById('dr-months-wrap').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-dr-date]');
       if (!btn) return;
       const iso = btn.dataset.drDate;
-      if (!drPickingEnd) {
+      if (drMode === 'single') {
+        drStart = iso;
+        drEnd = iso;
+      } else if (!drPickingEnd) {
         drStart = iso;
         drEnd = '';
         drPickingEnd = true;
@@ -4542,9 +4837,11 @@
     });
     document.getElementById('btn-dr-cancel').addEventListener('click', () => closeModal('modal-date-range'));
     document.getElementById('btn-dr-confirm').addEventListener('click', () => {
-      const s = drStart || '2026-12-10';
-      const e = drEnd || s;
-      updateNewTripDatesUI(s <= e ? s : e, s <= e ? e : s);
+      const s = drStart || '2026-12-25';
+      const e = drMode === 'single' ? s : (drEnd || s);
+      const finalS = s <= e ? s : e;
+      const finalE = s <= e ? e : s;
+      if (typeof drCallback === 'function') drCallback(finalS, finalE);
       closeModal('modal-date-range');
     });
 
@@ -4561,8 +4858,7 @@
         if (activeTripId === id) {
           switchTrip(tripsRegistry[0].id);
         } else {
-          renderTripsList();
-        }
+            }
         showToast('Trip deleted');
       }
     });
@@ -4673,23 +4969,60 @@
       const grid = document.getElementById('home-trips-grid');
       const pastGrid = document.getElementById('home-past-trips-grid');
       const todayIso = new Date().toISOString().slice(0, 10);
-      const upcoming = tripsRegistry.filter(t => !t.endDate || t.endDate >= todayIso);
-      const past = tripsRegistry.filter(t => t.endDate && t.endDate < todayIso);
+      const activeTrips = tripsRegistry.filter(t => !t.archived);
+      const archivedTrips = tripsRegistry.filter(t => t.archived);
+      const upcoming = activeTrips.filter(t => !t.endDate || t.endDate >= todayIso);
+      const past = activeTrips.filter(t => t.endDate && t.endDate < todayIso);
 
+      const tripLabel = `${upcoming.length} trip${upcoming.length === 1 ? '' : 's'}`;
       const cntEl = document.getElementById('home-trips-count');
-      if (cntEl) cntEl.textContent = `${upcoming.length} trip${upcoming.length === 1 ? '' : 's'}`;
+      if (cntEl) cntEl.textContent = tripLabel;
+      const cntMobEl = document.getElementById('home-trips-count-mobile');
+      if (cntMobEl) cntMobEl.textContent = tripLabel;
       const pastCntEl = document.getElementById('home-past-count');
       if (pastCntEl) pastCntEl.textContent = `${past.length} trip${past.length === 1 ? '' : 's'}`;
 
+      const desktopPlanCard = `
+        <button type="button" data-action="home-new-trip-card" class="hidden md:flex flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-white/15 hover:border-orange-500/45 bg-white/[0.03] hover:bg-white/[0.06] p-6 text-center transition group min-h-[240px]">
+          <div class="w-12 h-12 rounded-full border border-dashed border-white/25 group-hover:border-orange-400/60 flex items-center justify-center text-zinc-300 group-hover:text-orange-400 transition">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <div class="text-base font-bold text-white">Plan Your Next Adventure</div>
+            <p class="text-xs text-zinc-400 max-w-[240px]">Start mapping out flights, stays, and daily activities.</p>
+          </div>
+          <span class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-bold shadow-lg shadow-orange-500/25">+ New Trip</span>
+        </button>`;
+
       if (grid) {
-        grid.innerHTML = upcoming.length
-          ? upcoming.map((t, i) => renderTripHeroCard(t, i, false)).join('')
-          : `<div class="col-span-full rounded-3xl border border-dashed border-white/15 bg-white/5 p-6 text-center text-xs text-zinc-400">No upcoming trips yet — tap <strong class="text-orange-400">+ New Trip</strong> below to start planning.</div>`;
+        if (!upcoming.length) {
+          grid.innerHTML = `<div class="col-span-full rounded-3xl border border-dashed border-white/15 bg-white/5 p-6 text-center text-xs text-zinc-400">No upcoming trips yet — tap <strong class="text-orange-400">+ New Trip</strong> to start planning.</div>`;
+        } else {
+          grid.innerHTML = upcoming.map((t, i) => renderTripHeroCard(t, i, false)).join('') + (upcoming.length % 2 === 1 ? desktopPlanCard : '');
+        }
       }
       if (pastGrid) {
         pastGrid.innerHTML = past.length
           ? past.map((t, i) => renderTripHeroCard(t, i + 2, true)).join('')
           : `<div class="col-span-full rounded-2xl border border-white/10 bg-zinc-900/70 p-4 text-center text-xs text-zinc-500">No past trips yet — completed trips will appear here automatically.</div>`;
+      }
+      const archSec = document.getElementById('home-archived-section');
+      const archCnt = document.getElementById('home-archived-count');
+      const archGrid = document.getElementById('home-archived-grid');
+      if (archSec && archCnt && archGrid) {
+        archCnt.textContent = String(archivedTrips.length);
+        archSec.classList.toggle('hidden', archivedTrips.length === 0);
+        archGrid.innerHTML = archivedTrips.map(t => `
+          <div class="rounded-2xl bg-zinc-900/85 border border-white/10 p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white truncate">${escapeHtml(t.title)}</div>
+              <div class="text-[11px] text-zinc-400 truncate">${escapeHtml(t.datesText || t.route || '')}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-action="home-restore-trip" data-trip-id="${escapeHtml(t.id)}" class="px-3 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-xs font-bold min-h-[34px]">Restore</button>
+              <button type="button" data-action="home-purge-trip" data-trip-id="${escapeHtml(t.id)}" class="p-2 rounded-full bg-white/5 hover:bg-rose-500/25 text-zinc-400 hover:text-rose-300 transition" title="Delete forever"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>`).join('');
       }
       if (window.lucide) window.lucide.createIcons();
     }
@@ -4722,10 +5055,12 @@
     }
 
     document.getElementById('btn-back-to-home').addEventListener('click', showHomeScreen);
-    document.getElementById('btn-home-new-trip').addEventListener('click', () => {
+    const triggerNewTripModal = () => {
       openTripsModal();
       setTimeout(() => document.getElementById('nt-title')?.focus(), 120);
-    });
+    };
+    document.getElementById('btn-home-new-trip').addEventListener('click', triggerNewTripModal);
+    document.getElementById('btn-home-new-trip-desktop')?.addEventListener('click', triggerNewTripModal);
     document.getElementById('home-cover-file')?.addEventListener('change', (e) => {
       const f = e.target.files?.[0];
       if (!f || !editingCoverTripId) return;
@@ -4751,23 +5086,108 @@
         document.getElementById('home-cover-file')?.click();
         return;
       }
+      const newCardBtn = e.target.closest('[data-action="home-new-trip-card"]');
+      if (newCardBtn) { triggerNewTripModal(); return; }
       const openBtn = e.target.closest('[data-action="home-open-trip"]');
       if (openBtn) { enterTrip(openBtn.dataset.tripId); return; }
       const delBtn = e.target.closest('[data-action="home-delete-trip"]');
       if (delBtn) {
         const id = delBtn.dataset.tripId;
-        if (tripsRegistry.length <= 1) return;
-        tripsRegistry = tripsRegistry.filter(t => t.id !== id);
-        saveTripsRegistry(tripsRegistry);
-        try { localStorage.removeItem(getTripStorageKey(id)); } catch (err) {}
-        if (activeTripId === id) activeTripId = tripsRegistry[0].id;
-        setActiveTripId(activeTripId);
-        renderHomeTrips();
-        showToast('Trip deleted');
+        const trip = tripsRegistry.find(t => t.id === id);
+        const nonArchived = tripsRegistry.filter(t => !t.archived);
+        if (nonArchived.length <= 1) { showToast('Keep at least 1 active trip'); return; }
+        openConfirmDialog({
+          title: 'Archive this trip?',
+          msg: `"${trip?.title || 'This trip'}" will move to Archived Trips. You can restore it anytime.`,
+          okLabel: 'Move to Archive',
+          onConfirm: () => {
+            const idx = tripsRegistry.findIndex(t => t.id === id);
+            if (idx >= 0) {
+              tripsRegistry[idx].archived = true;
+              saveTripsRegistry(tripsRegistry);
+              if (activeTripId === id) {
+                const nextActive = tripsRegistry.find(t => !t.archived);
+                if (nextActive) { activeTripId = nextActive.id; setActiveTripId(activeTripId); }
+              }
+              renderHomeTrips();
+              showToast('Moved to Archived Trips');
+            }
+          }
+        });
+        return;
+      }
+      const resBtn = e.target.closest('[data-action="home-restore-trip"]');
+      if (resBtn) {
+        const id = resBtn.dataset.tripId;
+        const idx = tripsRegistry.findIndex(t => t.id === id);
+        if (idx >= 0) {
+          tripsRegistry[idx].archived = false;
+          saveTripsRegistry(tripsRegistry);
+          renderHomeTrips();
+          showToast('Trip restored!');
+        }
+        return;
+      }
+      const purgeBtn = e.target.closest('[data-action="home-purge-trip"]');
+      if (purgeBtn) {
+        const id = purgeBtn.dataset.tripId;
+        const trip = tripsRegistry.find(t => t.id === id);
+        openConfirmDialog({
+          title: 'Delete forever?',
+          msg: `Permanently delete "${trip?.title || 'this trip'}"? This cannot be undone.`,
+          okLabel: 'Delete Forever',
+          onConfirm: () => {
+            tripsRegistry = tripsRegistry.filter(t => t.id !== id);
+            saveTripsRegistry(tripsRegistry);
+            try { localStorage.removeItem(getTripStorageKey(id)); } catch (err) {}
+            renderHomeTrips();
+            showToast('Trip permanently deleted');
+          }
+        });
       }
     };
     document.getElementById('home-trips-grid').addEventListener('click', handleHomeTripCardClick);
     document.getElementById('home-past-trips-grid').addEventListener('click', handleHomeTripCardClick);
+    document.getElementById('home-archived-grid').addEventListener('click', handleHomeTripCardClick);
+    document.getElementById('btn-toggle-archived').addEventListener('click', () => {
+      document.getElementById('home-archived-grid').classList.toggle('hidden');
+      document.getElementById('archived-chevron').classList.toggle('rotate-180');
+    });
+
+    let confirmActionCb = null;
+    function openConfirmDialog({ title, msg, okLabel = 'Confirm', onConfirm }) {
+      document.getElementById('confirm-title').textContent = title || 'Are you sure?';
+      document.getElementById('confirm-msg').textContent = msg || '';
+      document.getElementById('btn-confirm-ok').textContent = okLabel;
+      confirmActionCb = onConfirm;
+      openModal('modal-confirm');
+      if (window.lucide) window.lucide.createIcons();
+    }
+    document.getElementById('btn-confirm-cancel').addEventListener('click', () => closeModal('modal-confirm'));
+    document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+      closeModal('modal-confirm');
+      if (typeof confirmActionCb === 'function') confirmActionCb();
+      confirmActionCb = null;
+    });
+
+    document.getElementById('btn-copy-coedit-link').addEventListener('click', async () => {
+      const cfg = loadSyncCfg();
+      const roomId = (document.getElementById('sync-trip-id')?.value.trim() || cfg.tripId || activeTripId || 'bali-kl-2026');
+      saveSyncCfg({ ...cfg, tripId: roomId });
+      saveState();
+      if (!supaClient) await initSupabaseSync(false);
+      await pushToSupabase();
+      const base = window.location.origin.startsWith('http')
+        ? `${window.location.origin}${window.location.pathname}`
+        : 'https://ibamby.github.io/GoodTrips/';
+      const url = `${base}#room=${encodeURIComponent(roomId)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Live Co-Edit link copied! Send it to collaborate.');
+      } catch (e) {
+        fallbackCopy(url); showToast('Live Co-Edit link copied! Send it to collaborate.');
+      }
+    });
 
     // Supabase Auth (Login / Register / Sign Out)
     let authMode = 'login';
@@ -4789,6 +5209,8 @@
       const displayLabel = user ? (user.user_metadata?.full_name || user.email || 'Signed in') : 'Log in / Sign up';
       const lbl = document.getElementById('home-auth-label');
       if (lbl) lbl.textContent = displayLabel;
+      const lblDesk = document.getElementById('home-auth-label-desktop');
+      if (lblDesk) lblDesk.textContent = displayLabel;
       const signedInView = document.getElementById('auth-signed-in-view');
       const formAuth = document.getElementById('form-auth');
       const oauthWrap = document.getElementById('auth-oauth-wrap');
@@ -4823,11 +5245,13 @@
       document.getElementById('auth-msg').classList.add('hidden');
     }
 
-    document.getElementById('btn-home-auth').addEventListener('click', () => {
+    const openAuthModal = () => {
       updateAuthUI(currentAuthUser);
       openModal('modal-auth');
       if (window.lucide) window.lucide.createIcons();
-    });
+    };
+    document.getElementById('btn-home-auth').addEventListener('click', openAuthModal);
+    document.getElementById('btn-home-auth-desktop')?.addEventListener('click', openAuthModal);
     document.getElementById('btn-close-auth-modal').addEventListener('click', () => closeModal('modal-auth'));
     document.getElementById('auth-mode-login').addEventListener('click', () => setAuthMode('login'));
     document.getElementById('auth-mode-signup').addEventListener('click', () => setAuthMode('signup'));
@@ -4982,6 +5406,10 @@
       editingStopRef = null;
       document.getElementById('form-activity').reset();
       document.getElementById('act-day-id').value = pickerDayId;
+      const _pIdx = Math.max(0, state.days.findIndex(d => d.id === pickerDayId));
+      const _pIso = getDayIso(state.days[_pIdx], _pIdx);
+      document.getElementById('act-date-iso').value = _pIso;
+      updateActivityExtendBadge(_pIso);
       document.getElementById('modal-activity-title').textContent = 'Add Activity';
       document.getElementById('act-cat').value = cat;
       document.getElementById('act-curr').value = smartCurrencyForDay(pickerDayId);
@@ -5078,12 +5506,31 @@
     }
 
     function openFlightSearchModal() {
-      const day = state.days.find(d => d.id === pickerDayId);
-      if (day?.shortDate) document.getElementById('fs-date').value = day.shortDate;
+      const dayIdx = Math.max(0, state.days.findIndex(d => d.id === pickerDayId));
+      const day = state.days[dayIdx];
+      const iso = getDayIso(day, dayIdx);
+      const full = formatDisplayDay(iso).fullDate;
+      document.getElementById('fs-date-iso').value = iso;
+      document.getElementById('fs-date').value = day?.shortDate || full;
+      document.getElementById('fs-date-label').textContent = full;
       renderFlightSearchResults();
       openModal('modal-flight-search');
       if (window.lucide) window.lucide.createIcons();
     }
+
+    document.getElementById('btn-fs-date').addEventListener('click', () => {
+      openCalendarPicker({
+        mode: 'single',
+        startIso: document.getElementById('fs-date-iso').value || getTripStartIso(),
+        onConfirm: (iso) => {
+          const fmt = formatDisplayDay(iso);
+          document.getElementById('fs-date-iso').value = iso;
+          document.getElementById('fs-date').value = fmt.shortDate;
+          document.getElementById('fs-date-label').textContent = fmt.fullDate;
+          renderFlightSearchResults();
+        }
+      });
+    });
 
     document.getElementById('btn-close-flight-search').addEventListener('click', () => closeModal('modal-flight-search'));
     document.getElementById('fs-airline').addEventListener('input', renderFlightSearchResults);
@@ -5092,14 +5539,36 @@
       const btn = e.target.closest('[data-fs-pick]');
       if (!btn) return;
       const f = document.getElementById('fs-results')._matches?.[Number(btn.dataset.fsPick)];
-      if (f) launchActivityModalFromPicker('flight', '', f);
+      if (f) {
+        const chosenIso = document.getElementById('fs-date-iso').value;
+        if (chosenIso) pickerDayId = ensureDayForIso(chosenIso);
+        launchActivityModalFromPicker('flight', '', f);
+      }
     });
-    document.getElementById('btn-fs-manual').addEventListener('click', () => launchActivityModalFromPicker('flight'));
+    document.getElementById('btn-fs-manual').addEventListener('click', () => {
+      const chosenIso = document.getElementById('fs-date-iso').value;
+      if (chosenIso) pickerDayId = ensureDayForIso(chosenIso);
+      launchActivityModalFromPicker('flight');
+    });
 
-    // Boot directly onto Home Screen (or shared trip if #sync= / #plan= in URL)
+    // Boot directly onto Home Screen (or shared trip if #room= / #sync= / #plan= in URL)
+    if (window.location.hash && window.location.hash.startsWith('#room=')) {
+      const roomId = decodeURIComponent(window.location.hash.slice(6)).trim();
+      if (roomId) {
+        const cfg = loadSyncCfg();
+        saveSyncCfg({ ...cfg, tripId: roomId });
+        if (!tripsRegistry.some(t => t.id === roomId)) {
+          tripsRegistry.push({ id: roomId, title: roomId, route: 'Shared Trip', startDate: '2026-12-25', endDate: '2026-12-28', budget: 2500, datesText: 'Shared Live Trip' });
+          saveTripsRegistry(tripsRegistry);
+        }
+        activeTripId = roomId;
+        setActiveTripId(roomId);
+      }
+    }
     renderHomeTrips();
-    if (window.location.hash && (window.location.hash.startsWith('#sync=') || window.location.hash.startsWith('#plan='))) {
+    if (window.location.hash && (window.location.hash.startsWith('#room=') || window.location.hash.startsWith('#sync=') || window.location.hash.startsWith('#plan='))) {
       enterTrip(activeTripId);
+      window.addEventListener('DOMContentLoaded', () => initSupabaseSync(true));
     }
 
 
