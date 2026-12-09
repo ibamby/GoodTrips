@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Bali &amp; KL Planner — Obsidian &amp; Coral Sunset</title>
+  <title>GoodTrips — Multi-Trip Travel Planner</title>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Bali & KL" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <meta name="apple-mobile-web-app-title" content="GoodTrips" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -56,7 +59,46 @@
     <div class="absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-teal-500/10 blur-3xl"></div>
   </div>
 
-  <div id="app" class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 pb-6 space-y-4">
+  <!-- GoodTrips Home (Design 2: Destination Hero Cards) -->
+  <div id="home-screen" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 space-y-6">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-2xl font-bold tracking-tight text-white">GoodTrips</h1>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+        </span>
+      </div>
+      <span id="home-trips-count" class="text-xs font-medium text-zinc-400">1 trip</span>
+    </div>
+
+    <!-- Upcoming & Current Destination Hero Cards -->
+    <div id="home-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+    <!-- Past Trips Section -->
+    <div class="space-y-3 pt-1">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Past Trips</h3>
+        <span id="home-past-count" class="text-[11px] text-zinc-400">0 trips</span>
+      </div>
+      <div id="home-past-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Home Screen Fixed Bottom Bar: Login / Account + New Trip -->
+  <div id="home-bottom-bar" class="fixed bottom-0 inset-x-0 z-30 bg-zinc-950/90 backdrop-blur-xl border-t border-white/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <button id="btn-home-auth" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center justify-center gap-2 min-h-[44px] transition">
+        <i data-lucide="user-circle-2" class="w-4 h-4 text-teal-300"></i>
+        <span id="home-auth-label" class="truncate max-w-[160px]">Log in / Sign up</span>
+      </button>
+      <button id="btn-home-new-trip" type="button" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/30 inline-flex items-center justify-center gap-1.5 min-h-[44px] transition active:scale-[0.98]">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>New Trip</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="app" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 pb-6 space-y-4">
     <!-- Guest Mode Banner -->
     <div id="guest-banner" class="hidden glass border-amber-500/30 bg-amber-500/10 text-amber-200 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2">
@@ -71,9 +113,14 @@
       <div class="relative rounded-3xl border border-white/10 bg-gradient-to-br from-orange-500/15 via-zinc-900/90 to-teal-500/15 backdrop-blur-xl p-4 sm:p-5 shadow-xl">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold tracking-wide text-zinc-200">
-              <span>MLE</span><span class="text-orange-400">→</span><span>KUL</span><span class="text-teal-300">→</span><span>DPS</span>
-            </span>
+            <button id="btn-back-to-home" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-zinc-200 transition" title="All Trips">
+              <i data-lucide="arrow-left" class="w-3 h-3 text-orange-400"></i>
+              <span>Trips</span>
+            </button>
+            <button id="btn-trip-switcher" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold tracking-wide text-zinc-100 transition">
+              <span id="header-trip-route">MLE → KUL → DPS</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-orange-400"></i>
+            </button>
             <button id="btn-sync-pill" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-zinc-300 hover:bg-white/10">
               <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
               <span id="sync-label">Local</span>
@@ -101,8 +148,10 @@
           </div>
         </div>
         <div class="mt-3">
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Bali &amp; Kuala Lumpur</h1>
-          <p class="text-xs text-zinc-300/85 mt-0.5">Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults</p>
+          <button id="btn-trip-title-switch" type="button" class="text-left group">
+            <h1 id="header-trip-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-orange-200 transition inline-flex items-center gap-1.5">Bali &amp; Kuala Lumpur</h1>
+            <p id="header-trip-dates" class="text-xs text-zinc-300/85 mt-0.5">Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults</p>
+          </button>
         </div>
       </div>
 
@@ -122,7 +171,7 @@
               <div class="text-[11px] text-zinc-400 mb-0.5">Total Budget (tap to edit)</div>
               <div class="inline-flex items-baseline gap-0.5 border-b border-orange-500/40 pb-0.5">
                 <span class="text-xl sm:text-2xl font-bold text-white">$</span>
-                <input id="input-total-budget" type="number" min="0" step="50" class="w-24 bg-transparent text-xl sm:text-2xl font-bold text-white focus:outline-none" />
+                <input id="input-total-budget" type="number" inputmode="decimal" min="0" step="50" class="w-24 bg-transparent text-xl sm:text-2xl font-bold text-white focus:outline-none" />
               </div>
             </div>
             <div>
@@ -218,7 +267,7 @@
           <div class="flex items-center gap-2 no-print edit-only">
             <label class="text-[11px] text-zinc-400 flex items-center gap-1">
               <span>Cap $:</span>
-              <input id="input-hotel-cap" type="number" min="20" max="500" class="w-16 px-2 py-1.5 text-base sm:text-sm bg-zinc-900 border border-white/15 rounded-xl text-white" />
+              <input id="input-hotel-cap" type="number" inputmode="decimal" min="20" max="500" class="w-16 px-2 py-1.5 text-base sm:text-sm bg-zinc-900 border border-white/15 rounded-xl text-white" />
             </label>
             <button id="btn-add-booking" type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold min-h-[40px]">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -241,15 +290,15 @@
           <div class="grid grid-cols-3 gap-1.5 text-xs">
             <label class="bg-white/5 p-2 rounded-xl border border-white/10">
               <span class="text-zinc-400 block mb-0.5 text-[10px]">IDR</span>
-              <input id="input-rate-idr" type="number" min="1000" step="50" class="w-full font-bold text-white bg-transparent focus:outline-none text-base sm:text-sm" />
+              <input id="input-rate-idr" type="number" inputmode="decimal" min="1000" step="50" class="w-full font-bold text-white bg-transparent focus:outline-none text-base sm:text-sm" />
             </label>
             <label class="bg-white/5 p-2 rounded-xl border border-white/10">
               <span class="text-zinc-400 block mb-0.5 text-[10px]">MYR</span>
-              <input id="input-rate-myr" type="number" min="1" step="0.05" class="w-full font-bold text-white bg-transparent focus:outline-none text-base sm:text-sm" />
+              <input id="input-rate-myr" type="number" inputmode="decimal" min="1" step="0.05" class="w-full font-bold text-white bg-transparent focus:outline-none text-base sm:text-sm" />
             </label>
             <label class="bg-white/5 p-2 rounded-xl border border-white/10">
               <span class="text-zinc-400 block mb-0.5 text-[10px]">MVR</span>
-              <input id="input-rate-mvr" type="number" min="1" step="0.1" class="w-full font-bold text-white bg-transparent focus:outline-none text-base sm:text-sm" />
+              <input id="input-rate-mvr" type="number" inputmode="decimal" min="1" step="0.1" class="w-full font-bold text-white bg-transparent focus:outline-none text-base sm:text-sm" />
             </label>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -456,7 +505,7 @@
             <select id="shop-curr" class="px-2 py-2 text-base sm:text-xs bg-zinc-900 border border-white/15 rounded-xl text-zinc-200 min-h-[44px]">
               <option value="IDR">IDR</option><option value="MYR">MYR</option><option value="USD">USD</option><option value="MVR">MVR</option>
             </select>
-            <input id="shop-cost" type="number" min="0" step="any" placeholder="0" class="w-24 flex-1 px-2.5 py-2 text-base sm:text-xs bg-zinc-900 border border-white/15 rounded-xl text-white min-h-[44px]" />
+            <input id="shop-cost" type="number" inputmode="decimal" min="0" step="any" placeholder="0" class="w-24 flex-1 px-2.5 py-2 text-base sm:text-xs bg-zinc-900 border border-white/15 rounded-xl text-white min-h-[44px]" />
             <button type="submit" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold min-h-[44px]">Add</button>
           </div>
         </form>
@@ -466,12 +515,12 @@
   </div>
 
   <!-- Floating Quick-Log Expense Button -->
-  <button id="btn-fab-expense" type="button" class="edit-only no-print fixed bottom-20 right-4 z-30 w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/30 flex items-center justify-center hover:scale-105 transition" title="Quick Log Expense">
+  <button id="btn-fab-expense" type="button" class="hidden edit-only no-print fixed bottom-20 right-4 z-30 w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/30 flex items-center justify-center hover:scale-105 transition" title="Quick Log Expense">
     <i data-lucide="plus" class="w-6 h-6"></i>
   </button>
 
   <!-- Sticky iOS Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 inset-x-0 glass-strong z-40 no-print pb-[env(safe-area-inset-bottom)]" aria-label="Bottom Navigation">
+  <nav id="bottom-nav" class="hidden fixed bottom-0 inset-x-0 glass-strong z-40 no-print pb-[env(safe-area-inset-bottom)]" aria-label="Bottom Navigation">
     <div class="max-w-5xl mx-auto grid grid-cols-5 px-1 py-1.5">
       <button type="button" data-tab="itinerary" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold text-orange-400 min-h-[44px]">
         <i data-lucide="calendar-days" class="w-5 h-5"></i>
@@ -495,6 +544,231 @@
       </button>
     </div>
   </nav>
+
+  <!-- Tripsy-Style Create Trip & Switcher Modal -->
+  <div id="modal-trips" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-zinc-900 border border-white/15 rounded-3xl max-w-md w-full overflow-hidden max-h-[92vh] overflow-y-auto shadow-2xl">
+      <!-- Tripsy Hero Cover Form -->
+      <form id="form-new-trip" class="relative">
+        <div id="nt-cover-preview" class="relative min-h-[290px] p-5 flex flex-col justify-between bg-gradient-to-br from-amber-500/80 via-rose-500/65 to-teal-500/80 transition-all">
+          <div id="nt-cover-img-layer" class="hidden absolute inset-0 bg-cover bg-center"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/45 to-zinc-950/90 pointer-events-none"></div>
+
+          <div class="relative flex items-center justify-between gap-2 z-10">
+            <button id="btn-close-trips-modal" type="button" class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/30 text-white text-sm font-semibold min-h-[36px] transition">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold shadow-lg shadow-orange-500/35 min-h-[36px] transition">Create Trip</button>
+          </div>
+
+          <div class="relative z-10 text-center space-y-1.5 my-5">
+            <input id="nt-title" type="text" placeholder="Trip Name" required class="w-full text-center bg-transparent text-3xl font-bold text-white placeholder-white/60 focus:outline-none caret-orange-400" />
+            <div id="nt-days-label" class="text-sm font-medium text-white/90">15 days</div>
+            <div id="nt-dates-label" class="text-sm font-semibold text-white">10 Dec 2026 → 24 Dec 2026</div>
+            <input id="nt-start" type="hidden" />
+            <input id="nt-end" type="hidden" />
+            <input id="nt-bg-value" type="hidden" value="0" />
+          </div>
+
+          <div class="relative z-10 grid grid-cols-2 divide-x divide-white/25 pt-2">
+            <button id="btn-nt-change-dates" type="button" class="flex flex-col items-center justify-center gap-1 py-1.5 text-white/90 hover:text-white transition">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+              <span class="text-xs font-medium">Change Dates</span>
+            </button>
+            <button id="btn-nt-change-bg" type="button" class="flex flex-col items-center justify-center gap-1 py-1.5 text-white/90 hover:text-white transition">
+              <i data-lucide="image" class="w-5 h-5"></i>
+              <span class="text-xs font-medium">Background</span>
+            </button>
+          </div>
+          <input id="nt-bg-file" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <!-- Compact Details + Background Swatches -->
+        <div class="p-4 space-y-3 bg-zinc-900">
+          <div id="nt-bg-picker" class="hidden space-y-2.5 p-3 rounded-2xl bg-zinc-950/90 border border-white/10">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" data-nt-grad="0" class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-500 via-rose-500 to-teal-500"></button>
+                <button type="button" data-nt-grad="1" class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500"></button>
+                <button type="button" data-nt-grad="2" class="w-7 h-7 rounded-full bg-gradient-to-br from-teal-500 via-cyan-500 to-blue-600"></button>
+                <button type="button" data-nt-grad="3" class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 via-amber-500 to-emerald-500"></button>
+              </div>
+              <button id="btn-nt-upload-bg" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-white inline-flex items-center gap-1">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-orange-400"></i><span>Upload</span>
+              </button>
+            </div>
+            <div id="nt-preset-photos" class="grid grid-cols-4 gap-2"></div>
+          </div>
+          <input id="home-cover-file" type="file" accept="image/*" class="hidden" />
+
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Route</label>
+              <input id="nt-route" type="text" placeholder="MLE → NRT → KIX" class="w-full bg-transparent text-base font-semibold text-white placeholder-zinc-500 focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Budget ($)</label>
+                <input id="nt-budget" type="number" inputmode="decimal" min="0" step="50" value="2500" required class="w-full bg-transparent text-lg font-bold text-white focus:outline-none" />
+              </div>
+              <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Travelers</label>
+                <input id="nt-travelers" type="number" inputmode="numeric" min="1" step="1" value="2" required class="w-full bg-transparent text-lg font-bold text-white focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tripsy-Style Interactive Range Calendar Picker Modal -->
+  <div id="modal-date-range" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
+    <div class="bg-zinc-950 border border-white/15 rounded-3xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-white/10 bg-zinc-900/90">
+        <button id="btn-dr-cancel" type="button" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-semibold min-h-[34px]">Cancel</button>
+        <div id="dr-header-range" class="text-sm font-bold text-white truncate">Select Dates</div>
+        <button id="btn-dr-confirm" type="button" class="px-4 py-1.5 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold min-h-[34px] shadow-lg shadow-orange-500/30">Confirm</button>
+      </div>
+      <div class="grid grid-cols-7 text-center text-[10px] font-semibold tracking-wider text-zinc-500 py-2 border-b border-white/5 bg-zinc-950">
+        <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+      </div>
+      <div id="dr-months-wrap" class="p-4 space-y-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Supabase Auth Login / Register Modal -->
+  <div id="modal-auth" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="auth-modal-title" class="text-base font-bold text-white">Account &amp; Sync</h3>
+          <p class="text-[11px] text-zinc-400">Sign in or register to keep your trips synced</p>
+        </div>
+        <button id="btn-close-auth-modal" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div id="auth-signed-in-view" class="hidden space-y-3">
+        <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] text-emerald-300 font-semibold">Signed in</div>
+            <div id="auth-user-email" class="text-sm font-bold text-white truncate"></div>
+          </div>
+        </div>
+        <button id="btn-auth-signout" type="button" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-200 text-xs font-bold min-h-[44px]">Sign Out</button>
+      </div>
+
+      <div id="auth-oauth-wrap" class="space-y-2.5">
+        <button id="btn-auth-apple" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-zinc-950 hover:bg-zinc-900 border border-white/25 text-white text-xs sm:text-sm font-bold shadow-lg inline-flex items-center justify-center gap-2.5 min-h-[44px] transition active:scale-[0.98]">
+          <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/>
+          </svg>
+          <span>Continue with Apple</span>
+        </button>
+        <button id="btn-auth-google" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-xs sm:text-sm font-bold shadow-lg inline-flex items-center justify-center gap-2.5 min-h-[44px] transition active:scale-[0.98]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.08.72-2.46 1.15-4.22 1.15-3.24 0-5.99-2.19-6.97-5.14H1.02v3.14C3.03 21.13 7.21 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.03 14a7.18 7.18 0 0 1 0-4.58V6.28H1.02a12.01 12.01 0 0 0 0 10.86L5.03 14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.03 2.87 1.02 7.14l4.01 3.14C6.01 7.33 8.76 4.75 12 4.75Z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-white/10"></div>
+          <span class="text-[11px] font-medium text-zinc-500">or</span>
+          <div class="h-px flex-1 bg-white/10"></div>
+        </div>
+      </div>
+
+      <form id="form-auth" class="space-y-3">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-zinc-950 border border-white/10">
+          <button id="auth-mode-login" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white">Log In</button>
+          <button id="auth-mode-signup" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-zinc-400">Register</button>
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Email</label>
+          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-3 py-2.5 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full px-3 py-2.5 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+        </div>
+        <div id="auth-msg" class="hidden text-xs rounded-xl px-3 py-2"></div>
+        <button id="btn-auth-submit" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-bold min-h-[44px]">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tripsy-Style Search Activity Picker Modal -->
+  <div id="modal-act-picker" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-zinc-900 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="w-8"></div>
+        <h3 class="text-base font-bold text-white">Add Activity</h3>
+        <button id="btn-close-act-picker" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+
+
+      <!-- 4 Quick Circle Icons -->
+      <div id="ap-quick-circles" class="grid grid-cols-4 gap-2 p-3 rounded-2xl bg-zinc-950/70 border border-white/5 text-center">
+        <button type="button" data-pick-cat="flight" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-sky-500/20 border border-sky-500/30 text-sky-400 flex items-center justify-center group-hover:scale-105 transition"><i data-lucide="plane" class="w-5 h-5"></i></div>
+          <span class="text-[11px] font-medium text-zinc-300">Flight</span>
+        </button>
+        <button type="button" data-pick-cat="hotel" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 flex items-center justify-center group-hover:scale-105 transition"><i data-lucide="bed-double" class="w-5 h-5"></i></div>
+          <span class="text-[11px] font-medium text-zinc-300">Stay</span>
+        </button>
+        <button type="button" data-pick-cat="food" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center group-hover:scale-105 transition"><i data-lucide="utensils" class="w-5 h-5"></i></div>
+          <span class="text-[11px] font-medium text-zinc-300">Restaurant</span>
+        </button>
+        <button type="button" data-pick-cat="sightseeing" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 flex items-center justify-center group-hover:scale-105 transition"><i data-lucide="compass" class="w-5 h-5"></i></div>
+          <span class="text-[11px] font-medium text-zinc-300">Tour</span>
+        </button>
+      </div>
+
+      <div id="ap-groups-wrap" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Tripsy-Style Search Flight Modal -->
+  <div id="modal-flight-search" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-[55]">
+    <div class="bg-zinc-900 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <button id="btn-close-flight-search" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <h3 class="text-base font-bold text-white">Search Flight</h3>
+        <div class="w-9"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-zinc-950 border border-white/10">
+          <i data-lucide="plane" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+          <input id="fs-airline" type="text" maxlength="3" value="OD" placeholder="EK / OD" class="w-full bg-transparent text-base sm:text-sm font-bold uppercase text-white focus:outline-none" />
+        </div>
+        <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-zinc-950 border border-white/10">
+          <span class="text-xs font-bold text-zinc-400 shrink-0">#</span>
+          <input id="fs-number" type="text" inputmode="numeric" maxlength="5" value="294" placeholder="294" class="w-full bg-transparent text-base sm:text-sm font-bold text-white focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-zinc-950 border border-white/10">
+        <i data-lucide="calendar" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+        <input id="fs-date" type="text" value="25 Dec 2026" class="w-full bg-transparent text-base sm:text-sm text-white focus:outline-none" />
+      </div>
+
+      <div id="fs-results" class="space-y-2"></div>
+
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+        <span class="text-zinc-400">Unable to find what you want?</span>
+        <button id="btn-fs-manual" type="button" class="font-bold text-orange-400 hover:text-orange-300">Enter manually</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Smart Category-Adaptive Add / Edit Activity Modal -->
   <div id="modal-activity" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
@@ -659,7 +933,7 @@
           <div id="act-cost-wrap">
             <label class="block text-xs text-zinc-400 mb-1">Est. Cost &amp; Currency</label>
             <div class="flex gap-1">
-              <input id="act-cost" type="number" min="0" value="0" class="w-full px-2 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+              <input id="act-cost" type="number" inputmode="decimal" min="0" value="0" class="w-full px-2 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
               <select id="act-curr" class="px-1.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white">
                 <option value="IDR">IDR</option>
                 <option value="MYR">MYR</option>
@@ -705,7 +979,7 @@
           <div>
             <label class="block text-xs text-zinc-400 mb-1">Cost &amp; Currency</label>
             <div class="flex gap-1">
-              <input id="book-cost" type="number" min="0" value="0" required class="w-full px-2 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+              <input id="book-cost" type="number" inputmode="decimal" min="0" value="0" required class="w-full px-2 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
               <select id="book-curr" class="px-1.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white">
                 <option value="USD">USD</option>
                 <option value="IDR">IDR</option>
@@ -772,7 +1046,7 @@
             </div>
             <div>
               <label class="block text-[11px] text-zinc-400 mb-1">Nights</label>
-              <input id="book-nights" type="number" min="0" value="1" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+              <input id="book-nights" type="number" inputmode="decimal" min="0" value="1" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -993,11 +1267,11 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-xs text-zinc-400 mb-1">USD Exchanged ($)</label>
-            <input id="fx-usd" type="number" min="1" step="1" value="200" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+            <input id="fx-usd" type="number" inputmode="decimal" min="1" step="1" value="200" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
           </div>
           <div>
             <label class="block text-xs text-zinc-400 mb-1">Local Cash Received</label>
-            <input id="fx-received" type="number" min="1" step="1" value="3600000" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+            <input id="fx-received" type="number" inputmode="decimal" min="1" step="1" value="3600000" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
           </div>
         </div>
         <div>
@@ -1103,7 +1377,7 @@
         <div class="grid grid-cols-3 gap-2">
           <div class="col-span-2">
             <label class="block text-xs text-zinc-400 mb-1">Amount</label>
-            <input id="sc-amount" type="number" min="0" step="0.01" required class="w-full px-3 py-2 text-base bg-zinc-950 border border-white/15 rounded-xl text-white" />
+            <input id="sc-amount" type="number" inputmode="decimal" min="0" step="0.01" required class="w-full px-3 py-2 text-base bg-zinc-950 border border-white/15 rounded-xl text-white" />
           </div>
           <div>
             <label class="block text-xs text-zinc-400 mb-1">Currency</label>
@@ -1154,7 +1428,7 @@
           </div>
           <div>
             <label class="block text-xs text-zinc-400 mb-1">Amount</label>
-            <input id="esh-cost" type="number" min="0" step="any" class="w-full px-3 py-2 text-base bg-zinc-950 border border-white/15 rounded-xl text-white" />
+            <input id="esh-cost" type="number" inputmode="decimal" min="0" step="any" class="w-full px-3 py-2 text-base bg-zinc-950 border border-white/15 rounded-xl text-white" />
           </div>
         </div>
         <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs">
@@ -1449,6 +1723,91 @@
       ]
     };
 
+    const TRIPS_REG_KEY = 'goodtrips_registry_v1';
+    const ACTIVE_TRIP_KEY = 'goodtrips_active_trip_v1';
+    const TRIP_DATA_PREFIX = 'goodtrips_trip_';
+    const DEFAULT_TRIPS = [
+      { id: 'bali-kl-2026', title: 'Bali & Kuala Lumpur', route: 'MLE → KUL → DPS', datesText: 'Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults', isDefault: true }
+    ];
+
+    function loadTripsRegistry() {
+      try {
+        const list = JSON.parse(localStorage.getItem(TRIPS_REG_KEY) || 'null');
+        if (Array.isArray(list) && list.length) return list;
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_TRIPS));
+    }
+    function saveTripsRegistry(list) {
+      try { localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function getActiveTripId() {
+      const id = localStorage.getItem(ACTIVE_TRIP_KEY);
+      const list = loadTripsRegistry();
+      if (id && list.some(t => t.id === id)) return id;
+      return list[0].id;
+    }
+    function setActiveTripId(id) {
+      try { localStorage.setItem(ACTIVE_TRIP_KEY, id); } catch (e) {}
+    }
+    function getTripStorageKey(id) {
+      return TRIP_DATA_PREFIX + (id || 'bali-kl-2026');
+    }
+
+    function buildBlankTripState(meta) {
+      const [sy, sm, sd] = meta.startDate.split('-').map(Number);
+      const [ey, em, ed] = meta.endDate.split('-').map(Number);
+      const start = new Date(sy, sm - 1, sd);
+      const end = new Date(ey, em - 1, ed);
+      const days = [];
+      const cur = new Date(start);
+      let idx = 1;
+      const wdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      while (cur <= end && idx <= 60) {
+        const wd = wdays[cur.getDay()];
+        const mo = months[cur.getMonth()];
+        const dt = cur.getDate();
+        days.push({
+          id: 'd' + idx,
+          shortDate: `${mo} ${dt}`,
+          date: `${wd}, ${mo} ${dt}`,
+          phase: 'custom',
+          phaseLabel: meta.route || meta.title,
+          lodging: 'TBD',
+          stops: []
+        });
+        cur.setDate(cur.getDate() + 1);
+        idx++;
+      }
+      if (!days.length) {
+        days.push({ id: 'd1', shortDate: 'Day 1', date: 'Day 1', phase: 'custom', phaseLabel: meta.title, lodging: 'TBD', stops: [] });
+      }
+      return {
+        tripMeta: meta,
+        activeTab: 'itinerary',
+        selectedDayId: 'd1',
+        itineraryView: 'day',
+        checklistSubTab: 'tasks',
+        breakdownOpen: false,
+        guestMode: false,
+        hidePersonalBudget: false,
+        totalBudgetUsd: Number(meta.budget) || 2500,
+        hotelCapUsd: 100,
+        fxRates: { IDR: 18389, MYR: 4.14, MVR: 15.42 },
+        expFilterCat: 'all',
+        allocations: { Flights: 800, Hotels: 700, FerriesTransfers: 150, Food: 400, Activities: 250, Shopping: 150, Misc: 50 },
+        collaborators: [{ id: 'u1', name: 'You', role: 'owner', color: '#f97316' }],
+        bookings: [],
+        expenses: [],
+        exchanges: [],
+        shoppingList: [],
+        days,
+        checklist: []
+      };
+    }
+
+    let tripsRegistry = loadTripsRegistry();
+    let activeTripId = getActiveTripId();
     let state = loadState();
     let charts = { budgetBar: null, spendPie: null, dailyTrend: null };
 
@@ -1459,6 +1818,12 @@
           const inv = JSON.parse(decodeURIComponent(escape(atob(b64))));
           if (inv && inv.url && inv.anonKey && inv.tripId) {
             setSyncConfig({ url: inv.url, anonKey: inv.anonKey, tripId: inv.tripId, userName: inv.userName || 'Guest', role: inv.role || 'viewer', hideBudget: !!inv.hideBudget });
+            if (!tripsRegistry.some(t => t.id === inv.tripId)) {
+              tripsRegistry.push({ id: inv.tripId, title: inv.tripTitle || inv.tripId, route: inv.tripRoute || 'Shared Trip', datesText: 'Synced Trip' });
+              saveTripsRegistry(tripsRegistry);
+            }
+            activeTripId = inv.tripId;
+            setActiveTripId(activeTripId);
           }
         }
         if (window.location.hash && window.location.hash.startsWith('#plan=')) {
@@ -1471,11 +1836,19 @@
         }
       } catch (e) {}
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        // Migrate legacy v6 key into bali-kl-2026 on first load
+        const legacyRaw = localStorage.getItem(STORAGE_KEY);
+        const targetKey = getTripStorageKey(activeTripId);
+        if (activeTripId === 'bali-kl-2026' && legacyRaw && !localStorage.getItem(targetKey)) {
+          localStorage.setItem(targetKey, legacyRaw);
+        }
+        const raw = localStorage.getItem(targetKey);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.days) && Array.isArray(parsed.bookings)) {
-            return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+            return activeTripId === 'bali-kl-2026'
+              ? { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed }
+              : parsed;
           }
         }
       } catch (e) {}
@@ -1639,7 +2012,7 @@
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(getTripStorageKey(activeTripId), JSON.stringify(state)); } catch (e) {}
       if (!applyingRemote && supaClient && !state.guestMode) {
         clearTimeout(syncPushTimer);
         syncPushTimer = setTimeout(pushRemoteState, 400);
@@ -1648,7 +2021,7 @@
 
     async function pushRemoteState() {
       if (!supaClient || state.guestMode) return;
-      const cfg = getSyncConfig();
+      const cfg = { ...getSyncConfig(), tripId: activeTripId };
       if (!cfg.tripId || cfg.role === 'viewer') return;
       try {
         await supaClient.from('trip_rooms').upsert({
@@ -1661,7 +2034,7 @@
     }
 
     async function initSupabaseSync(showSuccessToast = false) {
-      const cfg = getSyncConfig();
+      const cfg = { ...getSyncConfig(), tripId: activeTripId };
       if (!cfg.url || !cfg.anonKey || !window.supabase) { updateSyncStatusUI(false); return; }
       try {
         supaClient = window.supabase.createClient(cfg.url, cfg.anonKey);
@@ -1670,7 +2043,7 @@
         if (data && data.data && Array.isArray(data.data.days)) {
           applyingRemote = true;
           state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...data.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(getTripStorageKey(activeTripId), JSON.stringify(state));
           renderAll();
           applyingRemote = false;
         } else {
@@ -1682,7 +2055,7 @@
             if (payload.new && payload.new.data && payload.new.updated_by !== cfg.userName) {
               applyingRemote = true;
               state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...payload.new.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              localStorage.setItem(getTripStorageKey(activeTripId), JSON.stringify(state));
               renderAll();
               applyingRemote = false;
               showToast(`Synced from ${payload.new.updated_by || 'Traveler'}`);
@@ -2144,8 +2517,10 @@
       }
     });
 
-    renderAll();
-    initSupabaseSync(false);
+    if (window.location.hash && (window.location.hash.startsWith('#sync=') || window.location.hash.startsWith('#plan='))) {
+      renderAll();
+      window.addEventListener('DOMContentLoaded', () => initSupabaseSync(false));
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -2277,7 +2652,7 @@
               <span class="font-semibold text-zinc-200">${labels[key]}</span>
               <div class="inline-flex items-center gap-1 bg-zinc-950 border border-white/15 rounded-lg px-2 py-0.5">
                 <span class="text-zinc-400">$</span>
-                <input type="number" min="0" step="25" value="${alloc}" ${state.guestMode ? 'disabled' : ''} data-action="edit-alloc" data-alloc-key="${key}" class="w-16 text-right font-semibold text-white bg-transparent focus:outline-none text-base sm:text-xs" />
+                <input type="number" inputmode="decimal" min="0" step="25" value="${alloc}" ${state.guestMode ? 'disabled' : ''} data-action="edit-alloc" data-alloc-key="${key}" class="w-16 text-right font-semibold text-white bg-transparent focus:outline-none text-base sm:text-xs" />
               </div>
             </div>
             <div class="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
@@ -2514,7 +2889,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                   <div class="personal-budget-el inline-flex items-center border border-white/15 rounded-xl px-2.5 py-1 bg-zinc-950">
                     <span class="text-xs text-zinc-400 mr-0.5">$</span>
-                    <input type="number" min="0" value="${Number(b.costUsd) || 0}" ${state.guestMode ? 'disabled' : ''} data-action="edit-booking-cost" data-booking-id="${b.id}" class="w-16 bg-transparent text-base sm:text-sm font-bold text-white focus:outline-none text-right" />
+                    <input type="number" inputmode="decimal" min="0" value="${Number(b.costUsd) || 0}" ${state.guestMode ? 'disabled' : ''} data-action="edit-booking-cost" data-booking-id="${b.id}" class="w-16 bg-transparent text-base sm:text-sm font-bold text-white focus:outline-none text-right" />
                   </div>
                   <button type="button" ${state.guestMode ? 'disabled' : ''} data-action="toggle-booking-status" data-booking-id="${b.id}" class="px-3 py-1.5 rounded-full text-[11px] font-semibold min-h-[32px] ${b.status === 'Booked' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">${escapeHtml(b.status)}</button>
                 </div>
@@ -2703,19 +3078,19 @@
         </div>
       `).join('');
 
-      // Spend by Trip Leg
-      const legs = [
-        { name: 'KL & Sanur Outbound', sub: 'Dec 25–26', dayIds: ['d1', 'd2'] },
-        { name: 'Nusa Lembongan', sub: 'Dec 27–28', dayIds: ['d3', 'd4'] },
-        { name: 'Bali & NYE', sub: 'Dec 29–Jan 2', dayIds: ['d5', 'd6', 'd7', 'd8', 'd9'] },
-        { name: 'Kuala Lumpur Return', sub: 'Jan 3–6', dayIds: ['d10', 'd11', 'd12', 'd13'] }
-      ];
-      const legStats = legs.map(leg => {
-        const legDays = state.days.filter(d => leg.dayIds.includes(d.id));
+      // Spend by Trip Leg (dynamic based on day phaseLabel)
+      const legMap = new Map();
+      state.days.forEach(d => {
+        const key = d.phaseLabel || 'Trip';
+        if (!legMap.has(key)) legMap.set(key, []);
+        legMap.get(key).push(d);
+      });
+      const legStats = [...legMap.entries()].map(([name, legDays]) => {
+        const sub = legDays.length > 1 ? `${legDays[0].shortDate}–${legDays[legDays.length - 1].shortDate}` : (legDays[0]?.shortDate || '');
         const shortDates = new Set(legDays.map(d => d.shortDate));
         const logged = state.expenses.filter(ex => shortDates.has(ex.date)).reduce((s, ex) => s + (ex.usdAmount !== undefined ? Number(ex.usdAmount) : toUsd(ex.amount, ex.currency)), 0);
         const planned = legDays.reduce((s, d) => s + d.stops.reduce((ss, st) => ss + (Number(st.costUsd) || 0), 0), 0);
-        return { ...leg, logged: Math.round(logged), planned: Math.round(planned) };
+        return { name, sub, logged: Math.round(logged), planned: Math.round(planned) };
       });
       const maxLeg = Math.max(1, ...legStats.map(l => Math.max(l.logged, l.planned)));
       document.getElementById('ana-legs-list').innerHTML = legStats.map(l => {
@@ -2935,7 +3310,18 @@
       if (eshPrev) eshPrev.textContent = `$${toUsd(eshAmt, eshCur).toFixed(2)} USD`;
     }
 
+    function renderHeaderMeta() {
+      const meta = state.tripMeta || tripsRegistry.find(t => t.id === activeTripId) || DEFAULT_TRIPS[0];
+      const titleEl = document.getElementById('header-trip-title');
+      const datesEl = document.getElementById('header-trip-dates');
+      const routeEl = document.getElementById('header-trip-route');
+      if (titleEl) titleEl.textContent = meta.title || 'My Trip';
+      if (datesEl) datesEl.textContent = meta.datesText || `${state.days.length} Days`;
+      if (routeEl) routeEl.textContent = meta.route || 'Trip';
+    }
+
     function renderAll() {
+      renderHeaderMeta();
       renderGuestMode();
       renderTabs();
       renderKPIs();
@@ -3068,14 +3454,7 @@
           updateUsdPreviews();
         }
       } else if (action === 'open-add-act') {
-        editingStopRef = null;
-        document.getElementById('form-activity').reset();
-        document.getElementById('act-day-id').value = actEl.dataset.dayId;
-        document.getElementById('modal-activity-title').textContent = 'Add Activity';
-        document.getElementById('act-curr').value = smartCurrencyForDay(actEl.dataset.dayId);
-        adaptActivityFormUI(document.getElementById('act-cat').value);
-        openModal('modal-activity');
-        updateUsdPreviews();
+        openActivityPicker(actEl.dataset.dayId);
       } else if (action === 'rate-stop') {
         const stop = state.days.find(d => d.id === actEl.dataset.dayId)?.stops.find(s => s.id === actEl.dataset.stopId);
         if (stop) {
@@ -3143,7 +3522,7 @@
       } else if (action === 'copy-user-invite') {
         const u = (state.collaborators || []).find(x => x.id === actEl.dataset.userId);
         if (u) {
-          const cfg = getSyncConfig();
+          const cfg = { ...getSyncConfig(), tripId: activeTripId };
           if (cfg.url && cfg.anonKey) {
             const payload = { url: cfg.url, anonKey: cfg.anonKey, tripId: cfg.tripId || 'bali-kl-2026', userName: u.name, role: u.role, hideBudget: u.role === 'viewer' && document.getElementById('share-hide-budget').checked };
             const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
@@ -3789,7 +4168,7 @@
       const list = document.getElementById('users-list');
       if (!list) return;
       const users = state.collaborators || [{ id: 'u1', name: 'You', role: 'owner', color: '#f97316' }];
-      const cfg = getSyncConfig();
+      const cfg = { ...getSyncConfig(), tripId: activeTripId };
       const hasCloud = !!(cfg.url && cfg.anonKey);
       list.innerHTML = users.map(u => `
         <div class="flex items-center justify-between gap-2 bg-zinc-950/70 border border-white/10 rounded-xl px-2.5 py-2 text-xs">
@@ -3808,7 +4187,7 @@
     }
 
     function openShareModal() {
-      const cfg = getSyncConfig();
+      const cfg = { ...getSyncConfig(), tripId: activeTripId };
       document.getElementById('sync-trip-id').value = cfg.tripId || 'bali-kl-2026';
       document.getElementById('sync-url').value = cfg.url || '';
       document.getElementById('sync-key').value = cfg.anonKey || '';
@@ -3842,7 +4221,7 @@
       const url = document.getElementById('sync-url').value.trim();
       const anonKey = document.getElementById('sync-key').value.trim();
       if (!url || !anonKey) { showToast('Enter Supabase URL & Anon Key'); return; }
-      const cfg = getSyncConfig();
+      const cfg = { ...getSyncConfig(), tripId: activeTripId };
       setSyncConfig({ ...cfg, tripId, url, anonKey, disconnected: false });
       initSupabaseSync(true);
     });
@@ -3920,16 +4299,808 @@
     document.getElementById('btn-export-json').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'bali_kl_trip_plan.json'; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = `${activeTripId}_plan.json`; a.click();
       URL.revokeObjectURL(url); showToast('Exported JSON');
     });
 
     document.getElementById('btn-reset-prompt').addEventListener('click', () => openModal('modal-reset'));
     document.getElementById('btn-cancel-reset').addEventListener('click', () => closeModal('modal-reset'));
     document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState(); closeModal('modal-reset'); renderAll(); showToast('Plan reset to default');
+      if (activeTripId === 'bali-kl-2026') {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      } else {
+        const meta = state.tripMeta || tripsRegistry.find(t => t.id === activeTripId);
+        state = buildBlankTripState(meta || { id: activeTripId, title: 'My Trip', route: 'Trip', startDate: '2027-01-01', endDate: '2027-01-03', budget: 2500 });
+      }
+      saveState(); closeModal('modal-reset'); renderAll(); showToast('Trip reset');
     });
+
+    // --- Multi-Trip Switcher & Creator ---
+    function switchTrip(tripId) {
+      if (!tripId) return;
+      saveState();
+      activeTripId = tripId;
+      setActiveTripId(tripId);
+      const raw = localStorage.getItem(getTripStorageKey(tripId));
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          state = tripId === 'bali-kl-2026' ? { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed } : parsed;
+        } catch (e) { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+      } else if (tripId === 'bali-kl-2026') {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      } else {
+        const meta = tripsRegistry.find(t => t.id === tripId);
+        state = buildBlankTripState(meta || { id: tripId, title: tripId, route: 'Trip', startDate: '2027-01-01', endDate: '2027-01-03', budget: 2500 });
+      }
+      renderAll();
+      initSupabaseSync(false);
+      closeModal('modal-trips');
+      const curMeta = state.tripMeta || tripsRegistry.find(t => t.id === tripId);
+      showToast(`Opened ${curMeta?.title || tripId}`);
+    }
+
+    function renderTripsList() {
+      tripsRegistry = loadTripsRegistry();
+      const wrap = document.getElementById('trips-list');
+      if (!wrap) return;
+      wrap.innerHTML = tripsRegistry.map(t => {
+        const isActive = t.id === activeTripId;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${isActive ? 'bg-orange-500/15 border-orange-500/40' : 'bg-white/5 border-white/10 hover:border-white/25'} transition">
+            <button type="button" data-action="select-trip" data-trip-id="${escapeHtml(t.id)}" class="flex-1 text-left min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-white truncate">${escapeHtml(t.title)}</span>
+                ${isActive ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-orange-500/25 text-orange-200">Active</span>' : ''}
+              </div>
+              <div class="text-[11px] text-zinc-400 truncate mt-0.5">${escapeHtml(t.route || '')}${t.datesText ? ' · ' + escapeHtml(t.datesText) : ''}</div>
+            </button>
+            ${tripsRegistry.length > 1 ? `<button type="button" data-action="delete-trip" data-trip-id="${escapeHtml(t.id)}" class="p-2 text-zinc-500 hover:text-rose-400 shrink-0" title="Delete trip"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    const HERO_PALETTES = [
+      'from-amber-500/75 via-rose-500/55 to-teal-500/75',
+      'from-indigo-500/75 via-purple-500/55 to-pink-500/75',
+      'from-teal-500/75 via-cyan-500/55 to-blue-600/75',
+      'from-orange-500/75 via-amber-500/55 to-emerald-500/75'
+    ];
+    const PRESET_COVER_PHOTOS = [
+      { label: 'Bali Coast', url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Skyline', url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Tropical', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Mountains', url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=75' }
+    ];
+    let ntCoverDataUrl = '';
+    let editingCoverTripId = null;
+    let drStart = '2026-12-10';
+    let drEnd = '2026-12-24';
+    let drPickingEnd = false;
+
+    function formatShortTripsyDate(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return `${d} ${months[m - 1]} ${y}`;
+    }
+
+    function updateNewTripDatesUI(startIso, endIso) {
+      document.getElementById('nt-start').value = startIso;
+      document.getElementById('nt-end').value = endIso;
+      const [sy, sm, sd] = startIso.split('-').map(Number);
+      const [ey, em, ed] = endIso.split('-').map(Number);
+      const sObj = new Date(sy, sm - 1, sd);
+      const eObj = new Date(ey, em - 1, ed);
+      const dayCount = Math.max(1, Math.round((eObj - sObj) / 86400000) + 1);
+      document.getElementById('nt-days-label').textContent = `${dayCount} day${dayCount === 1 ? '' : 's'}`;
+      document.getElementById('nt-dates-label').textContent = `${formatShortTripsyDate(startIso)} → ${formatShortTripsyDate(endIso)}`;
+    }
+
+    function renderPresetPhotoThumbs() {
+      const wrap = document.getElementById('nt-preset-photos');
+      if (!wrap) return;
+      wrap.innerHTML = PRESET_COVER_PHOTOS.map((ph, i) => `
+        <button type="button" data-nt-photo="${i}" class="relative h-12 rounded-xl overflow-hidden border border-white/15 hover:border-orange-400 transition group">
+          <img src="${ph.url}" alt="${ph.label}" class="w-full h-full object-cover" />
+          <span class="absolute inset-x-0 bottom-0 bg-black/55 text-[9px] font-semibold text-white py-0.5 text-center">${ph.label}</span>
+        </button>`).join('');
+    }
+
+    function applyNtCoverPreview(val) {
+      const preview = document.getElementById('nt-cover-preview');
+      const imgLayer = document.getElementById('nt-cover-img-layer');
+      document.getElementById('nt-bg-value').value = String(val);
+      if (typeof val === 'string' && (val.startsWith('data:') || val.startsWith('http'))) {
+        ntCoverDataUrl = val;
+        imgLayer.style.backgroundImage = `url("${val}")`;
+        imgLayer.classList.remove('hidden');
+      } else {
+        ntCoverDataUrl = '';
+        imgLayer.classList.add('hidden');
+        const idx = Number(val) || 0;
+        preview.className = `relative min-h-[290px] p-5 flex flex-col justify-between bg-gradient-to-br ${HERO_PALETTES[idx % HERO_PALETTES.length]} transition-all`;
+      }
+    }
+
+    function openTripsModal() {
+      renderTripsList();
+      renderPresetPhotoThumbs();
+      const s = document.getElementById('nt-start').value || '2026-12-10';
+      const e = document.getElementById('nt-end').value || '2026-12-24';
+      updateNewTripDatesUI(s, e);
+      const curBg = document.getElementById('nt-bg-value').value;
+      applyNtCoverPreview(curBg && curBg !== '0' ? curBg : PRESET_COVER_PHOTOS[0].url);
+      openModal('modal-trips');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.getElementById('btn-trip-switcher').addEventListener('click', openTripsModal);
+    document.getElementById('btn-trip-title-switch').addEventListener('click', openTripsModal);
+    document.getElementById('btn-close-trips-modal').addEventListener('click', () => closeModal('modal-trips'));
+
+    document.getElementById('btn-nt-change-bg').addEventListener('click', () => {
+      document.getElementById('nt-bg-picker').classList.toggle('hidden');
+    });
+    document.getElementById('nt-bg-picker').addEventListener('click', (e) => {
+      const gradBtn = e.target.closest('[data-nt-grad]');
+      if (gradBtn) {
+        applyNtCoverPreview(gradBtn.dataset.ntGrad);
+        document.querySelectorAll('[data-nt-grad]').forEach(b => b.classList.toggle('ring-2', b === gradBtn));
+        document.querySelectorAll('[data-nt-grad]').forEach(b => b.classList.toggle('ring-white/80', b === gradBtn));
+        return;
+      }
+      const photoBtn = e.target.closest('[data-nt-photo]');
+      if (photoBtn) {
+        const ph = PRESET_COVER_PHOTOS[Number(photoBtn.dataset.ntPhoto)];
+        if (ph) applyNtCoverPreview(ph.url);
+      }
+    });
+    document.getElementById('btn-nt-upload-bg').addEventListener('click', () => document.getElementById('nt-bg-file').click());
+    document.getElementById('nt-bg-file').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => applyNtCoverPreview(String(r.result || ''));
+      r.readAsDataURL(f);
+    });
+
+    // Range Calendar Picker
+    function renderDateRangeCalendar() {
+      const wrap = document.getElementById('dr-months-wrap');
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const shortM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const sIso = drStart <= drEnd ? drStart : drEnd;
+      const eIso = drStart <= drEnd ? drEnd : drStart;
+      const fmtHdr = (iso) => {
+        const [, m, d] = iso.split('-').map(Number);
+        return `${d} ${shortM[m - 1]}`;
+      };
+      document.getElementById('dr-header-range').textContent = drEnd ? `${fmtHdr(sIso)} → ${fmtHdr(eIso)}` : `${fmtHdr(sIso)} → End`;
+
+      const startBase = new Date(2026, 11, 1);
+      let htmlOut = '';
+      for (let mOff = 0; mOff < 13; mOff++) {
+        const dt = new Date(startBase.getFullYear(), startBase.getMonth() + mOff, 1);
+        const y = dt.getFullYear();
+        const m = dt.getMonth();
+        const firstDay = dt.getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        let cells = '';
+        for (let b = 0; b < firstDay; b++) cells += '<div></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const isStart = iso === sIso;
+          const isEnd = iso === eIso;
+          const inRange = drEnd && iso > sIso && iso < eIso;
+          const isToday = iso === todayIso;
+          const wrapCls = inRange ? 'bg-white/10' : (isStart && drEnd && sIso !== eIso ? 'bg-gradient-to-r from-transparent via-white/10 to-white/10' : (isEnd && sIso !== eIso ? 'bg-gradient-to-l from-transparent via-white/10 to-white/10' : ''));
+          const btnCls = (isStart || isEnd)
+            ? 'bg-orange-500 text-white font-bold shadow-lg shadow-orange-500/40'
+            : (inRange ? 'text-white font-semibold' : 'text-zinc-200 hover:bg-white/10');
+          cells += `
+            <div class="flex items-center justify-center py-0.5 ${wrapCls}">
+              <button type="button" data-dr-date="${iso}" class="relative w-10 h-10 rounded-full text-sm flex items-center justify-center transition ${btnCls}">
+                <span>${d}</span>
+                ${isToday ? '<span class="absolute bottom-1 w-1 h-1 rounded-full bg-orange-400"></span>' : ''}
+              </button>
+            </div>`;
+        }
+        htmlOut += `
+          <div class="space-y-2.5">
+            <div class="text-lg font-bold text-white px-1">${months[m]} ${y}</div>
+            <div class="grid grid-cols-7 gap-y-1">${cells}</div>
+          </div>`;
+      }
+      wrap.innerHTML = htmlOut;
+    }
+
+    document.getElementById('btn-nt-change-dates').addEventListener('click', () => {
+      drStart = document.getElementById('nt-start').value || '2026-12-10';
+      drEnd = document.getElementById('nt-end').value || '2026-12-24';
+      drPickingEnd = false;
+      renderDateRangeCalendar();
+      openModal('modal-date-range');
+    });
+    document.getElementById('dr-months-wrap').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dr-date]');
+      if (!btn) return;
+      const iso = btn.dataset.drDate;
+      if (!drPickingEnd) {
+        drStart = iso;
+        drEnd = '';
+        drPickingEnd = true;
+      } else {
+        if (iso < drStart) { drEnd = drStart; drStart = iso; }
+        else { drEnd = iso; }
+        drPickingEnd = false;
+      }
+      renderDateRangeCalendar();
+    });
+    document.getElementById('btn-dr-cancel').addEventListener('click', () => closeModal('modal-date-range'));
+    document.getElementById('btn-dr-confirm').addEventListener('click', () => {
+      const s = drStart || '2026-12-10';
+      const e = drEnd || s;
+      updateNewTripDatesUI(s <= e ? s : e, s <= e ? e : s);
+      closeModal('modal-date-range');
+    });
+
+    document.getElementById('trips-list')?.addEventListener('click', (e) => {
+      const sel = e.target.closest('[data-action="select-trip"]');
+      if (sel) { switchTrip(sel.dataset.tripId); return; }
+      const del = e.target.closest('[data-action="delete-trip"]');
+      if (del) {
+        const id = del.dataset.tripId;
+        if (tripsRegistry.length <= 1) return;
+        tripsRegistry = tripsRegistry.filter(t => t.id !== id);
+        saveTripsRegistry(tripsRegistry);
+        try { localStorage.removeItem(getTripStorageKey(id)); } catch (err) {}
+        if (activeTripId === id) {
+          switchTrip(tripsRegistry[0].id);
+        } else {
+          renderTripsList();
+        }
+        showToast('Trip deleted');
+      }
+    });
+
+    document.getElementById('form-new-trip').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('nt-title').value.trim();
+      const route = document.getElementById('nt-route').value.trim() || title;
+      const startDate = document.getElementById('nt-start').value || '2026-12-10';
+      const endDate = document.getElementById('nt-end').value || startDate;
+      const budget = Math.max(0, Number(document.getElementById('nt-budget').value) || 0);
+      const pax = Math.max(1, parseInt(document.getElementById('nt-travelers').value, 10) || 2); const travelers = `${pax} Traveler${pax === 1 ? '' : 's'}`;
+      const coverBg = ntCoverDataUrl || document.getElementById('nt-bg-value').value || '0';
+      if (!title || !startDate || !endDate) return;
+
+      const [sy, sm, sd] = startDate.split('-').map(Number);
+      const [ey, em, ed] = endDate.split('-').map(Number);
+      const sObj = new Date(sy, sm - 1, sd);
+      const eObj = new Date(ey, em - 1, ed);
+      const dayCount = Math.max(1, Math.round((eObj - sObj) / 86400000) + 1);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const datesText = `${months[sObj.getMonth()]} ${sObj.getDate()}, ${sy} – ${months[eObj.getMonth()]} ${eObj.getDate()}, ${ey} · ${dayCount} Days · ${travelers}`;
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'trip';
+      const id = `${slug}-${Date.now().toString(36)}`;
+
+      const meta = { id, title, route, startDate, endDate, budget, travelers, datesText, coverBg };
+      const newState = buildBlankTripState(meta);
+      tripsRegistry.push(meta);
+      saveTripsRegistry(tripsRegistry);
+      try { localStorage.setItem(getTripStorageKey(id), JSON.stringify(newState)); } catch (err) {}
+      e.target.reset();
+      ntCoverDataUrl = '';
+      enterTrip(id);
+      closeModal('modal-trips');
+    });
+
+    function renderTripHeroCard(t, idx, isPast) {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(getTripStorageKey(t.id)) || 'null'); } catch (e) {}
+      if (!saved && t.id === 'bali-kl-2026') saved = DEFAULT_STATE;
+      const isCurrent = t.id === activeTripId && !isPast;
+      const budget = saved ? (Number(saved.totalBudgetUsd) || 0) : (Number(t.budget) || 0);
+      const committed = (saved?.bookings || []).reduce((s, b) => s + (Number(b.costUsd) || 0), 0);
+      const spent = (saved?.expenses || []).reduce((s, e) => s + (Number(e.usdAmount) || 0), 0);
+      const balance = budget - (committed + spent);
+      const daysLen = saved?.days?.length || 0;
+      const bookLen = saved?.bookings?.length || 0;
+      const defaultPhoto = t.id === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '';
+      const coverSource = t.coverBg || defaultPhoto;
+      const isPhoto = typeof coverSource === 'string' && (coverSource.startsWith('data:') || coverSource.startsWith('http'));
+      const gradIdx = !isPhoto && coverSource !== '' ? (Number(coverSource) || 0) : idx;
+      const grad = HERO_PALETTES[gradIdx % HERO_PALETTES.length];
+      return `
+        <div class="group relative rounded-3xl overflow-hidden border ${isCurrent ? 'border-emerald-400/50 shadow-2xl shadow-orange-500/15' : 'border-white/15 shadow-xl'} ${isPast ? 'opacity-80' : ''} transition hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-gradient-to-br ${grad}"></div>
+          ${isPhoto ? `<img src="${coverSource}" alt="${escapeHtml(t.title)}" loading="lazy" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/45 to-zinc-950/20"></div>
+
+          <div class="relative p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${isCurrent ? 'bg-emerald-500/90 text-zinc-950 shadow-lg shadow-emerald-500/30' : isPast ? 'bg-zinc-800/90 text-zinc-300 border border-white/15' : 'bg-white/20 backdrop-blur-md text-white'}">
+                <span class="w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-zinc-950' : isPast ? 'bg-zinc-400' : 'bg-white'}"></span>
+                <span>${isPast ? 'Past' : isCurrent ? 'Current' : 'Planned'}</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="home-change-cover" data-trip-id="${escapeHtml(t.id)}" class="p-2 rounded-full bg-black/35 hover:bg-white/25 text-white/85 hover:text-white transition" title="Change cover photo"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>
+                ${tripsRegistry.length > 1 ? `<button type="button" data-action="home-delete-trip" data-trip-id="${escapeHtml(t.id)}" class="p-2 rounded-full bg-black/35 hover:bg-rose-500/80 text-white/80 hover:text-white transition" title="Delete trip"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+              </div>
+            </div>
+
+            <button type="button" data-action="home-open-trip" data-trip-id="${escapeHtml(t.id)}" class="w-full text-center space-y-1.5 py-1">
+              <h4 class="text-2xl font-bold text-white tracking-tight drop-shadow-sm">${escapeHtml(t.title)}</h4>
+              <div class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white/90">
+                <i data-lucide="plane" class="w-3.5 h-3.5 text-orange-300"></i>
+                <span>${escapeHtml(t.route || 'Trip')}</span>
+              </div>
+              <p class="text-[11px] text-white/75">${escapeHtml(t.datesText || `${daysLen} Days`)}</p>
+            </button>
+
+            <button type="button" data-action="home-open-trip" data-trip-id="${escapeHtml(t.id)}" class="w-full grid grid-cols-4 gap-1.5">
+              <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 py-2.5 px-1.5 text-center">
+                <i data-lucide="calendar" class="w-4 h-4 text-white/90 mx-auto mb-1"></i>
+                <div class="text-sm sm:text-base font-bold text-white leading-tight">${daysLen}</div>
+                <div class="text-[10px] text-white/75">Days</div>
+              </div>
+              <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 py-2.5 px-1.5 text-center">
+                <i data-lucide="ticket" class="w-4 h-4 text-white/90 mx-auto mb-1"></i>
+                <div class="text-sm sm:text-base font-bold text-white leading-tight">${bookLen}</div>
+                <div class="text-[10px] text-white/75">Bookings</div>
+              </div>
+              <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 py-2.5 px-1.5 text-center">
+                <i data-lucide="wallet" class="w-4 h-4 text-white/90 mx-auto mb-1"></i>
+                <div class="text-sm sm:text-base font-bold text-white leading-tight">$${budget.toLocaleString()}</div>
+                <div class="text-[10px] text-white/75">Budget</div>
+              </div>
+              <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 py-2.5 px-1.5 text-center">
+                <i data-lucide="piggy-bank" class="w-4 h-4 ${balance < 0 ? 'text-rose-300' : 'text-emerald-300'} mx-auto mb-1"></i>
+                <div class="text-sm sm:text-base font-bold ${balance < 0 ? 'text-rose-300' : 'text-emerald-300'} leading-tight">${balance < 0 ? '-$' + Math.abs(balance).toLocaleString() : '$' + balance.toLocaleString()}</div>
+                <div class="text-[10px] text-white/75">Balance</div>
+              </div>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderHomeTrips() {
+      tripsRegistry = loadTripsRegistry();
+      const grid = document.getElementById('home-trips-grid');
+      const pastGrid = document.getElementById('home-past-trips-grid');
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const upcoming = tripsRegistry.filter(t => !t.endDate || t.endDate >= todayIso);
+      const past = tripsRegistry.filter(t => t.endDate && t.endDate < todayIso);
+
+      const cntEl = document.getElementById('home-trips-count');
+      if (cntEl) cntEl.textContent = `${upcoming.length} trip${upcoming.length === 1 ? '' : 's'}`;
+      const pastCntEl = document.getElementById('home-past-count');
+      if (pastCntEl) pastCntEl.textContent = `${past.length} trip${past.length === 1 ? '' : 's'}`;
+
+      if (grid) {
+        grid.innerHTML = upcoming.length
+          ? upcoming.map((t, i) => renderTripHeroCard(t, i, false)).join('')
+          : `<div class="col-span-full rounded-3xl border border-dashed border-white/15 bg-white/5 p-6 text-center text-xs text-zinc-400">No upcoming trips yet — tap <strong class="text-orange-400">+ New Trip</strong> below to start planning.</div>`;
+      }
+      if (pastGrid) {
+        pastGrid.innerHTML = past.length
+          ? past.map((t, i) => renderTripHeroCard(t, i + 2, true)).join('')
+          : `<div class="col-span-full rounded-2xl border border-white/10 bg-zinc-900/70 p-4 text-center text-xs text-zinc-500">No past trips yet — completed trips will appear here automatically.</div>`;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function showHomeScreen() {
+      renderHomeTrips();
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('bottom-nav').classList.add('hidden');
+      document.getElementById('btn-fab-expense').classList.add('hidden');
+      document.getElementById('home-screen').classList.remove('hidden');
+      document.getElementById('home-bottom-bar').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function enterTrip(tripId) {
+      if (tripId && tripId !== activeTripId) {
+        switchTrip(tripId);
+      } else {
+        renderAll();
+        if (!supaClient) initSupabaseSync(false);
+      }
+      document.getElementById('home-screen').classList.add('hidden');
+      document.getElementById('home-bottom-bar').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      document.getElementById('bottom-nav').classList.remove('hidden');
+      if (!state.guestMode) document.getElementById('btn-fab-expense').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.getElementById('btn-back-to-home').addEventListener('click', showHomeScreen);
+    document.getElementById('btn-home-new-trip').addEventListener('click', () => {
+      openTripsModal();
+      setTimeout(() => document.getElementById('nt-title')?.focus(), 120);
+    });
+    document.getElementById('home-cover-file')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f || !editingCoverTripId) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const idx = tripsRegistry.findIndex(t => t.id === editingCoverTripId);
+        if (idx >= 0) {
+          tripsRegistry[idx].coverBg = String(r.result || '');
+          saveTripsRegistry(tripsRegistry);
+          renderHomeTrips();
+          showToast('Cover photo updated');
+        }
+        editingCoverTripId = null;
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    });
+
+    const handleHomeTripCardClick = (e) => {
+      const covBtn = e.target.closest('[data-action="home-change-cover"]');
+      if (covBtn) {
+        editingCoverTripId = covBtn.dataset.tripId;
+        document.getElementById('home-cover-file')?.click();
+        return;
+      }
+      const openBtn = e.target.closest('[data-action="home-open-trip"]');
+      if (openBtn) { enterTrip(openBtn.dataset.tripId); return; }
+      const delBtn = e.target.closest('[data-action="home-delete-trip"]');
+      if (delBtn) {
+        const id = delBtn.dataset.tripId;
+        if (tripsRegistry.length <= 1) return;
+        tripsRegistry = tripsRegistry.filter(t => t.id !== id);
+        saveTripsRegistry(tripsRegistry);
+        try { localStorage.removeItem(getTripStorageKey(id)); } catch (err) {}
+        if (activeTripId === id) activeTripId = tripsRegistry[0].id;
+        setActiveTripId(activeTripId);
+        renderHomeTrips();
+        showToast('Trip deleted');
+      }
+    };
+    document.getElementById('home-trips-grid').addEventListener('click', handleHomeTripCardClick);
+    document.getElementById('home-past-trips-grid').addEventListener('click', handleHomeTripCardClick);
+
+    // Supabase Auth (Login / Register / Sign Out)
+    let authMode = 'login';
+    let currentAuthUser = null;
+
+    function ensureAuthClient() {
+      if (supaClient) return supaClient;
+      if (window.supabase) {
+        const cfg = loadSyncCfg();
+        if (cfg.url && cfg.anonKey) {
+          supaClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+        }
+      }
+      return supaClient;
+    }
+
+    function updateAuthUI(user) {
+      currentAuthUser = user || null;
+      const displayLabel = user ? (user.user_metadata?.full_name || user.email || 'Signed in') : 'Log in / Sign up';
+      const lbl = document.getElementById('home-auth-label');
+      if (lbl) lbl.textContent = displayLabel;
+      const signedInView = document.getElementById('auth-signed-in-view');
+      const formAuth = document.getElementById('form-auth');
+      const oauthWrap = document.getElementById('auth-oauth-wrap');
+      if (signedInView && formAuth) {
+        if (user) {
+          document.getElementById('auth-user-email').textContent = user.email || displayLabel;
+          signedInView.classList.remove('hidden');
+          formAuth.classList.add('hidden');
+          if (oauthWrap) oauthWrap.classList.add('hidden');
+        } else {
+          signedInView.classList.add('hidden');
+          formAuth.classList.remove('hidden');
+          if (oauthWrap) oauthWrap.classList.remove('hidden');
+        }
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const loginBtn = document.getElementById('auth-mode-login');
+      const signupBtn = document.getElementById('auth-mode-signup');
+      const submitBtn = document.getElementById('btn-auth-submit');
+      if (mode === 'login') {
+        loginBtn.className = 'py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white';
+        signupBtn.className = 'py-1.5 rounded-lg text-xs font-semibold text-zinc-400';
+        submitBtn.textContent = 'Log In';
+      } else {
+        signupBtn.className = 'py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white';
+        loginBtn.className = 'py-1.5 rounded-lg text-xs font-semibold text-zinc-400';
+        submitBtn.textContent = 'Create Account';
+      }
+      document.getElementById('auth-msg').classList.add('hidden');
+    }
+
+    document.getElementById('btn-home-auth').addEventListener('click', () => {
+      updateAuthUI(currentAuthUser);
+      openModal('modal-auth');
+      if (window.lucide) window.lucide.createIcons();
+    });
+    document.getElementById('btn-close-auth-modal').addEventListener('click', () => closeModal('modal-auth'));
+    document.getElementById('auth-mode-login').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('auth-mode-signup').addEventListener('click', () => setAuthMode('signup'));
+
+    async function startOAuthLogin(provider) {
+      const client = ensureAuthClient();
+      const msgEl = document.getElementById('auth-msg');
+      if (!client) {
+        msgEl.textContent = 'Supabase client unavailable offline.';
+        msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+        return;
+      }
+      const redirectTo = window.location.origin.startsWith('http')
+        ? window.location.origin + window.location.pathname
+        : 'https://ibamby.github.io/GoodTrips/';
+      const { error } = await client.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo }
+      });
+      if (error) {
+        msgEl.textContent = error.message || `${provider} sign-in failed.`;
+        msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+      }
+    }
+    document.getElementById('btn-auth-apple').addEventListener('click', () => startOAuthLogin('apple'));
+    document.getElementById('btn-auth-google').addEventListener('click', () => startOAuthLogin('google'));
+
+    document.getElementById('form-auth').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const client = ensureAuthClient();
+      const msgEl = document.getElementById('auth-msg');
+      if (!client) {
+        msgEl.textContent = 'Supabase client unavailable offline.';
+        msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+        return;
+      }
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const submitBtn = document.getElementById('btn-auth-submit');
+      submitBtn.disabled = true;
+      try {
+        const res = authMode === 'login'
+          ? await client.auth.signInWithPassword({ email, password })
+          : await client.auth.signUp({ email, password });
+        if (res.error) throw res.error;
+        if (res.data?.user) {
+          updateAuthUI(res.data.user);
+          if (authMode === 'signup' && !res.data.session) {
+            msgEl.textContent = 'Check your email to confirm your account.';
+            msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-emerald-500/20 text-emerald-200 border border-emerald-500/30';
+          } else {
+            closeModal('modal-auth');
+            showToast(`Signed in as ${res.data.user.email}`);
+          }
+        }
+      } catch (err) {
+        msgEl.textContent = err.message || 'Authentication failed';
+        msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('btn-auth-signout').addEventListener('click', async () => {
+      const client = ensureAuthClient();
+      if (client) await client.auth.signOut();
+      updateAuthUI(null);
+      closeModal('modal-auth');
+      showToast('Signed out');
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) window.lucide.createIcons();
+      const client = ensureAuthClient();
+      if (!client) return;
+      try {
+        const { data } = await client.auth.getUser();
+        if (data?.user) updateAuthUI(data.user);
+        client.auth.onAuthStateChange((_ev, session) => updateAuthUI(session?.user || null));
+      } catch (e) {}
+    });
+
+    // Tripsy-Style Search Activity Picker & Flight Search
+    const PICKER_GROUPS = [
+      {
+        title: 'Stays & Accommodation',
+        items: [
+          { label: 'Stays', cat: 'hotel', icon: 'bed-double', cls: 'bg-purple-500/20 text-purple-400' },
+          { label: 'Campground', cat: 'hotel', icon: 'tent', cls: 'bg-emerald-500/20 text-emerald-400' }
+        ]
+      },
+      {
+        title: 'Transportation',
+        items: [
+          { label: 'Flights', cat: 'flight', icon: 'plane', cls: 'bg-sky-500/20 text-sky-400' },
+          { label: 'Transfer / Grab', cat: 'transfer', icon: 'car', cls: 'bg-blue-500/20 text-blue-400' },
+          { label: 'Train', cat: 'transfer', icon: 'train-front', cls: 'bg-indigo-500/20 text-indigo-400' },
+          { label: 'Car Rental', cat: 'transfer', icon: 'key-round', cls: 'bg-cyan-500/20 text-cyan-400' },
+          { label: 'Ferry / Boat', cat: 'ferry', icon: 'ship', cls: 'bg-teal-500/20 text-teal-400' }
+        ]
+      },
+      {
+        title: 'Food & Drink',
+        items: [
+          { label: 'Restaurant', cat: 'food', icon: 'utensils', cls: 'bg-amber-500/20 text-amber-400' },
+          { label: 'Cafe & Bakery', cat: 'food', icon: 'coffee', cls: 'bg-orange-500/20 text-orange-400' },
+          { label: 'Bar & Beach Club', cat: 'nightlife', icon: 'martini', cls: 'bg-pink-500/20 text-pink-400' }
+        ]
+      },
+      {
+        title: 'Activities & Shopping',
+        items: [
+          { label: 'Sightseeing & Tour', cat: 'sightseeing', icon: 'compass', cls: 'bg-rose-500/20 text-rose-400' },
+          { label: 'Shopping', cat: 'shopping', icon: 'shopping-bag', cls: 'bg-fuchsia-500/20 text-fuchsia-400' }
+        ]
+      }
+    ];
+    let pickerDayId = 'd1';
+
+    function renderActivityPickerGroups(filter = '') {
+      const q = filter.trim().toLowerCase();
+      document.getElementById('ap-groups-wrap').innerHTML = PICKER_GROUPS.map(g => {
+        const matched = g.items.filter(it => !q || it.label.toLowerCase().includes(q));
+        if (!matched.length) return '';
+        return `
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-zinc-400 px-1">${g.title}</div>
+            <div class="rounded-2xl bg-zinc-950/80 border border-white/10 divide-y divide-white/5 overflow-hidden">
+              ${matched.map(it => `
+                <button type="button" data-pick-cat="${it.cat}" data-pick-label="${it.label}" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-white/5 transition text-left">
+                  <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-full ${it.cls} flex items-center justify-center shrink-0"><i data-lucide="${it.icon}" class="w-3.5 h-3.5"></i></div>
+                    <span class="text-sm font-semibold text-white">${it.label}</span>
+                  </div>
+                  <i data-lucide="corner-down-right" class="w-4 h-4 text-zinc-500"></i>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openActivityPicker(dayId) {
+      pickerDayId = dayId;
+      renderActivityPickerGroups('');
+      openModal('modal-act-picker');
+    }
+
+    function launchActivityModalFromPicker(cat, prefillTitle = '', prefillFlight = null) {
+      closeModal('modal-act-picker');
+      closeModal('modal-flight-search');
+      editingStopRef = null;
+      document.getElementById('form-activity').reset();
+      document.getElementById('act-day-id').value = pickerDayId;
+      document.getElementById('modal-activity-title').textContent = 'Add Activity';
+      document.getElementById('act-cat').value = cat;
+      document.getElementById('act-curr').value = smartCurrencyForDay(pickerDayId);
+      adaptActivityFormUI(cat);
+      if (prefillTitle) document.getElementById('act-title').value = prefillTitle;
+      if (prefillFlight) {
+        document.getElementById('act-flt-from').value = prefillFlight.from;
+        document.getElementById('act-flt-to').value = prefillFlight.to;
+        document.getElementById('act-flt-no').value = prefillFlight.code;
+        document.getElementById('act-time').value = prefillFlight.dep;
+        document.getElementById('act-flt-arr').value = prefillFlight.arr;
+        document.getElementById('act-flt-dur').value = prefillFlight.dur;
+        document.getElementById('act-flt-airline').value = prefillFlight.airline;
+        document.getElementById('act-title').value = `${prefillFlight.from} → ${prefillFlight.to} (${prefillFlight.code})`;
+        document.getElementById('act-location').value = `${prefillFlight.from} → ${prefillFlight.to}`;
+      }
+      openModal('modal-activity');
+      updateUsdPreviews();
+    }
+
+    document.getElementById('btn-close-act-picker').addEventListener('click', () => closeModal('modal-act-picker'));
+    document.getElementById('modal-act-picker').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-cat]');
+      if (!btn) return;
+      const cat = btn.dataset.pickCat;
+      if (cat === 'flight') {
+        closeModal('modal-act-picker');
+        openFlightSearchModal();
+      } else {
+        launchActivityModalFromPicker(cat, '');
+      }
+    });
+
+    // Flight Search Database & UI
+    const FLIGHT_DB = [
+      { code: 'OD294', airline: 'Batik Air Malaysia', from: 'MLE', to: 'KUL', dep: '12:55', arr: '20:30', dur: '4h 35m' },
+      { code: 'OD293', airline: 'Batik Air Malaysia', from: 'KUL', to: 'MLE', dep: '18:55', arr: '20:20', dur: '4h 25m' },
+      { code: 'OD306', airline: 'Batik Air Malaysia', from: 'KUL', to: 'DPS', dep: '08:40', arr: '11:45', dur: '3h 05m' },
+      { code: 'OD178', airline: 'Batik Air Malaysia', from: 'DPS', to: 'KUL', dep: '12:35', arr: '15:40', dur: '3h 05m' },
+      { code: 'EK1', airline: 'Emirates', from: 'DXB', to: 'LHR', dep: '07:45', arr: '11:40', dur: '7h 55m' },
+      { code: 'EK2', airline: 'Emirates', from: 'LHR', to: 'DXB', dep: '13:40', arr: '00:40', dur: '7h 00m' },
+      { code: 'SQ437', airline: 'Singapore Airlines', from: 'MLE', to: 'SIN', dep: '23:25', arr: '07:10', dur: '4h 45m' },
+      { code: 'SQ938', airline: 'Singapore Airlines', from: 'SIN', to: 'DPS', dep: '09:05', arr: '11:50', dur: '2h 45m' },
+      { code: 'MH176', airline: 'Malaysia Airlines', from: 'KUL', to: 'MLE', dep: '09:50', arr: '11:25', dur: '4h 35m' },
+      { code: 'MH715', airline: 'Malaysia Airlines', from: 'KUL', to: 'DPS', dep: '09:00', arr: '12:05', dur: '3h 05m' },
+      { code: 'QR675', airline: 'Qatar Airways', from: 'MLE', to: 'DOH', dep: '19:45', arr: '22:45', dur: '5h 00m' },
+      { code: 'UL102', airline: 'SriLankan Airlines', from: 'MLE', to: 'CMB', dep: '09:15', arr: '11:10', dur: '1h 25m' }
+    ];
+    const AIRLINE_NAMES = {
+      OD: 'Batik Air Malaysia', EK: 'Emirates', SQ: 'Singapore Airlines', MH: 'Malaysia Airlines',
+      AK: 'AirAsia', QR: 'Qatar Airways', UL: 'SriLankan Airlines', GA: 'Garuda Indonesia',
+      ID: 'Batik Air', TG: 'Thai Airways', JL: 'Japan Airlines', NH: 'ANA', BA: 'British Airways'
+    };
+
+    function renderFlightSearchResults() {
+      const air = document.getElementById('fs-airline').value.trim().toUpperCase();
+      const num = document.getElementById('fs-number').value.trim().toUpperCase();
+      const dateTxt = document.getElementById('fs-date').value.trim();
+      const code = air + num;
+      const matches = code
+        ? FLIGHT_DB.filter(f => f.code === code || f.code.startsWith(code))
+        : FLIGHT_DB.slice(0, 3);
+      const wrap = document.getElementById('fs-results');
+      if (matches.length) {
+        wrap.innerHTML = matches.map((f, idx) => `
+          <button type="button" data-fs-pick="${idx}" class="w-full text-left p-3.5 rounded-2xl bg-zinc-950/90 hover:bg-white/10 border border-white/10 space-y-1.5 transition">
+            <div class="flex items-center justify-between text-sm font-bold text-white">
+              <span>${escapeHtml(f.airline)}</span>
+              <span class="text-xs font-medium text-zinc-400">${escapeHtml(dateTxt)}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2 font-semibold">
+                <span class="text-white">↗ ${f.from} <span class="text-orange-400">${f.dep}</span></span>
+                <span class="text-zinc-500">↘ ${f.to} <span class="text-orange-400">${f.arr}</span></span>
+              </div>
+              <span class="text-zinc-400 font-bold">${f.code}</span>
+            </div>
+          </button>`).join('');
+        wrap._matches = matches;
+      } else if (air && num) {
+        const guessedAirline = AIRLINE_NAMES[air] || `${air} Airlines`;
+        wrap._matches = [{ code, airline: guessedAirline, from: 'MLE', to: 'DPS', dep: '10:00', arr: '14:30', dur: '4h 30m' }];
+        wrap.innerHTML = `
+          <button type="button" data-fs-pick="0" class="w-full text-left p-3.5 rounded-2xl bg-zinc-950/90 hover:bg-white/10 border border-white/10 space-y-1 transition">
+            <div class="flex items-center justify-between text-sm font-bold text-white">
+              <span>${escapeHtml(guessedAirline)}</span>
+              <span class="text-xs text-zinc-400">${escapeHtml(code)}</span>
+            </div>
+            <div class="text-xs text-orange-400">Tap to pre-fill ${escapeHtml(code)} &amp; set route/times</div>
+          </button>`;
+      } else {
+        wrap.innerHTML = `<div class="text-xs text-zinc-500 text-center py-3">Enter airline code &amp; flight number above.</div>`;
+      }
+    }
+
+    function openFlightSearchModal() {
+      const day = state.days.find(d => d.id === pickerDayId);
+      if (day?.shortDate) document.getElementById('fs-date').value = day.shortDate;
+      renderFlightSearchResults();
+      openModal('modal-flight-search');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.getElementById('btn-close-flight-search').addEventListener('click', () => closeModal('modal-flight-search'));
+    document.getElementById('fs-airline').addEventListener('input', renderFlightSearchResults);
+    document.getElementById('fs-number').addEventListener('input', renderFlightSearchResults);
+    document.getElementById('fs-results').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-fs-pick]');
+      if (!btn) return;
+      const f = document.getElementById('fs-results')._matches?.[Number(btn.dataset.fsPick)];
+      if (f) launchActivityModalFromPicker('flight', '', f);
+    });
+    document.getElementById('btn-fs-manual').addEventListener('click', () => launchActivityModalFromPicker('flight'));
+
+    // Boot directly onto Home Screen (or shared trip if #sync= / #plan= in URL)
+    renderHomeTrips();
+    if (window.location.hash && (window.location.hash.startsWith('#sync=') || window.location.hash.startsWith('#plan='))) {
+      enterTrip(activeTripId);
+    }
 
 
     document.getElementById('btn-close-stop-cost').addEventListener('click', () => closeModal('modal-stop-cost'));
