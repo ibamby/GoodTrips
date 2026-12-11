@@ -54,61 +54,165 @@
   </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased pb-28">
-  <!-- Subtle ambient coral/turquoise glow -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-orange-500/10 blur-3xl"></div>
-    <div class="absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-teal-500/10 blur-3xl"></div>
+  <!-- Dynamic ambient theme & optional custom background photo -->
+  <div id="app-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden -z-10 bg-zinc-950 transition-colors duration-500">
+    <img id="app-bg-photo" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-25 scale-105" />
+    <div id="app-bg-scrim" class="hidden absolute inset-0 bg-zinc-950/70 backdrop-blur-[2px]"></div>
+    <div id="app-glow-1" class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-orange-500/10 blur-3xl transition-colors duration-500"></div>
+    <div id="app-glow-2" class="absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-teal-500/10 blur-3xl transition-colors duration-500"></div>
   </div>
 
-  <!-- GoodTrips Home (Design 2: Destination Hero Cards) -->
-  <div id="home-screen" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12 space-y-6">
-    <div class="flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <h1 class="text-2xl font-bold tracking-tight text-white">GoodTrips</h1>
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
-        </span>
-        <span id="home-trips-count" class="hidden md:inline-block text-xs font-medium text-zinc-400 ml-1">1 trip</span>
+  <!-- GoodTrips Home -->
+  <div id="home-screen" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12">
+
+    <!-- Signed-Out / Invitee Welcome Gate (Mockup Left) -->
+    <div id="home-auth-gate" class="hidden max-w-sm mx-auto pt-4 pb-8 space-y-5">
+      <div class="flex items-center justify-center gap-2.5 pt-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center shadow-lg shadow-orange-500/25">
+          <i data-lucide="map" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="text-2xl font-bold tracking-tight text-white">GoodTrips</span>
       </div>
-      <span class="md:hidden text-xs font-medium text-zinc-400" id="home-trips-count-mobile">1 trip</span>
-      <div class="hidden md:flex items-center gap-2.5">
-        <button id="btn-home-auth-desktop" type="button" class="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center gap-2 min-h-[40px] transition">
-          <i data-lucide="user-circle-2" class="w-4 h-4 text-teal-300"></i>
-          <span id="home-auth-label-desktop" class="truncate max-w-[160px]">Log in / Sign up</span>
+
+      <!-- Optional Invite Banner inside Auth Gate -->
+      <div id="gate-invite-card" class="hidden rounded-2xl border border-orange-500/30 bg-gradient-to-br from-orange-500/15 via-zinc-900/90 to-zinc-900/95 p-4 space-y-1.5 shadow-lg">
+        <div class="text-[11px] font-semibold text-orange-300 uppercase tracking-wider">Invited to</div>
+        <div id="gate-invite-title" class="text-sm font-bold text-white">Shared Trip</div>
+        <p class="text-xs text-zinc-300">Sign in or register below to join and add this trip to your Current Trips.</p>
+      </div>
+
+      <div class="space-y-4">
+        <button id="btn-gate-google" type="button" class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-sm font-bold shadow-lg inline-flex items-center justify-center gap-2.5 min-h-[48px] transition active:scale-[0.98]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.08.72-2.46 1.15-4.22 1.15-3.24 0-5.99-2.19-6.97-5.14H1.02v3.14C3.03 21.13 7.21 24 12 24Z"/><path fill="#FBBC05" d="M5.03 14a7.18 7.18 0 0 1 0-4.58V6.28H1.02a12.01 12.01 0 0 0 0 10.86L5.03 14Z"/><path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.03 2.87 1.02 7.14l4.01 3.14C6.01 7.33 8.76 4.75 12 4.75Z"/></svg>
+          <span>Continue with Google</span>
         </button>
-        <button id="btn-home-new-trip-desktop" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/30 inline-flex items-center gap-1.5 min-h-[40px] transition active:scale-[0.98]">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>New Trip</span>
-        </button>
+
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-white/10"></div>
+          <span class="text-xs font-medium text-zinc-500">or</span>
+          <div class="h-px flex-1 bg-white/10"></div>
+        </div>
+
+        <form id="form-gate-auth" class="space-y-3">
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-zinc-900 border border-white/10">
+            <button id="gate-mode-login" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white">Sign In</button>
+            <button id="gate-mode-signup" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-zinc-400">Register</button>
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Email address</label>
+            <input id="gate-email" type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-zinc-900/90 border border-white/15 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Password</label>
+            <input id="gate-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-zinc-900/90 border border-white/15 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+          </div>
+          <div id="gate-auth-msg" class="hidden text-xs rounded-xl px-3 py-2"></div>
+          <button id="btn-gate-submit" type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/25 min-h-[48px] transition">Sign In / Register</button>
+        </form>
+
+        <button id="btn-gate-skip" type="button" class="w-full text-center text-xs text-zinc-400 hover:text-zinc-200 py-1.5 transition">Continue without signing in →</button>
       </div>
     </div>
 
-    <!-- Upcoming & Current Destination Hero Cards -->
-    <div id="home-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-    <!-- Past Trips Section -->
-    <div class="space-y-3 pt-1">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white">Past Trips</h3>
-        <span id="home-past-count" class="text-[11px] text-zinc-400">0 trips</span>
+    <!-- Signed-In Home Screen (Mockup Right) -->
+    <div id="home-trips-body" class="space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-2xl font-bold tracking-tight text-white">GoodTrips</h1>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-home-profile-mobile" type="button" class="md:hidden inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-100 min-h-[36px] transition" title="Profile &amp; Appearance">
+            <span id="home-avatar-mobile" class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white text-xs font-bold flex items-center justify-center overflow-hidden shrink-0">G</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </button>
+          <div class="hidden md:flex items-center gap-2.5">
+            <button id="btn-home-auth-desktop" type="button" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center gap-2 min-h-[40px] transition">
+              <span id="home-avatar-desktop" class="w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white text-[10px] font-bold flex items-center justify-center overflow-hidden shrink-0">G</span>
+              <span id="home-auth-label-desktop" class="truncate max-w-[160px]">Log in / Sign up</span>
+            </button>
+            <button id="btn-home-profile-desktop" type="button" class="px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[40px] transition" title="Profile &amp; Appearance">
+              <i data-lucide="palette" class="w-4 h-4 text-orange-300"></i>
+              <span>Appearance</span>
+            </button>
+            <button id="btn-home-new-trip-desktop" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/30 inline-flex items-center gap-1.5 min-h-[40px] transition active:scale-[0.98]">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>New Trip</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <div id="home-past-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </div>
 
-    <!-- Recoverable Archived Trips Section -->
-    <div id="home-archived-section" class="hidden space-y-3 pt-1">
-      <button id="btn-toggle-archived" type="button" class="w-full flex items-center justify-between text-left py-1 group">
-        <span class="text-sm font-bold text-zinc-300 group-hover:text-white inline-flex items-center gap-2">
-          <i data-lucide="archive" class="w-4 h-4 text-amber-400"></i>
-          <span>Archived Trips (<span id="home-archived-count">0</span>)</span>
-        </span>
-        <i id="archived-chevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform"></i>
-      </button>
-      <div id="home-archived-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <!-- Greeting + New Trip CTA (matches Mockup Right) -->
+      <div class="space-y-3 pt-1">
+        <h2 class="text-2xl sm:text-3xl font-bold leading-tight bg-gradient-to-r from-orange-400 to-rose-400 bg-clip-text text-transparent">Ready for your next adventure?</h2>
+        <div class="flex items-center gap-2.5">
+          <button id="btn-home-new-trip-hero" type="button" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/25 inline-flex items-center gap-1.5 min-h-[42px] transition active:scale-[0.98]">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>New Trip</span>
+          </button>
+          <button id="btn-home-signin-chip" type="button" class="hidden px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[42px] transition">
+            <i data-lucide="log-in" class="w-3.5 h-3.5 text-orange-300"></i>
+            <span>Sign In / Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pending Invite Banner when Signed In -->
+      <div id="home-invite-card" class="hidden rounded-3xl border border-orange-500/35 bg-gradient-to-br from-orange-500/15 via-zinc-900/90 to-teal-500/10 backdrop-blur-xl p-4 sm:p-5 space-y-3 shadow-xl">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-500/30 text-[10px] font-bold uppercase tracking-wider text-orange-300">
+              <i data-lucide="mail-open" class="w-3 h-3"></i>
+              <span>Trip Invitation</span>
+            </div>
+            <h2 id="home-invite-title" class="text-base sm:text-lg font-bold text-white">You're invited to collaborate</h2>
+            <p id="home-invite-sub" class="text-xs text-zinc-300">Tap Join to add this trip to your Current Trips.</p>
+          </div>
+          <button id="btn-dismiss-invite" type="button" class="text-zinc-400 hover:text-white p-1" title="Dismiss"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div id="home-invite-actions" class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-invite-signin" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-bold inline-flex items-center gap-2 min-h-[42px] transition">Sign in with Google to Join</button>
+          <button id="btn-invite-email" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold min-h-[42px] transition">Use Email / Register</button>
+          <button id="btn-invite-join" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-bold shadow-lg shadow-orange-500/25 min-h-[42px] transition">Join &amp; Add to Current Trips</button>
+        </div>
+      </div>
+
+      <!-- Current Trips Header + Cards -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white">Current Trips</h3>
+          <span id="home-trips-count" class="text-xs font-medium text-zinc-400">1 trip</span>
+        </div>
+        <div id="home-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Past Trips Section -->
+      <div class="space-y-3 pt-1">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">Past Trips</h3>
+          <span id="home-past-count" class="text-[11px] text-zinc-400">0 trips</span>
+        </div>
+        <div id="home-past-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Recoverable Archived Trips Section -->
+      <div id="home-archived-section" class="hidden space-y-3 pt-1">
+        <button id="btn-toggle-archived" type="button" class="w-full flex items-center justify-between text-left py-1 group">
+          <span class="text-sm font-bold text-zinc-300 group-hover:text-white inline-flex items-center gap-2">
+            <i data-lucide="archive" class="w-4 h-4 text-amber-400"></i>
+            <span>Archived Trips (<span id="home-archived-count">0</span>)</span>
+          </span>
+          <i id="archived-chevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform"></i>
+        </button>
+        <div id="home-archived-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Home Screen Fixed Bottom Bar: Login / Account + New Trip -->
+  <!-- Home Screen Fixed Bottom Bar (hidden when signed out) -->
   <div id="home-bottom-bar" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-zinc-950/90 backdrop-blur-xl border-t border-white/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
       <button id="btn-home-auth" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center justify-center gap-2 min-h-[44px] transition">
@@ -576,73 +680,92 @@
     </div>
   </nav>
 
-  <!-- Tripsy-Style Create Trip & Switcher Modal -->
+  <!-- Create New Trip Modal (matches Mockup 2 Left) -->
   <div id="modal-trips" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-zinc-900 border border-white/15 rounded-3xl max-w-md w-full overflow-hidden max-h-[92vh] overflow-y-auto shadow-2xl">
-      <!-- Tripsy Hero Cover Form -->
-      <form id="form-new-trip" class="relative">
-        <div id="nt-cover-preview" class="relative min-h-[290px] p-5 flex flex-col justify-between bg-gradient-to-br from-amber-500/80 via-rose-500/65 to-teal-500/80 transition-all">
+      <form id="form-new-trip" class="p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <button id="btn-close-trips-modal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <div class="text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">GoodTrips</div>
+            <h3 class="text-base font-bold text-white">Create New Trip</h3>
+          </div>
+          <div class="w-8"></div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-medium text-zinc-300">Destination / Country</label>
+          <div class="relative flex items-center rounded-2xl bg-zinc-950/90 border border-orange-500/40 px-3.5 py-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-orange-400 mr-2.5 shrink-0"></i>
+            <input id="nt-country" type="text" placeholder="e.g., Japan, Bali, Italy, Thailand" class="w-full bg-transparent text-base sm:text-sm font-semibold text-white placeholder-zinc-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Live Cover Photo Preview -->
+        <div id="nt-cover-preview" class="relative h-40 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-500/80 via-rose-500/65 to-teal-500/80 border border-white/10">
           <div id="nt-cover-img-layer" class="hidden absolute inset-0 bg-cover bg-center"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/45 to-zinc-950/90 pointer-events-none"></div>
-
-          <div class="relative flex items-center justify-between gap-2 z-10">
-            <button id="btn-close-trips-modal" type="button" class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/30 text-white text-sm font-semibold min-h-[36px] transition">Cancel</button>
-            <button type="submit" class="px-4 py-1.5 rounded-full bg-orange-500 hover:bg-orange-400 text-white text-sm font-bold shadow-lg shadow-orange-500/35 min-h-[36px] transition">Create Trip</button>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none"></div>
+          <div id="nt-auto-photo-badge" class="hidden absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-950/75 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-orange-200">
+            <span>✨ Auto-matched photo</span>
           </div>
-
-          <div class="relative z-10 text-center space-y-1.5 my-5">
-            <input id="nt-title" type="text" placeholder="Trip Name" required class="w-full text-center bg-transparent text-3xl font-bold text-white placeholder-white/60 focus:outline-none caret-orange-400" />
-            <div id="nt-days-label" class="text-sm font-medium text-white/90">15 days</div>
-            <div id="nt-dates-label" class="text-sm font-semibold text-white">10 Dec 2026 → 24 Dec 2026</div>
-            <input id="nt-start" type="hidden" />
-            <input id="nt-end" type="hidden" />
-            <input id="nt-bg-value" type="hidden" value="0" />
-          </div>
-
-          <div class="relative z-10 grid grid-cols-2 divide-x divide-white/25 pt-2">
-            <button id="btn-nt-change-dates" type="button" class="flex flex-col items-center justify-center gap-1 py-1.5 text-white/90 hover:text-white transition">
-              <i data-lucide="calendar" class="w-5 h-5"></i>
-              <span class="text-xs font-medium">Change Dates</span>
-            </button>
-            <button id="btn-nt-change-bg" type="button" class="flex flex-col items-center justify-center gap-1 py-1.5 text-white/90 hover:text-white transition">
-              <i data-lucide="image" class="w-5 h-5"></i>
-              <span class="text-xs font-medium">Background</span>
-            </button>
-          </div>
+          <button id="btn-nt-change-bg" type="button" class="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-white inline-flex items-center gap-1.5 transition">
+            <i data-lucide="image" class="w-3.5 h-3.5 text-orange-300"></i>
+            <span>Change Cover</span>
+          </button>
           <input id="nt-bg-file" type="file" accept="image/*" class="hidden" />
+          <input id="nt-bg-value" type="hidden" value="0" />
         </div>
 
-        <!-- Compact Details + Background Swatches -->
-        <div class="p-4 space-y-3 bg-zinc-900">
-          <div id="nt-bg-picker" class="hidden space-y-2.5 p-3 rounded-2xl bg-zinc-950/90 border border-white/10">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <button type="button" data-nt-grad="0" class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-500 via-rose-500 to-teal-500"></button>
-                <button type="button" data-nt-grad="1" class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500"></button>
-                <button type="button" data-nt-grad="2" class="w-7 h-7 rounded-full bg-gradient-to-br from-teal-500 via-cyan-500 to-blue-600"></button>
-                <button type="button" data-nt-grad="3" class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 via-amber-500 to-emerald-500"></button>
-              </div>
-              <button id="btn-nt-upload-bg" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-white inline-flex items-center gap-1">
-                <i data-lucide="upload" class="w-3.5 h-3.5 text-orange-400"></i><span>Upload</span>
-              </button>
+        <!-- Optional Swatch / Photo Picker Drawer -->
+        <div id="nt-bg-picker" class="hidden space-y-2.5 p-3 rounded-2xl bg-zinc-950/90 border border-white/10">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" data-nt-grad="0" class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-500 via-rose-500 to-teal-500"></button>
+              <button type="button" data-nt-grad="1" class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500"></button>
+              <button type="button" data-nt-grad="2" class="w-7 h-7 rounded-full bg-gradient-to-br from-teal-500 via-cyan-500 to-blue-600"></button>
+              <button type="button" data-nt-grad="3" class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 via-amber-500 to-emerald-500"></button>
             </div>
-            <div id="nt-preset-photos" class="grid grid-cols-4 gap-2"></div>
+            <button id="btn-nt-upload-bg" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-white inline-flex items-center gap-1">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-orange-400"></i><span>Upload</span>
+            </button>
           </div>
-          <input id="home-cover-file" type="file" accept="image/*" class="hidden" />
+          <div id="nt-preset-photos" class="grid grid-cols-4 gap-2"></div>
+        </div>
+        <input id="home-cover-file" type="file" accept="image/*" class="hidden" />
 
-          <div class="space-y-3">
-            <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Budget ($)</label>
-                <input id="nt-budget" type="number" inputmode="decimal" min="0" step="50" value="2500" required class="w-full bg-transparent text-lg font-bold text-white focus:outline-none" />
-              </div>
-              <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Travelers</label>
-                <input id="nt-travelers" type="number" inputmode="numeric" min="1" step="1" value="2" required class="w-full bg-transparent text-lg font-bold text-white focus:outline-none" />
-              </div>
-            </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-medium text-zinc-300">Trip Name</label>
+          <input id="nt-title" type="text" placeholder="e.g., Spring Cherry Blossom Tour" required class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-zinc-950/90 border border-white/15 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-medium text-zinc-300">Dates</label>
+          <button id="btn-nt-change-dates" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-zinc-950/90 border border-white/15 text-left hover:border-white/30 transition">
+            <span class="flex items-center gap-2 text-xs sm:text-sm text-white font-medium">
+              <i data-lucide="calendar" class="w-4 h-4 text-zinc-400"></i>
+              <span id="nt-dates-label">10 Dec 2026 → 24 Dec 2026</span>
+            </span>
+            <span id="nt-days-label" class="text-xs text-zinc-400">15 days</span>
+          </button>
+          <input id="nt-start" type="hidden" />
+          <input id="nt-end" type="hidden" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">Budget ($)</label>
+            <input id="nt-budget" type="number" inputmode="decimal" min="0" step="50" value="2500" required class="w-full bg-transparent text-base font-bold text-white focus:outline-none" />
+          </div>
+          <div class="rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">Travelers</label>
+            <input id="nt-travelers" type="number" inputmode="numeric" min="1" step="1" value="2" required class="w-full bg-transparent text-base font-bold text-white focus:outline-none" />
           </div>
         </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/30 min-h-[48px] inline-flex items-center justify-center gap-2 transition">
+          <span>Create Trip</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
       </form>
     </div>
   </div>
@@ -890,6 +1013,103 @@
         </div>
         <div id="auth-msg" class="hidden text-xs rounded-xl px-3 py-2"></div>
         <button id="btn-auth-submit" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-bold min-h-[44px]">Log In</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Profile & Appearance Settings Modal (matches Mockup 2 Right) -->
+  <div id="modal-profile-settings" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between">
+        <button id="btn-close-profile-modal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 flex items-center justify-center"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+        <div class="text-center">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">GoodTrips</div>
+          <h3 class="text-base font-bold text-white">Profile &amp; Appearance</h3>
+        </div>
+        <button id="btn-prof-open-auth" type="button" class="text-[11px] font-semibold text-orange-300 hover:text-orange-200 px-2 py-1">Account</button>
+      </div>
+
+      <form id="form-profile-settings" class="space-y-4">
+        <div class="flex flex-col items-center gap-2 pt-1">
+          <div class="relative">
+            <div id="prof-avatar-preview" class="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white text-2xl font-bold flex items-center justify-center overflow-hidden border-2 border-white/20 shadow-lg">G</div>
+            <button id="btn-prof-avatar-upload" type="button" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-zinc-800 border border-white/25 text-white flex items-center justify-center hover:bg-zinc-700 shadow" title="Upload avatar">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            </button>
+            <input id="prof-avatar-file" type="file" accept="image/*" class="hidden" />
+          </div>
+          <div id="prof-email-label" class="text-xs text-zinc-400">Not signed in</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-zinc-300">Display Name</label>
+          <div class="relative flex items-center rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
+            <input id="prof-display-name" type="text" placeholder="Your Name" class="w-full bg-transparent text-base sm:text-sm font-medium text-white placeholder-zinc-500 focus:outline-none" />
+            <i data-lucide="pencil" class="w-3.5 h-3.5 text-zinc-400 ml-2 shrink-0"></i>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+            <i data-lucide="palette" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>Background &amp; Theme</span>
+          </div>
+          <div id="prof-palette-grid" class="grid grid-cols-6 gap-1.5 text-center">
+            <button type="button" data-theme-palette="obsidian-orange" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
+              <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 ring-2 ring-orange-400 ring-offset-2 ring-offset-zinc-900"></span>
+              <span class="text-[10px] leading-tight text-zinc-200">Obsidian</span>
+            </button>
+            <button type="button" data-theme-palette="ocean-teal" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
+              <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600"></span>
+              <span class="text-[10px] leading-tight text-zinc-400">Ocean</span>
+            </button>
+            <button type="button" data-theme-palette="midnight-violet" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
+              <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600"></span>
+              <span class="text-[10px] leading-tight text-zinc-400">Violet</span>
+            </button>
+            <button type="button" data-theme-palette="emerald-forest" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
+              <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-700"></span>
+              <span class="text-[10px] leading-tight text-zinc-400">Forest</span>
+            </button>
+            <button type="button" data-theme-palette="sunset-rose" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
+              <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-amber-500"></span>
+              <span class="text-[10px] leading-tight text-zinc-400">Sunset</span>
+            </button>
+            <button type="button" data-theme-palette="slate-gold" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
+              <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-stone-600"></span>
+              <span class="text-[10px] leading-tight text-zinc-400">Gold</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-zinc-300">Custom Background Photo</span>
+            <button id="btn-prof-clear-bg" type="button" class="text-[11px] text-zinc-400 hover:text-white">Color Only</button>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button id="btn-prof-upload-bg" type="button" class="h-16 rounded-xl border border-dashed border-white/25 bg-zinc-950/80 hover:bg-white/5 text-[11px] text-zinc-300 flex flex-col items-center justify-center gap-1">
+              <i data-lucide="plus" class="w-4 h-4 text-orange-400"></i>
+              <span>Upload</span>
+            </button>
+            <button type="button" data-prof-bg="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=75" class="prof-bg-preset relative h-16 rounded-xl overflow-hidden border border-white/15">
+              <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=400&q=60" class="w-full h-full object-cover" alt="Kyoto" />
+              <span class="absolute inset-x-0 bottom-0 bg-black/60 text-[10px] text-white py-0.5 text-center">Kyoto</span>
+            </button>
+            <button type="button" data-prof-bg="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=75" class="prof-bg-preset relative h-16 rounded-xl overflow-hidden border border-white/15">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=60" class="w-full h-full object-cover" alt="Alps" />
+              <span class="absolute inset-x-0 bottom-0 bg-black/60 text-[10px] text-white py-0.5 text-center">Alps</span>
+            </button>
+            <button type="button" data-prof-bg="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=75" class="prof-bg-preset relative h-16 rounded-xl overflow-hidden border border-white/15">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=60" class="w-full h-full object-cover" alt="Coast" />
+              <span class="absolute inset-x-0 bottom-0 bg-black/60 text-[10px] text-white py-0.5 text-center">Coast</span>
+            </button>
+          </div>
+          <input id="prof-bg-file" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/25 min-h-[48px] transition">Save Changes</button>
       </form>
     </div>
   </div>
@@ -1577,6 +1797,10 @@
           <span class="flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-orange-400"></i> Copy View-Only Link</span>
           <span class="text-[11px] text-orange-300">Read-only</span>
         </button>
+        <button id="btn-reset-share-room" type="button" class="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-semibold text-rose-200 min-h-[42px] transition">
+          <span class="flex items-center gap-2"><i data-lucide="shield-off" class="w-4 h-4 text-rose-400"></i> Revoke Old Links &amp; Reset Room</span>
+          <span class="text-[10px] text-rose-300/80">Blocks previous links</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2040,7 +2264,7 @@
           const b64 = decodeURIComponent(window.location.hash.slice(6));
           const inv = JSON.parse(decodeURIComponent(escape(atob(b64))));
           if (inv && inv.url && inv.anonKey && inv.tripId) {
-            setSyncConfig({ url: inv.url, anonKey: inv.anonKey, tripId: inv.tripId, userName: inv.userName || 'Guest', role: inv.role || 'viewer', hideBudget: !!inv.hideBudget });
+            setSyncConfig({ url: inv.url, anonKey: inv.anonKey, tripId: inv.tripId, userName: inv.userName || 'Guest', inviteId: inv.inviteId || '', role: inv.role || 'viewer', hideBudget: !!inv.hideBudget });
             if (!tripsRegistry.some(t => t.id === inv.tripId)) {
               tripsRegistry.push({ id: inv.tripId, title: inv.tripTitle || inv.tripId, route: inv.tripRoute || 'Shared Trip', datesText: 'Synced Trip' });
               saveTripsRegistry(tripsRegistry);
@@ -2221,6 +2445,42 @@
     function setSyncConfig(cfg) {
       try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
     }
+    const loadSyncCfg = getSyncConfig;
+    const saveSyncCfg = setSyncConfig;
+    const pushToSupabase = () => pushRemoteState();
+
+    function handleAccessRevoked(tripId, message) {
+      try {
+        if (supaChannel && supaClient) supaClient.removeChannel(supaChannel);
+      } catch (e) {}
+      supaChannel = null;
+      try {
+        localStorage.removeItem(getTripStorageKey(tripId));
+        tripsRegistry = (tripsRegistry || []).filter(t => t.id !== tripId);
+        saveTripsRegistry(tripsRegistry);
+        const cfg = getSyncConfig();
+        if (cfg.tripId === tripId) {
+          setSyncConfig({ ...cfg, tripId: '', inviteId: '' });
+        }
+        if (window.location.hash && (window.location.hash.startsWith('#room=') || window.location.hash.startsWith('#sync='))) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+      applyingRemote = false;
+      if (typeof showHomeView === 'function') showHomeView();
+      if (typeof renderHomeTrips === 'function') renderHomeTrips();
+      showToast(message || 'Access to this shared trip was revoked');
+    }
+
+    function isRemoteAccessBlocked(remoteData, cfg) {
+      if (!remoteData || typeof remoteData !== 'object') return false;
+      if (remoteData.revoked === true) return 'This share link was revoked by the trip owner';
+      if (cfg && cfg.inviteId && Array.isArray(remoteData.collaborators)) {
+        const stillAllowed = remoteData.collaborators.some(c => c && c.id === cfg.inviteId);
+        if (!stillAllowed) return 'Your access to this trip was removed';
+      }
+      return false;
+    }
     function updateSyncStatusUI(connected, label) {
       const dot = document.getElementById('sync-dot');
       const lbl = document.getElementById('sync-label');
@@ -2285,6 +2545,13 @@
         supaClient = window.supabase.createClient(cfg.url, cfg.anonKey);
         const { data, error } = await supaClient.from('trip_rooms').select('data, updated_by').eq('id', cfg.tripId).maybeSingle();
         if (error) { updateSyncStatusUI(false, 'Sync Err'); return; }
+        if (data && data.data) {
+          const blockedMsg = isRemoteAccessBlocked(data.data, cfg);
+          if (blockedMsg) {
+            handleAccessRevoked(cfg.tripId, blockedMsg);
+            return;
+          }
+        }
         if (data && data.data && Array.isArray(data.data.days)) {
           applyingRemote = true;
           state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...data.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
@@ -2297,6 +2564,13 @@
         if (supaChannel) supaClient.removeChannel(supaChannel);
         supaChannel = supaClient.channel('room-' + cfg.tripId)
           .on('postgres_changes', { event: '*', schema: 'public', table: 'trip_rooms', filter: 'id=eq.' + cfg.tripId }, (payload) => {
+            if (payload.new && payload.new.data) {
+              const blockedMsg = isRemoteAccessBlocked(payload.new.data, cfg);
+              if (blockedMsg) {
+                handleAccessRevoked(cfg.tripId, blockedMsg);
+                return;
+              }
+            }
             if (payload.new && payload.new.data && payload.new.updated_by !== cfg.userName) {
               applyingRemote = true;
               state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...payload.new.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
@@ -3752,7 +4026,7 @@
         if (u) {
           const cfg = { ...getSyncConfig(), tripId: activeTripId };
           if (cfg.url && cfg.anonKey) {
-            const payload = { url: cfg.url, anonKey: cfg.anonKey, tripId: cfg.tripId || 'bali-kl-2026', userName: u.name, role: u.role, hideBudget: u.role === 'viewer' && document.getElementById('share-hide-budget').checked };
+            const payload = { url: cfg.url, anonKey: cfg.anonKey, tripId: cfg.tripId || 'bali-kl-2026', userName: u.name, inviteId: u.id, role: u.role, hideBudget: u.role === 'viewer' && document.getElementById('share-hide-budget').checked };
             const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
             const url = `${window.location.origin}${window.location.pathname}#sync=${encodeURIComponent(encoded)}`;
             navigator.clipboard?.writeText(url).then(() => showToast(`Live ${u.role} invite copied for ${u.name}`)).catch(() => showToast('Copy failed'));
@@ -4903,6 +5177,59 @@
       showToast('Disconnected from Cloud Sync');
     });
     document.getElementById('btn-close-share-modal').addEventListener('click', () => closeModal('modal-share'));
+    let resetRoomArmed = false;
+    let resetRoomTimer = null;
+    document.getElementById('btn-reset-share-room')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      if (!resetRoomArmed) {
+        resetRoomArmed = true;
+        btn.dataset.origHtml = btn.innerHTML;
+        btn.innerHTML = '<span class="flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-rose-300"></i> Tap again to confirm revoke</span><span class="text-[10px] text-rose-200">Within 4s</span>';
+        if (window.lucide) window.lucide.createIcons();
+        clearTimeout(resetRoomTimer);
+        resetRoomTimer = setTimeout(() => {
+          resetRoomArmed = false;
+          if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+          if (window.lucide) window.lucide.createIcons();
+        }, 4000);
+        return;
+      }
+      resetRoomArmed = false;
+      clearTimeout(resetRoomTimer);
+      if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+      if (window.lucide) window.lucide.createIcons();
+      const oldId = activeTripId;
+      const newId = 'trip-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+      const cfg = getSyncConfig();
+      if (!supaClient && cfg.url && cfg.anonKey && window.supabase) {
+        try { supaClient = window.supabase.createClient(cfg.url, cfg.anonKey); } catch (e) {}
+      }
+      if (supaClient && oldId) {
+        try {
+          await supaClient.from('trip_rooms').upsert({
+            id: oldId,
+            data: { revoked: true, revokedAt: new Date().toISOString() },
+            updated_by: cfg.userName || 'Owner',
+            updated_at: new Date().toISOString()
+          });
+        } catch (e) {}
+      }
+      try { localStorage.removeItem(getTripStorageKey(oldId)); } catch (e) {}
+      const regIdx = (tripsRegistry || []).findIndex(t => t.id === oldId);
+      if (regIdx >= 0) {
+        tripsRegistry[regIdx].id = newId;
+        saveTripsRegistry(tripsRegistry);
+      }
+      activeTripId = newId;
+      setActiveTripId(newId);
+      setSyncConfig({ ...cfg, tripId: newId, inviteId: '' });
+      try { localStorage.setItem(getTripStorageKey(newId), JSON.stringify(state)); } catch (e) {}
+      if (document.getElementById('sync-trip-id')) document.getElementById('sync-trip-id').value = newId;
+      await initSupabaseSync(false);
+      await pushRemoteState();
+      renderHomeTrips();
+      showToast('Old links revoked! New share room active.');
+    });
     document.getElementById('btn-toggle-guest')?.addEventListener('click', () => {
       state.guestMode = !state.guestMode;
       state.hidePersonalBudget = document.getElementById('share-hide-budget').checked && state.guestMode;
@@ -5037,6 +5364,34 @@
       'from-teal-500/75 via-cyan-500/55 to-blue-600/75',
       'from-orange-500/75 via-amber-500/55 to-emerald-500/75'
     ];
+    const COUNTRY_COVER_PHOTOS = [
+      { keys: ['japan', 'tokyo', 'kyoto', 'osaka', 'fuji', 'hokkaido'], label: 'Japan', url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['indonesia', 'bali', 'ubud', 'lombok', 'lembongan', 'jakarta'], label: 'Indonesia', url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['malaysia', 'kuala lumpur', 'kl', 'penang', 'langkawi'], label: 'Malaysia', url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['maldives', 'male', 'maafushi'], label: 'Maldives', url: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['thailand', 'bangkok', 'phuket', 'chiang mai', 'krabi'], label: 'Thailand', url: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['singapore'], label: 'Singapore', url: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['vietnam', 'hanoi', 'ho chi minh', 'da nang', 'halong'], label: 'Vietnam', url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['korea', 'seoul', 'busan', 'jeju'], label: 'South Korea', url: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['italy', 'rome', 'venice', 'amalfi', 'florence', 'milan'], label: 'Italy', url: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['france', 'paris', 'nice', 'lyon'], label: 'France', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['spain', 'barcelona', 'madrid', 'seville'], label: 'Spain', url: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['uk', 'united kingdom', 'london', 'scotland', 'edinburgh', 'england'], label: 'United Kingdom', url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['usa', 'united states', 'new york', 'california', 'los angeles', 'hawaii', 'miami'], label: 'USA', url: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['switzerland', 'swiss', 'zurich', 'zermatt', 'alps', 'interlaken'], label: 'Switzerland', url: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['greece', 'santorini', 'athens', 'mykonos'], label: 'Greece', url: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['turkey', 'turkiye', 'istanbul', 'cappadocia'], label: 'Turkey', url: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['uae', 'dubai', 'abu dhabi'], label: 'UAE', url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['india', 'delhi', 'jaipur', 'goa', 'kerala', 'mumbai'], label: 'India', url: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['sri lanka', 'colombo', 'ella', 'kandy', 'galle'], label: 'Sri Lanka', url: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=900&q=75' },
+      { keys: ['australia', 'sydney', 'melbourne'], label: 'Australia', url: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=75' }
+    ];
+    function matchCountryCoverPhoto(text) {
+      const q = (text || '').trim().toLowerCase();
+      if (!q) return null;
+      return COUNTRY_COVER_PHOTOS.find(c => c.keys.some(k => q.includes(k))) || null;
+    }
+    let ntManualCover = false;
     const PRESET_COVER_PHOTOS = [
       { label: 'Bali Coast', url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75' },
       { label: 'Skyline', url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75' },
@@ -5100,6 +5455,8 @@
       const e = document.getElementById('nt-end').value || '2026-12-24';
       updateNewTripDatesUI(s, e);
       const curBg = document.getElementById('nt-bg-value').value;
+      ntManualCover = false;
+      document.getElementById('nt-auto-photo-badge')?.classList.add('hidden');
       applyNtCoverPreview(curBg && curBg !== '0' ? curBg : PRESET_COVER_PHOTOS[0].url);
       openModal('modal-trips');
       if (window.lucide) window.lucide.createIcons();
@@ -5115,6 +5472,8 @@
     document.getElementById('nt-bg-picker').addEventListener('click', (e) => {
       const gradBtn = e.target.closest('[data-nt-grad]');
       if (gradBtn) {
+        ntManualCover = true;
+        document.getElementById('nt-auto-photo-badge')?.classList.add('hidden');
         applyNtCoverPreview(gradBtn.dataset.ntGrad);
         document.querySelectorAll('[data-nt-grad]').forEach(b => b.classList.toggle('ring-2', b === gradBtn));
         document.querySelectorAll('[data-nt-grad]').forEach(b => b.classList.toggle('ring-white/80', b === gradBtn));
@@ -5123,7 +5482,11 @@
       const photoBtn = e.target.closest('[data-nt-photo]');
       if (photoBtn) {
         const ph = PRESET_COVER_PHOTOS[Number(photoBtn.dataset.ntPhoto)];
-        if (ph) applyNtCoverPreview(ph.url);
+        if (ph) {
+          ntManualCover = true;
+          document.getElementById('nt-auto-photo-badge')?.classList.add('hidden');
+          applyNtCoverPreview(ph.url);
+        }
       }
     });
     document.getElementById('btn-nt-upload-bg').addEventListener('click', () => document.getElementById('nt-bg-file').click());
@@ -5388,12 +5751,14 @@
     document.getElementById('form-new-trip').addEventListener('submit', (e) => {
       e.preventDefault();
       const title = document.getElementById('nt-title').value.trim();
-      const route = 'Planned Trip';
+      const country = document.getElementById('nt-country')?.value.trim() || '';
+      const route = country || 'Planned Trip';
       const startDate = document.getElementById('nt-start').value || '2026-12-10';
       const endDate = document.getElementById('nt-end').value || startDate;
       const budget = Math.max(0, Number(document.getElementById('nt-budget').value) || 0);
       const pax = Math.max(1, parseInt(document.getElementById('nt-travelers').value, 10) || 2); const travelers = `${pax} Traveler${pax === 1 ? '' : 's'}`;
-      const coverBg = ntCoverDataUrl || document.getElementById('nt-bg-value').value || '0';
+      const autoMatch = matchCountryCoverPhoto(country + ' ' + title);
+      const coverBg = ntCoverDataUrl || (autoMatch ? autoMatch.url : '') || document.getElementById('nt-bg-value').value || '0';
       if (!title || !startDate || !endDate) return;
 
       const [sy, sm, sd] = startDate.split('-').map(Number);
@@ -5406,7 +5771,7 @@
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'trip';
       const id = `${slug}-${Date.now().toString(36)}`;
 
-      const meta = { id, title, route, startDate, endDate, budget, travelers, datesText, coverBg };
+      const meta = { id, title, country, route, startDate, endDate, budget, travelers, datesText, coverBg };
       const newState = buildBlankTripState(meta);
       tripsRegistry.push(meta);
       saveTripsRegistry(tripsRegistry);
@@ -5415,6 +5780,9 @@
       ntCoverDataUrl = '';
       enterTrip(id);
       closeModal('modal-trips');
+      if (!currentAuthUser) {
+        setTimeout(() => showToast('Trip created! Sign in anytime to sync & share.'), 350);
+      }
     });
 
     function renderTripHeroCard(t, idx, isPast) {
@@ -5441,10 +5809,13 @@
 
           <div class="relative p-5 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${isCurrent ? 'bg-emerald-500/90 text-zinc-950 shadow-lg shadow-emerald-500/30' : isPast ? 'bg-zinc-800/90 text-zinc-300 border border-white/15' : 'bg-white/20 backdrop-blur-md text-white'}">
-                <span class="w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-zinc-950' : isPast ? 'bg-zinc-400' : 'bg-white'}"></span>
-                <span>${isPast ? 'Past' : isCurrent ? 'Current' : 'Planned'}</span>
-              </span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${isCurrent ? 'bg-emerald-500/90 text-zinc-950 shadow-lg shadow-emerald-500/30' : isPast ? 'bg-zinc-800/90 text-zinc-300 border border-white/15' : 'bg-white/20 backdrop-blur-md text-white'}">
+                  <span class="w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-zinc-950' : isPast ? 'bg-zinc-400' : 'bg-white'}"></span>
+                  <span>${isPast ? 'Past' : isCurrent ? 'Current' : 'Planned'}</span>
+                </span>
+                ${t.sharedRole ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-500/25 border border-teal-400/40 text-teal-200 backdrop-blur-md">Shared · ${escapeHtml(t.sharedRole === 'viewer' ? 'Viewer' : 'Editor')}</span>` : ''}
+              </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="home-change-cover" data-trip-id="${escapeHtml(t.id)}" class="p-2 rounded-full bg-black/35 hover:bg-white/25 text-white/85 hover:text-white transition" title="Change cover photo"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>
                 ${tripsRegistry.length > 1 ? `<button type="button" data-action="home-delete-trip" data-trip-id="${escapeHtml(t.id)}" class="p-2 rounded-full bg-black/35 hover:bg-rose-500/80 text-white/80 hover:text-white transition" title="Delete trip"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
@@ -5695,6 +6066,350 @@
       confirmActionCb = null;
     });
 
+    // Country auto-photo listener in New Trip Modal
+    function updateNtAutoCover() {
+      if (ntManualCover) return;
+      const country = document.getElementById('nt-country')?.value || '';
+      const title = document.getElementById('nt-title')?.value || '';
+      const match = matchCountryCoverPhoto(country + ' ' + title);
+      const badge = document.getElementById('nt-auto-photo-badge');
+      if (match) {
+        ntCoverDataUrl = match.url;
+        applyNtCoverPreview(match.url);
+        if (badge) { badge.innerHTML = `<span>✨ Auto-matched photo for ${escapeHtml(match.label)}</span>`; badge.classList.remove('hidden'); }
+      } else if (badge) {
+        badge.classList.add('hidden');
+      }
+    }
+    document.getElementById('nt-country')?.addEventListener('input', updateNtAutoCover);
+    document.getElementById('nt-title')?.addEventListener('input', updateNtAutoCover);
+
+    // User Profile & Appearance Settings (Colors + Custom Background Photo)
+    const PROFILE_KEY = 'gt_user_profile_v1';
+    const THEME_PALETTES = {
+      'obsidian-orange': { bg: '#09090b', g1: 'rgba(249,115,22,0.12)', g2: 'rgba(20,184,166,0.12)' },
+      'ocean-teal':      { bg: '#06121b', g1: 'rgba(6,182,212,0.16)',  g2: 'rgba(37,99,235,0.14)' },
+      'midnight-violet': { bg: '#0d0917', g1: 'rgba(168,85,247,0.16)', g2: 'rgba(99,102,241,0.14)' },
+      'emerald-forest':  { bg: '#06140e', g1: 'rgba(16,185,129,0.15)', g2: 'rgba(20,184,166,0.12)' },
+      'sunset-rose':     { bg: '#16090e', g1: 'rgba(244,63,94,0.16)',  g2: 'rgba(245,158,11,0.12)' },
+      'slate-gold':      { bg: '#12110d', g1: 'rgba(245,158,11,0.14)', g2: 'rgba(120,113,108,0.16)' }
+    };
+    function loadUserProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}') || {};
+      } catch (e) { return {}; }
+    }
+    function saveUserProfile(p) {
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+    function applyUserAppearance() {
+      const p = loadUserProfile();
+      const pal = THEME_PALETTES[p.palette || 'obsidian-orange'] || THEME_PALETTES['obsidian-orange'];
+      const layer = document.getElementById('app-bg-layer');
+      const g1 = document.getElementById('app-glow-1');
+      const g2 = document.getElementById('app-glow-2');
+      const photoEl = document.getElementById('app-bg-photo');
+      const scrimEl = document.getElementById('app-bg-scrim');
+      if (layer) layer.style.backgroundColor = pal.bg;
+      if (g1) g1.style.backgroundColor = pal.g1;
+      if (g2) g2.style.backgroundColor = pal.g2;
+      if (photoEl && scrimEl) {
+        if (p.bgPhoto) {
+          photoEl.src = p.bgPhoto;
+          photoEl.classList.remove('hidden');
+          scrimEl.classList.remove('hidden');
+        } else {
+          photoEl.src = '';
+          photoEl.classList.add('hidden');
+          scrimEl.classList.add('hidden');
+        }
+      }
+      const displayName = p.displayName || currentAuthUser?.user_metadata?.full_name || currentAuthUser?.email?.split('@')[0] || 'GoodTrips';
+      const initial = (displayName[0] || 'G').toUpperCase();
+      ['home-avatar-mobile', 'home-avatar-desktop', 'prof-avatar-preview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (p.avatar) {
+          el.innerHTML = `<img src="${p.avatar}" alt="" class="w-full h-full object-cover" />`;
+        } else {
+          el.textContent = initial;
+        }
+      });
+    }
+    let draftProfPalette = 'obsidian-orange';
+    let draftProfBgPhoto = '';
+    let draftProfAvatar = '';
+    function syncProfilePaletteButtons() {
+      document.querySelectorAll('.prof-pal-btn').forEach(btn => {
+        const active = btn.dataset.themePalette === draftProfPalette;
+        const swatch = btn.querySelector('.pal-swatch');
+        if (swatch) {
+          swatch.classList.toggle('ring-2', active);
+          swatch.classList.toggle('ring-orange-400', active);
+          swatch.classList.toggle('ring-offset-2', active);
+          swatch.classList.toggle('ring-offset-zinc-900', active);
+        }
+        const lbl = btn.querySelector('span:last-child');
+        if (lbl) lbl.className = `text-[10px] leading-tight ${active ? 'text-white font-semibold' : 'text-zinc-400'}`;
+      });
+    }
+    function openProfileSettingsModal() {
+      const p = loadUserProfile();
+      draftProfPalette = p.palette || 'obsidian-orange';
+      draftProfBgPhoto = p.bgPhoto || '';
+      draftProfAvatar = p.avatar || '';
+      const nameInput = document.getElementById('prof-display-name');
+      if (nameInput) nameInput.value = p.displayName || currentAuthUser?.user_metadata?.full_name || '';
+      const emailLbl = document.getElementById('prof-email-label');
+      if (emailLbl) emailLbl.textContent = currentAuthUser?.email || 'Sign in on Home to sync profile';
+      syncProfilePaletteButtons();
+      applyUserAppearance();
+      openModal('modal-profile-settings');
+      if (window.lucide) window.lucide.createIcons();
+    }
+    document.getElementById('btn-home-profile-mobile')?.addEventListener('click', openProfileSettingsModal);
+    document.getElementById('btn-home-profile-desktop')?.addEventListener('click', openProfileSettingsModal);
+    document.getElementById('btn-close-profile-modal')?.addEventListener('click', () => closeModal('modal-profile-settings'));
+    document.getElementById('btn-prof-open-auth')?.addEventListener('click', () => { closeModal('modal-profile-settings'); openAuthModal(); });
+    document.getElementById('prof-palette-grid')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.prof-pal-btn');
+      if (!btn) return;
+      draftProfPalette = btn.dataset.themePalette;
+      syncProfilePaletteButtons();
+    });
+    document.getElementById('btn-prof-clear-bg')?.addEventListener('click', () => {
+      draftProfBgPhoto = '';
+      showToast('Background photo cleared');
+    });
+    document.querySelectorAll('.prof-bg-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        draftProfBgPhoto = btn.dataset.profBg || '';
+        showToast('Background photo selected');
+      });
+    });
+    document.getElementById('btn-prof-upload-bg')?.addEventListener('click', () => document.getElementById('prof-bg-file')?.click());
+    document.getElementById('prof-bg-file')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1280;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          draftProfBgPhoto = canvas.toDataURL('image/jpeg', 0.78);
+          showToast('Custom background ready — click Save');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('btn-prof-avatar-upload')?.addEventListener('click', () => document.getElementById('prof-avatar-file')?.click());
+    document.getElementById('prof-avatar-file')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160; canvas.height = 160;
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          canvas.getContext('2d').drawImage(img, sx, sy, minDim, minDim, 0, 0, 160, 160);
+          draftProfAvatar = canvas.toDataURL('image/jpeg', 0.82);
+          const prevEl = document.getElementById('prof-avatar-preview');
+          if (prevEl) prevEl.innerHTML = `<img src="${draftProfAvatar}" alt="" class="w-full h-full object-cover" />`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('form-profile-settings')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const displayName = document.getElementById('prof-display-name')?.value.trim() || '';
+      const next = { displayName, palette: draftProfPalette, bgPhoto: draftProfBgPhoto, avatar: draftProfAvatar };
+      saveUserProfile(next);
+      if (displayName && currentAuthUser && supaClient) {
+        try { await supaClient.auth.updateUser({ data: { full_name: displayName } }); } catch (err) {}
+      }
+      applyUserAppearance();
+      closeModal('modal-profile-settings');
+      showToast('Profile & appearance saved');
+    });
+
+    // Pending Collaboration Invite (Home-first Sign In & Join Flow)
+    const PENDING_INVITE_KEY = 'gt_pending_invite_v1';
+    function getPendingInvite() {
+      try { return JSON.parse(localStorage.getItem(PENDING_INVITE_KEY) || 'null'); } catch (e) { return null; }
+    }
+    function setPendingInvite(inv) {
+      try {
+        if (inv) localStorage.setItem(PENDING_INVITE_KEY, JSON.stringify(inv));
+        else localStorage.removeItem(PENDING_INVITE_KEY);
+      } catch (e) {}
+    }
+    async function acceptPendingInvite(inv) {
+      if (!inv || !inv.tripId) return;
+      const cfg = getSyncConfig();
+      const userName = loadUserProfile().displayName || currentAuthUser?.user_metadata?.full_name || currentAuthUser?.email?.split('@')[0] || inv.userName || 'Collaborator';
+      setSyncConfig({
+        ...cfg,
+        url: inv.url || cfg.url,
+        anonKey: inv.anonKey || cfg.anonKey,
+        tripId: inv.tripId,
+        userName,
+        inviteId: inv.inviteId || '',
+        role: inv.role || 'editor',
+        hideBudget: !!inv.hideBudget
+      });
+      if (!tripsRegistry.some(t => t.id === inv.tripId)) {
+        tripsRegistry.unshift({
+          id: inv.tripId,
+          title: inv.tripTitle || 'Shared Trip',
+          route: inv.tripRoute || 'Shared Trip',
+          datesText: inv.datesText || 'Shared Collaboration',
+          coverBg: inv.coverBg || '0',
+          sharedRole: inv.role || 'editor'
+        });
+        saveTripsRegistry(tripsRegistry);
+      }
+      try {
+        const client = ensureAuthClient() || window.supabase?.createClient(inv.url || cfg.url, inv.anonKey || cfg.anonKey);
+        if (client) {
+          const { data } = await client.from('trip_rooms').select('data').eq('id', inv.tripId).maybeSingle();
+          if (data && data.data && Array.isArray(data.data.days)) {
+            const blockedMsg = isRemoteAccessBlocked(data.data, { inviteId: inv.inviteId });
+            if (blockedMsg) {
+              setPendingInvite(null);
+              renderHomeAuthAndInvite();
+              showToast(blockedMsg);
+              return;
+            }
+            localStorage.setItem(getTripStorageKey(inv.tripId), JSON.stringify(data.data));
+            const idx = tripsRegistry.findIndex(t => t.id === inv.tripId);
+            if (idx >= 0 && data.data.tripMeta) {
+              tripsRegistry[idx].title = data.data.tripMeta.title || tripsRegistry[idx].title;
+              tripsRegistry[idx].route = data.data.tripMeta.route || tripsRegistry[idx].route;
+              tripsRegistry[idx].datesText = data.data.tripMeta.datesText || tripsRegistry[idx].datesText;
+              saveTripsRegistry(tripsRegistry);
+            }
+          }
+        }
+      } catch (e) {}
+      setPendingInvite(null);
+      renderHomeTrips();
+      renderHomeAuthAndInvite();
+      showToast(`Joined "${inv.tripTitle || 'Shared Trip'}"! Added to Current Trips.`);
+    }
+    let gateSkipped = sessionStorage.getItem('gt_gate_skipped') === '1';
+    let gateAuthMode = 'login';
+    function renderHomeAuthAndInvite() {
+      const inv = getPendingInvite();
+      const gate = document.getElementById('home-auth-gate');
+      const body = document.getElementById('home-trips-body');
+      const bottomBar = document.getElementById('home-bottom-bar');
+      // Never block existing/new local trips behind a mandatory login wall; only show full gate for signed-out invitees
+      const showGate = !currentAuthUser && !gateSkipped && !!inv;
+      if (gate) gate.classList.toggle('hidden', !showGate);
+      if (body) body.classList.toggle('hidden', showGate);
+      if (bottomBar && document.getElementById('app')?.classList.contains('hidden')) {
+        bottomBar.classList.toggle('hidden', showGate);
+      }
+      const gateInvCard = document.getElementById('gate-invite-card');
+      const gateInvTitle = document.getElementById('gate-invite-title');
+      if (gateInvCard) {
+        gateInvCard.classList.toggle('hidden', !inv);
+        if (inv && gateInvTitle) gateInvTitle.textContent = inv.tripTitle || 'Shared Trip';
+      }
+      document.getElementById('btn-home-signin-chip')?.classList.toggle('hidden', !!currentAuthUser);
+
+      const invCard = document.getElementById('home-invite-card');
+      if (invCard) {
+        if (inv && !showGate) {
+          invCard.classList.remove('hidden');
+          const titleEl = document.getElementById('home-invite-title');
+          const subEl = document.getElementById('home-invite-sub');
+          if (titleEl) titleEl.textContent = `Invited to "${inv.tripTitle || 'Shared Trip'}"`;
+          if (subEl) subEl.textContent = currentAuthUser
+            ? `Signed in as ${currentAuthUser.email || 'traveler'} — tap Join to add this trip to Current Trips.`
+            : 'Sign in with Google or Email first to join and see this trip in Current Trips.';
+          document.getElementById('btn-invite-signin')?.classList.toggle('hidden', !!currentAuthUser);
+          document.getElementById('btn-invite-email')?.classList.toggle('hidden', !!currentAuthUser);
+          document.getElementById('btn-invite-join')?.classList.toggle('hidden', !currentAuthUser);
+        } else {
+          invCard.classList.add('hidden');
+        }
+      }
+      applyUserAppearance();
+      if (window.lucide) window.lucide.createIcons();
+    }
+    document.getElementById('btn-home-new-trip-hero')?.addEventListener('click', () => {
+      document.getElementById('btn-home-new-trip')?.click();
+    });
+    document.getElementById('btn-home-signin-chip')?.addEventListener('click', () => {
+      openAuthModal();
+    });
+    document.getElementById('btn-gate-skip')?.addEventListener('click', () => {
+      gateSkipped = true;
+      sessionStorage.setItem('gt_gate_skipped', '1');
+      renderHomeAuthAndInvite();
+    });
+    document.getElementById('btn-gate-google')?.addEventListener('click', () => startOAuthLogin('google'));
+    document.getElementById('gate-mode-login')?.addEventListener('click', () => {
+      gateAuthMode = 'login';
+      document.getElementById('gate-mode-login').className = 'py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white';
+      document.getElementById('gate-mode-signup').className = 'py-1.5 rounded-lg text-xs font-semibold text-zinc-400';
+      document.getElementById('btn-gate-submit').textContent = 'Sign In';
+    });
+    document.getElementById('gate-mode-signup')?.addEventListener('click', () => {
+      gateAuthMode = 'signup';
+      document.getElementById('gate-mode-signup').className = 'py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white';
+      document.getElementById('gate-mode-login').className = 'py-1.5 rounded-lg text-xs font-semibold text-zinc-400';
+      document.getElementById('btn-gate-submit').textContent = 'Register';
+    });
+    document.getElementById('form-gate-auth')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const client = ensureAuthClient();
+      const msgEl = document.getElementById('gate-auth-msg');
+      if (!client) {
+        if (msgEl) { msgEl.textContent = 'Supabase client unavailable offline.'; msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30'; }
+        return;
+      }
+      const email = document.getElementById('gate-email').value.trim();
+      const password = document.getElementById('gate-password').value;
+      const submitBtn = document.getElementById('btn-gate-submit');
+      submitBtn.disabled = true;
+      try {
+        const res = gateAuthMode === 'login'
+          ? await client.auth.signInWithPassword({ email, password })
+          : await client.auth.signUp({ email, password });
+        if (res.error) throw res.error;
+        if (res.data?.user) {
+          if (gateAuthMode === 'signup' && !res.data.session) {
+            msgEl.textContent = 'Check your email to confirm your account.';
+            msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-emerald-500/20 text-emerald-200 border border-emerald-500/30';
+          } else {
+            updateAuthUI(res.data.user);
+            showToast(`Signed in as ${res.data.user.email}`);
+          }
+        }
+      } catch (err) {
+        if (msgEl) { msgEl.textContent = err.message || 'Authentication failed'; msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30'; }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+    document.getElementById('btn-dismiss-invite')?.addEventListener('click', () => { setPendingInvite(null); renderHomeAuthAndInvite(); });
+    document.getElementById('btn-invite-signin')?.addEventListener('click', () => startOAuthLogin('google'));
+    document.getElementById('btn-invite-email')?.addEventListener('click', () => { setAuthMode('signup'); openAuthModal(); });
+    document.getElementById('btn-invite-join')?.addEventListener('click', () => acceptPendingInvite(getPendingInvite()));
+
     document.getElementById('btn-copy-coedit-link').addEventListener('click', async () => {
       const cfg = loadSyncCfg();
       const roomId = (document.getElementById('sync-trip-id')?.value.trim() || cfg.tripId || activeTripId || 'bali-kl-2026');
@@ -5702,15 +6417,27 @@
       saveState();
       if (!supaClient) await initSupabaseSync(false);
       await pushToSupabase();
+      const meta = getActiveTripMeta() || {};
+      const invPayload = {
+        url: cfg.url,
+        anonKey: cfg.anonKey,
+        tripId: roomId,
+        tripTitle: meta.title || 'Shared Trip',
+        tripRoute: meta.route || 'Planned Trip',
+        datesText: meta.datesText || '',
+        coverBg: meta.coverBg || '0',
+        role: 'editor'
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(invPayload))));
       const base = window.location.origin.startsWith('http')
         ? `${window.location.origin}${window.location.pathname}`
         : 'https://ibamby.github.io/GoodTrips/';
-      const url = `${base}#room=${encodeURIComponent(roomId)}`;
+      const url = `${base}#invite=${encodeURIComponent(encoded)}`;
       try {
         await navigator.clipboard.writeText(url);
-        showToast('Live Co-Edit link copied! Send it to collaborate.');
+        showToast('Collaboration invite link copied!');
       } catch (e) {
-        fallbackCopy(url); showToast('Live Co-Edit link copied! Send it to collaborate.');
+        fallbackCopy(url); showToast('Collaboration invite link copied!');
       }
     });
 
@@ -5731,6 +6458,7 @@
 
     function updateAuthUI(user) {
       currentAuthUser = user || null;
+      if (typeof renderHomeAuthAndInvite === 'function') renderHomeAuthAndInvite();
       const displayLabel = user ? (user.user_metadata?.full_name || user.email || 'Signed in') : 'Log in / Sign up';
       const lbl = document.getElementById('home-auth-label');
       if (lbl) lbl.textContent = displayLabel;
@@ -6075,24 +6803,33 @@
       launchActivityModalFromPicker('flight');
     });
 
-    // Boot directly onto Home Screen (or shared trip if #room= / #sync= / #plan= in URL)
-    if (window.location.hash && window.location.hash.startsWith('#room=')) {
+    // Boot directly onto Home Screen; capture #invite= / #room= / #sync= on Home so invitees sign in & join first
+    if (window.location.hash && window.location.hash.startsWith('#invite=')) {
+      try {
+        const b64 = decodeURIComponent(window.location.hash.slice(8));
+        const inv = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (inv && inv.tripId) setPendingInvite(inv);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+    } else if (window.location.hash && window.location.hash.startsWith('#room=')) {
       const roomId = decodeURIComponent(window.location.hash.slice(6)).trim();
       if (roomId) {
         const cfg = loadSyncCfg();
-        saveSyncCfg({ ...cfg, tripId: roomId });
-        if (!tripsRegistry.some(t => t.id === roomId)) {
-          tripsRegistry.push({ id: roomId, title: roomId, route: 'Shared Trip', startDate: '2026-12-25', endDate: '2026-12-28', budget: 2500, datesText: 'Shared Live Trip' });
-          saveTripsRegistry(tripsRegistry);
-        }
-        activeTripId = roomId;
-        setActiveTripId(roomId);
+        setPendingInvite({ url: cfg.url, anonKey: cfg.anonKey, tripId: roomId, tripTitle: roomId, role: 'editor' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
       }
+    } else if (window.location.hash && window.location.hash.startsWith('#sync=')) {
+      try {
+        const b64 = decodeURIComponent(window.location.hash.slice(6));
+        const inv = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (inv && inv.tripId) setPendingInvite(inv);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) {}
     }
     renderHomeTrips();
-    if (window.location.hash && (window.location.hash.startsWith('#room=') || window.location.hash.startsWith('#sync=') || window.location.hash.startsWith('#plan='))) {
+    renderHomeAuthAndInvite();
+    if (window.location.hash && window.location.hash.startsWith('#plan=')) {
       enterTrip(activeTripId);
-      window.addEventListener('DOMContentLoaded', () => initSupabaseSync(true));
     }
 
 
