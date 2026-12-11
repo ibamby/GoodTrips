@@ -686,7 +686,7 @@
       </button>
       <button type="button" data-tab="checklist" class="tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium text-zinc-400 min-h-[44px]">
         <i data-lucide="check-square" class="w-5 h-5"></i>
-        <span>Checklist</span>
+        <span>Prep &amp; Docs</span>
       </button>
     </div>
   </nav>
@@ -790,15 +790,15 @@
           <i data-lucide="folder-plus" class="w-4 h-4 text-teal-400"></i>
           <h3 class="text-base font-bold text-white">Upload Trip Doc</h3>
         </div>
-        <button id="btn-close-upload-doc" type="button" class="hidden text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-upload-doc" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white flex items-center justify-center transition" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="form-upload-doc" class="space-y-3">
         <div>
           <input id="doc-file-input" type="file" accept="image/*,application/pdf" class="hidden" />
           <button id="btn-doc-pick-file" type="button" class="w-full rounded-2xl border border-dashed border-teal-500/40 hover:border-teal-400/70 bg-teal-500/[0.06] hover:bg-teal-500/10 p-4 text-center transition space-y-1">
             <i data-lucide="upload-cloud" class="w-6 h-6 text-teal-400 mx-auto"></i>
-            <div id="doc-pick-label" class="text-xs font-bold text-white">Choose Photo or PDF</div>
-            <div class="text-[10px] text-zinc-400">Passports, IDs, Visas, E-Tickets, Hotel Vouchers</div>
+            <div id="doc-pick-label" class="text-xs font-bold text-white">Choose or Drop Photo / PDF</div>
+            <div class="text-[10px] text-zinc-400">Drag &amp; drop here, or tap to browse (Passports, Visas, Tickets)</div>
           </button>
         </div>
         <div>
@@ -818,7 +818,10 @@
           <label class="block text-xs text-zinc-400 mb-1">Note (optional)</label>
           <input id="doc-note-input" type="text" placeholder="e.g., Expires 2031, Ref ABC123" class="w-full px-3 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-sm font-bold shadow-lg shadow-orange-500/20">Save to Trip Docs</button>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button id="btn-cancel-upload-doc" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-200 min-h-[44px]">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-sm font-bold shadow-lg shadow-orange-500/20 min-h-[44px]">Save to Trip Docs</button>
+        </div>
       </form>
     </div>
   </div>
@@ -4754,15 +4757,16 @@
     document.getElementById('btn-add-doc')?.addEventListener('click', () => {
       pendingDocData = null;
       document.getElementById('form-upload-doc').reset();
-      document.getElementById('doc-pick-label').textContent = 'Choose Photo or PDF';
+      document.getElementById('doc-pick-label').textContent = 'Choose or Drop Photo / PDF';
       openModal('modal-upload-doc');
       if (window.lucide) window.lucide.createIcons();
     });
     document.getElementById('btn-close-upload-doc')?.addEventListener('click', () => closeModal('modal-upload-doc'));
-    document.getElementById('btn-doc-pick-file')?.addEventListener('click', () => document.getElementById('doc-file-input')?.click());
+    document.getElementById('btn-cancel-upload-doc')?.addEventListener('click', () => closeModal('modal-upload-doc'));
+    const docDropZone = document.getElementById('btn-doc-pick-file');
+    docDropZone?.addEventListener('click', () => document.getElementById('doc-file-input')?.click());
 
-    document.getElementById('doc-file-input')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
+    function handleTripDocFile(file) {
       if (!file) return;
       document.getElementById('doc-pick-label').textContent = file.name;
       if (!document.getElementById('doc-title-input').value.trim()) {
@@ -4793,17 +4797,35 @@
         };
         reader.readAsDataURL(file);
       }
+    }
+
+    document.getElementById('doc-file-input')?.addEventListener('change', (e) => {
+      handleTripDocFile(e.target.files?.[0]);
     });
+    if (docDropZone) {
+      ['dragenter', 'dragover'].forEach(ev => docDropZone.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation();
+        docDropZone.classList.add('border-teal-400', 'bg-teal-500/20');
+      }));
+      ['dragleave', 'drop'].forEach(ev => docDropZone.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation();
+        docDropZone.classList.remove('border-teal-400', 'bg-teal-500/20');
+      }));
+      docDropZone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleTripDocFile(file);
+      });
+    }
 
     document.getElementById('form-upload-doc')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!pendingDocData) { showToast('Please choose a photo or PDF first'); return; }
+      if (!pendingDocData) { showToast('Please choose or drop a photo or PDF first'); return; }
       const title = document.getElementById('doc-title-input').value.trim() || pendingDocData.fileName;
       const category = document.getElementById('doc-cat-input').value;
       const note = document.getElementById('doc-note-input').value.trim();
       if (!Array.isArray(state.tripDocs)) state.tripDocs = [];
       state.tripDocs.unshift({
-        id: uid('doc'),
+        id: 'doc' + Date.now() + Math.random().toString(36).slice(2, 6),
         title,
         category,
         note,
