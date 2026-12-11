@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #09090b; color: #f4f4f5; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #09090b; color: #f4f4f5; padding-top: env(safe-area-inset-top, 0px); }
     .glass { background: rgba(24, 24, 27, 0.74); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.09); }
     .budget-glass { background: linear-gradient(135deg, rgba(249, 115, 22, 0.14) 0%, rgba(24, 24, 27, 0.90) 60%, rgba(20, 184, 166, 0.10) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(249, 115, 22, 0.30); }
     .glass-strong { background: rgba(18, 18, 22, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); }
@@ -60,14 +60,24 @@
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased pb-28">
   <!-- Launch Splash Screen -->
-  <div id="app-splash" class="fixed inset-0 z-[100] bg-zinc-950 flex flex-col items-center justify-center transition-opacity duration-500">
-    <div class="relative flex flex-col items-center gap-5">
-      <div class="absolute -inset-12 rounded-full bg-gradient-to-tr from-orange-500/20 via-rose-500/15 to-transparent blur-3xl pointer-events-none"></div>
-      <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_vertical.svg" alt="GoodTrips" class="relative h-28 sm:h-32 w-auto object-contain drop-shadow-2xl" />
-      <div class="relative w-20 h-1 rounded-full bg-white/10 overflow-hidden">
+  <div id="app-splash" class="fixed inset-0 z-[100] bg-zinc-950 flex flex-col items-center justify-between px-6 pt-16 pb-[max(2.5rem,env(safe-area-inset-bottom))] transition-opacity duration-500">
+    <div></div>
+    <div class="relative flex items-center justify-center">
+      <div class="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-orange-500/25 via-rose-500/20 to-amber-400/10 blur-3xl pointer-events-none"></div>
+      <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_vertical.svg" alt="GoodTrips" class="relative w-60 sm:w-72 h-auto object-contain drop-shadow-2xl" />
+    </div>
+    <div class="flex flex-col items-center gap-2.5">
+      <div class="w-24 h-1 rounded-full bg-white/10 overflow-hidden">
         <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 animate-pulse"></div>
       </div>
+      <div class="text-[11px] font-medium tracking-wide text-zinc-500">Travel planning, made effortless</div>
     </div>
+  </div>
+
+  <!-- Pull-to-Refresh Indicator -->
+  <div id="ptr-indicator" class="fixed top-[calc(env(safe-area-inset-top,0px)+0.5rem)] left-1/2 -translate-x-1/2 z-[90] px-3.5 py-1.5 rounded-full bg-zinc-900/95 border border-white/15 text-xs font-semibold text-zinc-200 shadow-xl items-center gap-2 hidden pointer-events-none">
+    <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-orange-400"></i>
+    <span id="ptr-label">Pull to refresh</span>
   </div>
   <!-- Dynamic ambient theme & optional custom background photo -->
   <div id="app-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden -z-10 bg-zinc-950 transition-colors duration-500">
@@ -126,14 +136,18 @@
       </div>
     </div>
 
+    <div class="hidden"><button id="btn-home-new-trip-hero" type="button"></button><button id="btn-home-signin-chip" type="button"></button></div>
     <!-- Signed-In Home Screen (Mockup Right) -->
     <div id="home-trips-body" class="space-y-5">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_horizontal.svg" alt="GoodTrips" class="h-10 sm:h-12 w-auto object-contain" />
+          <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_horizontal.svg" alt="GoodTrips" class="h-12 sm:h-14 w-auto object-contain" />
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
           </span>
+          <button id="btn-home-refresh" type="button" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition" title="Refresh app">
+            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-home-profile-mobile" type="button" class="md:hidden inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-100 min-h-[36px] transition" title="Profile &amp; Appearance">
@@ -157,9 +171,6 @@
         </div>
       </div>
 
-      <!-- Hidden compatibility buttons -->
-      <button id="btn-home-new-trip-hero" type="button" class="hidden"></button>
-      <button id="btn-home-signin-chip" type="button" class="hidden"></button>
 
       <!-- Pending Invite Banner when Signed In -->
       <div id="home-invite-card" class="hidden rounded-3xl border border-orange-500/35 bg-gradient-to-br from-orange-500/15 via-zinc-900/90 to-teal-500/10 backdrop-blur-xl p-4 sm:p-5 space-y-3 shadow-xl">
@@ -7808,6 +7819,60 @@
           setTimeout(() => splash.remove(), 520);
         }, 850);
       }
+    })();
+
+
+    document.getElementById('btn-home-refresh')?.addEventListener('click', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('r', Date.now());
+      window.location.replace(url.toString());
+    });
+
+
+    // Custom Pull-to-Refresh for iOS Standalone Web App
+    (function initPullToRefresh() {
+      let startY = 0, pulling = false, triggered = false;
+      const ptr = document.getElementById('ptr-indicator');
+      const ptrLbl = document.getElementById('ptr-label');
+      window.addEventListener('touchstart', (e) => {
+        if (window.scrollY <= 0 && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+          pulling = true;
+          triggered = false;
+        } else {
+          pulling = false;
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!pulling || !ptr || !ptrLbl) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy > 28 && window.scrollY <= 0) {
+          ptr.classList.remove('hidden');
+          ptr.classList.add('inline-flex');
+          if (dy > 88) {
+            triggered = true;
+            ptrLbl.textContent = 'Release to refresh';
+          } else {
+            triggered = false;
+            ptrLbl.textContent = 'Pull to refresh';
+          }
+        } else if (dy <= 10) {
+          ptr.classList.add('hidden');
+          ptr.classList.remove('inline-flex');
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        if (pulling && triggered) {
+          if (ptrLbl) ptrLbl.textContent = 'Refreshing...';
+          const url = new URL(window.location.href);
+          url.searchParams.set('r', Date.now());
+          window.location.replace(url.toString());
+        } else if (ptr) {
+          ptr.classList.add('hidden');
+          ptr.classList.remove('inline-flex');
+        }
+        pulling = false;
+      }, { passive: true });
     })();
 
     renderAll();
