@@ -14,7 +14,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GoodTrips" />
   <link rel="icon" type="image/svg+xml" href="GoodTrip%20Logos/Light%20Background/GradientLogo_vertical.svg" />
-  <link rel="apple-touch-icon" href="GoodTrip%20Logos/Light%20Background/GradientLogo_vertical.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="GoodTrip%20Logos%20PNG/Light%20Background/GradientLogo_vertical@3x.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="GoodTrip%20Logos%20PNG/Light%20Background/GradientLogo_vertical@3x.png" />
+  <meta name="theme-color" content="#09090b" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,6 +59,16 @@
   </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased pb-28">
+  <!-- Launch Splash Screen -->
+  <div id="app-splash" class="fixed inset-0 z-[100] bg-zinc-950 flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="relative flex flex-col items-center gap-5">
+      <div class="absolute -inset-12 rounded-full bg-gradient-to-tr from-orange-500/20 via-rose-500/15 to-transparent blur-3xl pointer-events-none"></div>
+      <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_vertical.svg" alt="GoodTrips" class="relative h-28 sm:h-32 w-auto object-contain drop-shadow-2xl" />
+      <div class="relative w-20 h-1 rounded-full bg-white/10 overflow-hidden">
+        <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 animate-pulse"></div>
+      </div>
+    </div>
+  </div>
   <!-- Dynamic ambient theme & optional custom background photo -->
   <div id="app-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden -z-10 bg-zinc-950 transition-colors duration-500">
     <img id="app-bg-photo" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-25 scale-105" />
@@ -117,7 +130,7 @@
     <div id="home-trips-body" class="space-y-5">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_horizontal.svg" alt="GoodTrips" class="h-8 sm:h-9 w-auto object-contain" />
+          <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_horizontal.svg" alt="GoodTrips" class="h-10 sm:h-12 w-auto object-contain" />
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
           </span>
@@ -144,20 +157,9 @@
         </div>
       </div>
 
-      <!-- Greeting + New Trip CTA (matches Mockup Right) -->
-      <div class="space-y-3 pt-1">
-        <h2 class="text-2xl sm:text-3xl font-bold leading-tight bg-gradient-to-r from-orange-400 to-rose-400 bg-clip-text text-transparent">Ready for your next adventure?</h2>
-        <div class="flex items-center gap-2.5">
-          <button id="btn-home-new-trip-hero" type="button" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/25 inline-flex items-center gap-1.5 min-h-[42px] transition active:scale-[0.98]">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>New Trip</span>
-          </button>
-          <button id="btn-home-signin-chip" type="button" class="hidden px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[42px] transition">
-            <i data-lucide="log-in" class="w-3.5 h-3.5 text-orange-300"></i>
-            <span>Sign In / Sync</span>
-          </button>
-        </div>
-      </div>
+      <!-- Hidden compatibility buttons -->
+      <button id="btn-home-new-trip-hero" type="button" class="hidden"></button>
+      <button id="btn-home-signin-chip" type="button" class="hidden"></button>
 
       <!-- Pending Invite Banner when Signed In -->
       <div id="home-invite-card" class="hidden rounded-3xl border border-orange-500/35 bg-gradient-to-br from-orange-500/15 via-zinc-900/90 to-teal-500/10 backdrop-blur-xl p-4 sm:p-5 space-y-3 shadow-xl">
@@ -7773,6 +7775,40 @@
     document.getElementById('btn-settings-delete-account')?.addEventListener('click', promptDeleteAccountAndProfile);
     document.getElementById('btn-prof-delete-account')?.addEventListener('click', promptDeleteAccountAndProfile);
     document.getElementById('btn-auth-delete-account')?.addEventListener('click', promptDeleteAccountAndProfile);
+
+
+    // Dynamic PWA Manifest for Phone Home Screen Icon & Splash Screen dismissal
+    (function initPwaAndSplash() {
+      try {
+        const mLink = document.getElementById('pwa-manifest-link');
+        if (mLink) {
+          const base = window.location.href.split('#')[0].split('?')[0].replace(/\/[^/]*$/, '/');
+          const iconUrl = base + 'GoodTrip%20Logos%20PNG/Light%20Background/GradientLogo_vertical@3x.png';
+          const manifest = {
+            name: 'GoodTrips',
+            short_name: 'GoodTrips',
+            start_url: base,
+            display: 'standalone',
+            background_color: '#09090b',
+            theme_color: '#09090b',
+            icons: [
+              { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          mLink.href = URL.createObjectURL(blob);
+        }
+      } catch (e) {}
+
+      const splash = document.getElementById('app-splash');
+      if (splash) {
+        setTimeout(() => {
+          splash.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => splash.remove(), 520);
+        }, 850);
+      }
+    })();
 
     renderAll();
   </script>
