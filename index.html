@@ -14,8 +14,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GoodTrips" />
   <link rel="icon" type="image/svg+xml" href="GoodTrip%20Logos/Light%20Background/GradientLogo_vertical.svg" />
-  <link rel="icon" type="image/png" sizes="512x512" href="GoodTrip%20Logos%20PNG/Light%20Background/GradientLogo_vertical@3x.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="GoodTrip%20Logos%20PNG/Light%20Background/GradientLogo_vertical@3x.png" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="ICONS/Icon-iOS-Default-1024@1x.png" />
+  <link rel="apple-touch-icon" href="ICONS/Icon-iOS-Default-1024@1x.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="ICONS/Icon-iOS-Default-1024@1x.png" />
   <meta name="theme-color" content="#09090b" />
   <link id="pwa-manifest-link" rel="manifest" href="" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -74,11 +75,7 @@
     </div>
   </div>
 
-  <!-- Pull-to-Refresh Indicator -->
-  <div id="ptr-indicator" class="fixed top-[calc(env(safe-area-inset-top,0px)+0.5rem)] left-1/2 -translate-x-1/2 z-[90] px-3.5 py-1.5 rounded-full bg-zinc-900/95 border border-white/15 text-xs font-semibold text-zinc-200 shadow-xl items-center gap-2 hidden pointer-events-none">
-    <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-orange-400"></i>
-    <span id="ptr-label">Pull to refresh</span>
-  </div>
+
   <!-- Dynamic ambient theme & optional custom background photo -->
   <div id="app-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden -z-10 bg-zinc-950 transition-colors duration-500">
     <img id="app-bg-photo" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-25 scale-105" />
@@ -141,7 +138,7 @@
     <div id="home-trips-body" class="space-y-5">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_horizontal.svg" alt="GoodTrips" class="h-12 sm:h-14 w-auto object-contain" />
+          <img src="GoodTrip%20Logos/Black%20Background/Logo_black%20background_horizontal.svg" alt="GoodTrips" class="h-12 sm:h-14 w-auto object-contain -ml-2" />
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
           </span>
@@ -250,14 +247,14 @@
 
     <!-- Top Header: Option 2 Sunset Hero Card -->
     <header class="space-y-3">
-      <div id="trip-hero-card" class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-orange-500/20 via-zinc-900/90 to-teal-500/20 backdrop-blur-xl p-4 sm:p-5 shadow-xl">
+      <div id="trip-hero-card" class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-orange-500/20 via-zinc-900/90 to-teal-500/20 backdrop-blur-xl px-3.5 py-4 sm:p-5 shadow-xl">
         <div id="trip-hero-bg-img" class="hidden absolute inset-0 bg-cover bg-center"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/50 to-zinc-950/35 pointer-events-none"></div>
         <div class="relative z-10 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button id="btn-back-to-home" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-zinc-200 transition" title="All Trips">
-              <i data-lucide="arrow-left" class="w-3 h-3 text-orange-400"></i>
-              <span>Trips</span>
+            <button id="btn-back-to-home" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-950/75 hover:bg-zinc-900/90 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-bold text-white shadow-lg transition min-h-[36px]" title="My Trips">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-orange-400"></i>
+              <span>My Trips</span>
             </button>
             <button id="btn-trip-switcher" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold tracking-wide text-zinc-100 transition">
               <span id="header-trip-route">MLE → KUL → DPS</span>
@@ -2038,14 +2035,16 @@
 
   <!-- Flighty-style Itinerary Item Detail Sheet -->
   <div id="modal-stop-detail" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <div class="sticky top-0 z-20 flex justify-end -mb-9 pointer-events-none">
+        <button id="btn-close-detail" type="button" class="pointer-events-auto w-9 h-9 rounded-full bg-zinc-800/95 hover:bg-zinc-700 border border-white/20 text-white shadow-lg flex items-center justify-center shrink-0 transition" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
       <div class="w-10 h-1 rounded-full bg-white/20 mx-auto sm:hidden"></div>
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center justify-between gap-2 pr-10">
         <div class="min-w-0 flex-1">
           <h3 id="detail-title" class="text-base sm:text-lg font-bold text-white truncate">Item Details</h3>
           <p id="detail-subtitle" class="text-xs text-zinc-400 truncate"></p>
         </div>
-        <button id="btn-close-detail" type="button" class="hidden w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-zinc-300 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <div id="detail-body" class="space-y-3"></div>
@@ -6440,6 +6439,23 @@
     }
 
     document.getElementById('btn-back-to-home').addEventListener('click', showHomeScreen);
+    (function initSwipeBackToTrips() {
+      const appEl = document.getElementById('app');
+      if (!appEl) return;
+      let sx = 0, sy = 0, edgeActive = false;
+      appEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const x = e.touches[0].clientX;
+        if (x <= 42) { edgeActive = true; sx = x; sy = e.touches[0].clientY; } else { edgeActive = false; }
+      }, { passive: true });
+      appEl.addEventListener('touchend', (e) => {
+        if (!edgeActive || !e.changedTouches.length) return;
+        edgeActive = false;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (dx > 75 && Math.abs(dy) < 55) showHomeScreen();
+      }, { passive: true });
+    })();
     const triggerNewTripModal = () => {
       openTripsModal();
       setTimeout(() => document.getElementById('nt-title')?.focus(), 120);
@@ -7794,7 +7810,7 @@
         const mLink = document.getElementById('pwa-manifest-link');
         if (mLink) {
           const base = window.location.href.split('#')[0].split('?')[0].replace(/\/[^/]*$/, '/');
-          const iconUrl = base + 'GoodTrip%20Logos%20PNG/Light%20Background/GradientLogo_vertical@3x.png';
+          const iconUrl = base + 'ICONS/Icon-iOS-Default-1024@1x.png';
           const manifest = {
             name: 'GoodTrips',
             short_name: 'GoodTrips',
@@ -7804,7 +7820,8 @@
             theme_color: '#09090b',
             icons: [
               { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+              { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+              { src: iconUrl, sizes: '1024x1024', type: 'image/png', purpose: 'any maskable' }
             ]
           };
           const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -7830,7 +7847,7 @@
 
 
     // Custom Pull-to-Refresh for iOS Standalone Web App
-    (function initPullToRefresh() {
+    (function initPullToRefresh() { return;
       let startY = 0, pulling = false, triggered = false;
       const ptr = document.getElementById('ptr-indicator');
       const ptrLbl = document.getElementById('ptr-label');
