@@ -247,26 +247,31 @@
 
     <!-- Top Header: Cinematic Hero Banner -->
     <header class="space-y-3">
-      <div id="trip-hero-card" class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-orange-500/20 via-zinc-900/90 to-teal-500/20 backdrop-blur-xl px-4 py-4 sm:p-6 min-h-[205px] sm:min-h-[235px] flex flex-col justify-between gap-4 shadow-2xl">
-        <div id="trip-hero-bg-img" class="hidden absolute inset-0 bg-cover bg-center scale-[1.02]"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/55 to-zinc-950/25 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/80 via-zinc-950/30 to-transparent pointer-events-none"></div>
+      <div id="trip-hero-card" class="relative overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 px-4 py-4 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between gap-4 shadow-2xl">
+        <img id="trip-hero-bg-img" alt="" class="hidden absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(9,9,11,0.98) 0%, rgba(9,9,11,0.88) 32%, rgba(9,9,11,0.28) 62%, rgba(9,9,11,0) 100%);"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(0deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.2) 45%, rgba(9,9,11,0) 100%);"></div>
         <div class="relative z-10 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
             <button id="btn-back-to-home" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-950/75 hover:bg-zinc-900/90 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-bold text-white shadow-lg transition min-h-[36px]" title="My Trips">
               <i data-lucide="arrow-left" class="w-4 h-4 text-orange-400"></i>
               <span>My Trips</span>
             </button>
-            <button id="btn-trip-switcher" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-950/60 hover:bg-zinc-900/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold tracking-wide text-zinc-100 transition">
-              <span id="header-trip-route">MLE → KUL → DPS</span>
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-orange-400"></i>
-            </button>
-            <button id="btn-sync-pill" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-950/60 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-200 hover:bg-zinc-900/80">
+            <span id="header-trip-route" class="hidden">MLE → KUL → DPS</span>
+            <button id="btn-sync-pill" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-950/60 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-200 hover:bg-zinc-900/80 min-h-[32px]">
               <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
               <span id="sync-label">Local</span>
             </button>
+            <div id="hero-today-weather" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-950/60 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-100 min-h-[32px]">
+              <i data-lucide="cloud-sun" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+              <span id="hero-today-text">Today</span>
+            </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0 no-print relative">
+            <button id="btn-hero-cover" type="button" class="bg-zinc-950/65 hover:bg-zinc-900/85 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full text-xs font-semibold text-white inline-flex items-center gap-1.5 min-h-[36px] shadow-lg transition" title="Change Trip Cover">
+              <i data-lucide="image" class="w-3.5 h-3.5 text-orange-400"></i>
+              <span class="hidden sm:inline">Cover</span>
+            </button>
             <button id="btn-share-open" type="button" class="bg-zinc-950/65 hover:bg-zinc-900/85 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white inline-flex items-center gap-1.5 min-h-[36px] shadow-lg transition" title="Share / Invite">
               <i data-lucide="share" class="w-3.5 h-3.5 text-orange-400"></i>
               <span>Share</span>
@@ -277,27 +282,31 @@
           </div>
         </div>
         <div class="relative z-10 space-y-3">
-          <button id="btn-trip-title-switch" type="button" class="text-left group block">
-            <h1 id="header-trip-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-md group-hover:text-orange-200 transition">Bali &amp; Kuala Lumpur</h1>
-            <div class="mt-1.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 backdrop-blur-md">
-              <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
-              <p id="header-trip-dates" class="text-[11px] sm:text-xs font-medium text-teal-100">Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults</p>
+          <div>
+            <button id="btn-trip-cover-title" type="button" class="text-left group focus:outline-none" title="Change Trip Cover">
+              <h1 id="header-trip-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-md group-hover:text-orange-100 transition">Bali &amp; Kuala Lumpur</h1>
+            </button>
+            <div class="mt-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 backdrop-blur-md">
+                <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
+                <p id="header-trip-dates" class="text-[11px] sm:text-xs font-medium text-teal-100">Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults</p>
+              </div>
             </div>
-          </button>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zinc-100">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zinc-100">
               <i data-lucide="calendar" class="w-3.5 h-3.5 text-orange-400"></i>
               <span id="hero-stat-days">13 Days</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zinc-100">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zinc-100">
               <i data-lucide="ticket" class="w-3.5 h-3.5 text-sky-400"></i>
               <span id="hero-stat-bookings">0 Bookings</span>
             </span>
-            <span class="personal-budget-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zinc-100">
+            <span class="personal-budget-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zinc-100">
               <i data-lucide="wallet" class="w-3.5 h-3.5 text-amber-400"></i>
               <span id="hero-stat-budget">$3,500 Budget</span>
             </span>
-            <span class="personal-budget-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-emerald-300">
+            <span class="personal-budget-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-emerald-300">
               <i data-lucide="piggy-bank" class="w-3.5 h-3.5 text-emerald-400"></i>
               <span id="hero-stat-left">$0 Left</span>
             </span>
@@ -805,6 +814,60 @@
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- Change Trip Cover Modal -->
+  <div id="modal-cover" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="image" class="w-4 h-4 text-orange-400"></i>
+          <h3 class="text-base font-bold text-white">Change Trip Cover</h3>
+        </div>
+        <button id="btn-close-cover-modal" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="cover-preview-box" class="relative overflow-hidden rounded-2xl border border-white/15 bg-zinc-950 p-4 min-h-[128px] flex flex-col justify-end">
+        <img id="cover-preview-img" alt="" class="hidden absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(9,9,11,0.98) 0%, rgba(9,9,11,0.86) 35%, rgba(9,9,11,0.28) 65%, rgba(9,9,11,0) 100%);"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(0deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.18) 50%, rgba(9,9,11,0) 100%);"></div>
+        <div class="relative z-10">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-orange-300/90 mb-0.5">Live Preview</p>
+          <p id="cover-preview-title" class="text-lg font-extrabold text-white truncate">Bali &amp; Kuala Lumpur</p>
+          <p id="cover-preview-dates" class="text-[11px] text-teal-200/90 truncate">Dec 25, 2026 – Jan 6, 2027</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Preset Photos</p>
+        <div id="cover-preset-photos" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Theme Gradients</p>
+        <div id="cover-grad-list" class="grid grid-cols-4 gap-2">
+          <button type="button" data-cover-grad="0" class="h-10 rounded-xl border border-white/20 bg-gradient-to-br from-amber-500/80 via-rose-500/60 to-teal-500/80 hover:scale-[1.03] transition" title="Sunset"></button>
+          <button type="button" data-cover-grad="1" class="h-10 rounded-xl border border-white/20 bg-gradient-to-br from-indigo-500/80 via-purple-500/60 to-pink-500/80 hover:scale-[1.03] transition" title="Twilight"></button>
+          <button type="button" data-cover-grad="2" class="h-10 rounded-xl border border-white/20 bg-gradient-to-br from-teal-500/80 via-cyan-500/60 to-blue-600/80 hover:scale-[1.03] transition" title="Ocean"></button>
+          <button type="button" data-cover-grad="3" class="h-10 rounded-xl border border-white/20 bg-gradient-to-br from-orange-500/80 via-amber-500/60 to-emerald-500/80 hover:scale-[1.03] transition" title="Tropics"></button>
+        </div>
+      </div>
+
+      <div>
+        <input id="cover-file-input" type="file" accept="image/*" class="hidden" />
+        <button id="btn-cover-upload" type="button" class="w-full py-2.5 rounded-2xl border border-dashed border-white/25 hover:border-orange-400/70 bg-white/[0.03] hover:bg-white/[0.06] text-xs font-semibold text-zinc-200 inline-flex items-center justify-center gap-2 transition">
+          <i data-lucide="upload" class="w-4 h-4 text-orange-400"></i>
+          <span>Upload Custom Photo</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button id="btn-cancel-cover" type="button" class="flex-1 py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-300 transition">Cancel</button>
+        <button id="btn-save-cover" type="button" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/25 transition">Save Cover</button>
+      </div>
     </div>
   </div>
 
@@ -3467,30 +3530,56 @@
       const container = document.getElementById('days-container');
       const displayDays = state.days;
 
+      const FULL_WEEKDAYS = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+
       container.innerHTML = displayDays.map((day, dayIdx) => {
         const dayEst = day.stops.reduce((acc, s) => acc + (Number(s.costUsd) || 0), 0);
+        const shortParts = String(day.shortDate || '').trim().split(/\s+/);
+        const calMonth = (shortParts[0] && isNaN(Number(shortParts[0]))) ? shortParts[0].slice(0, 3).toUpperCase() : 'DAY';
+        const calNum = (shortParts[1] || day.pillNum || String(dayIdx + 1)).replace(/^0+(?=\d)/, '') || String(dayIdx + 1);
+        const rawDateStr = String(day.date || '');
+        const dotSplit = rawDateStr.split('·');
+        const leftDatePart = dotSplit[0] ? dotSplit[0].trim() : '';
+        const destTitle = dotSplit.length > 1 ? dotSplit.slice(1).join('·').trim() : (day.phaseLabel || rawDateStr || `Day ${dayIdx + 1}`);
+        const wkMatch = leftDatePart.match(/^([A-Za-z]{3})/);
+        const wkAbbr = wkMatch ? wkMatch[1] : (day.pillDay || '');
+        const weekdayFull = FULL_WEEKDAYS[wkAbbr] || wkAbbr;
+        const safeDayId = String(day.id || dayIdx).replace(/[^a-zA-Z0-9_-]/g, '');
+
         const inlineHeader = `
             <div class="pt-2 pb-1 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-gradient-to-b from-teal-400 via-orange-400 to-rose-500 shrink-0"></span>
-                <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                <div class="relative w-12 h-12 rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/15 shadow-lg shrink-0 flex flex-col items-center justify-end pb-1.5">
+                  <svg class="absolute top-0 inset-x-0 w-full h-[18px]" viewBox="0 0 48 18" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <mask id="cal-cut-${safeDayId}">
+                        <rect width="48" height="18" fill="white"></rect>
+                        <text x="24" y="12.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="black">${escapeHtml(calMonth)}</text>
+                      </mask>
+                    </defs>
+                    <rect width="48" height="18" fill="rgba(255,255,255,0.86)" mask="url(#cal-cut-${safeDayId})"></rect>
+                  </svg>
+                  <span class="relative z-10 text-[19px] leading-none font-extrabold text-white tracking-tight">${escapeHtml(calNum)}</span>
+                </div>
+                <div class="min-w-0 space-y-1 flex-1">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-md bg-teal-500/15 border border-teal-400/30 text-teal-300 text-[10px] font-bold uppercase tracking-wider">Day ${dayIdx + 1}</span>
-                    <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">${escapeHtml(day.phaseLabel)} · ${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-[0_0_12px_rgba(249,115,22,0.45)]">Day ${dayIdx + 1}</span>
+                    <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">${escapeHtml(day.phaseLabel || '')} · ${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
                   </div>
-                  <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-snug">${escapeHtml(day.date)}</h2>
+                  <h2 class="text-lg sm:text-xl tracking-tight text-white leading-snug truncate"><span class="font-extrabold">${escapeHtml(destTitle)}</span>${weekdayFull ? ` <span class="font-light text-zinc-300">· ${escapeHtml(weekdayFull)}</span>` : ''}</h2>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5 text-xs shrink-0">
-                <span class="bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-full text-zinc-300 inline-flex items-center gap-1.5">
-                  <i data-lucide="bed-double" class="w-3.5 h-3.5 text-teal-400"></i>
-                  <span>${escapeHtml(day.lodging)}</span>
+              <div class="flex items-center shrink-0">
+                <span class="personal-budget-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-xs font-medium text-zinc-300">
+                  <span class="text-zinc-400">Day Total</span>
+                  <span class="text-zinc-500">·</span>
+                  <span class="font-bold text-teal-300">$${dayEst.toLocaleString()}</span>
                 </span>
-                <span class="personal-budget-el bg-teal-500/10 border border-teal-500/25 px-2.5 py-1 rounded-full font-semibold text-teal-300">$${dayEst}</span>
               </div>
-            </div>`;
+            </div>
+            <div class="h-px w-full bg-gradient-to-r from-teal-400/75 via-orange-400/50 to-transparent"></div>`;
         return `
-          <div id="day-section-${day.id}" data-day-section="${day.id}" class="space-y-3 pb-3 border-b border-white/5 last:border-b-0">
+          <div id="day-section-${day.id}" data-day-section="${day.id}" class="space-y-3 pb-3">
             ${inlineHeader}
 
             <div class="space-y-2.5 min-h-[24px]" data-day-stops="${day.id}">
@@ -4059,24 +4148,87 @@
       if (budEl) budEl.textContent = `$${budgetVal.toLocaleString()} Budget`;
       if (leftEl) {
         leftEl.textContent = leftVal < 0 ? `-$${Math.abs(leftVal).toLocaleString()} Over` : `$${leftVal.toLocaleString()} Left`;
-        leftEl.parentElement.className = `personal-budget-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold ${leftVal < 0 ? 'text-rose-300' : 'text-emerald-300'}`;
+        leftEl.parentElement.className = `personal-budget-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-xs font-semibold ${leftVal < 0 ? 'text-rose-300' : 'text-emerald-300'}`;
       }
+
+      updateHeroTodayWeather();
 
       const bgEl = document.getElementById('trip-hero-bg-img');
       const cardEl = document.getElementById('trip-hero-card');
       const defaultPhoto = activeTripId === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '';
       const rawCover = regMeta?.coverBg || meta.coverBg;
-      const coverSource = (rawCover && rawCover !== '0') ? rawCover : (defaultPhoto || rawCover || '');
+      const coverSource = (rawCover && !/^\d+$/.test(String(rawCover))) ? rawCover : (defaultPhoto || rawCover || '');
       const isPhoto = typeof coverSource === 'string' && (coverSource.startsWith('http') || coverSource.startsWith('data:'));
       if (bgEl && cardEl) {
         if (isPhoto) {
-          bgEl.style.backgroundImage = `url("${coverSource}")`;
+          cardEl.className = 'relative overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 px-4 py-4 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between gap-4 shadow-2xl';
+          bgEl.onerror = () => {
+            if (defaultPhoto && bgEl.src !== defaultPhoto) { bgEl.src = defaultPhoto; }
+            else { bgEl.classList.add('hidden'); }
+          };
+          bgEl.src = coverSource;
           bgEl.classList.remove('hidden');
         } else {
-          bgEl.style.backgroundImage = '';
+          bgEl.removeAttribute('src');
           bgEl.classList.add('hidden');
           const pal = HERO_PALETTES[(Number(coverSource) || 0) % HERO_PALETTES.length];
-          cardEl.className = `relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br ${pal} backdrop-blur-xl px-4 py-4 sm:p-6 min-h-[205px] sm:min-h-[235px] flex flex-col justify-between gap-4 shadow-2xl`;
+          cardEl.className = `relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br ${pal} bg-zinc-950 backdrop-blur-xl px-4 py-4 sm:p-6 min-h-[210px] sm:min-h-[245px] flex flex-col justify-between gap-4 shadow-2xl`;
+        }
+      }
+    }
+
+    let heroWeatherLoaded = false;
+    function wmoWeatherLabel(code) {
+      if (code === 0) return 'Clear';
+      if (code <= 2) return 'Partly Cloudy';
+      if (code === 3) return 'Cloudy';
+      if (code <= 48) return 'Foggy';
+      if (code <= 57) return 'Drizzle';
+      if (code <= 67) return 'Rain';
+      if (code <= 77) return 'Snow';
+      if (code <= 82) return 'Showers';
+      return 'Storm';
+    }
+    function updateHeroTodayWeather() {
+      const txtEl = document.getElementById('hero-today-text');
+      if (!txtEl) return;
+      const now = new Date();
+      const dateLabel = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      if (!heroWeatherLoaded) {
+        heroWeatherLoaded = true;
+        txtEl.textContent = dateLabel;
+        const cached = sessionStorage.getItem('goodtrips_hero_weather');
+        if (cached) {
+          try {
+            const parsed = JSON.parse(cached);
+            if (parsed?.label && Date.now() - parsed.ts < 1800000) {
+              txtEl.textContent = `${dateLabel} · ${parsed.label}`;
+              return;
+            }
+          } catch {}
+        }
+        const fetchWeather = (lat, lon) => {
+          fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`)
+            .then(r => r.json())
+            .then(d => {
+              const temp = d?.current?.temperature_2m;
+              const code = d?.current?.weather_code;
+              if (typeof temp === 'number') {
+                const label = `${Math.round(temp)}°C ${wmoWeatherLabel(Number(code) || 0)}`;
+                txtEl.textContent = `${dateLabel} · ${label}`;
+                sessionStorage.setItem('goodtrips_hero_weather', JSON.stringify({ label, ts: Date.now() }));
+              }
+            })
+            .catch(() => {});
+        };
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => fetchWeather(pos.coords.latitude.toFixed(3), pos.coords.longitude.toFixed(3)),
+            () => fetchWeather(4.175, 73.509),
+            { timeout: 4000, maximumAge: 600000 }
+          );
+        } else {
+          fetchWeather(4.175, 73.509);
         }
       }
     }
@@ -6125,9 +6277,105 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
-    document.getElementById('btn-trip-switcher').addEventListener('click', openTripsModal);
-    document.getElementById('btn-trip-title-switch').addEventListener('click', openTripsModal);
     document.getElementById('btn-close-trips-modal').addEventListener('click', () => closeModal('modal-trips'));
+
+    // Dedicated Change Trip Cover Modal
+    let pendingCoverValue = '';
+    function renderCoverModalPresets() {
+      const wrap = document.getElementById('cover-preset-photos');
+      if (!wrap) return;
+      wrap.innerHTML = PRESET_COVER_PHOTOS.map((ph, i) => `
+        <button type="button" data-cover-photo="${i}" class="relative h-16 rounded-xl overflow-hidden border ${pendingCoverValue === ph.url ? 'border-orange-400 ring-2 ring-orange-400/60' : 'border-white/15'} hover:border-orange-400 transition group">
+          <img src="${ph.url}" alt="${ph.label}" class="w-full h-full object-cover" />
+          <span class="absolute inset-x-0 bottom-0 px-2 py-1 text-[10px] font-bold text-white bg-gradient-to-t from-black/85 to-transparent text-left">${ph.label}</span>
+        </button>
+      `).join('');
+    }
+    function applyCoverModalPreview(val) {
+      pendingCoverValue = String(val || '');
+      const box = document.getElementById('cover-preview-box');
+      const img = document.getElementById('cover-preview-img');
+      if (!box || !img) return;
+      const isPhoto = pendingCoverValue.startsWith('http') || pendingCoverValue.startsWith('data:');
+      if (isPhoto) {
+        box.className = 'relative overflow-hidden rounded-2xl border border-white/15 bg-zinc-950 p-4 min-h-[128px] flex flex-col justify-end';
+        img.src = pendingCoverValue;
+        img.classList.remove('hidden');
+      } else {
+        img.removeAttribute('src');
+        img.classList.add('hidden');
+        const pal = HERO_PALETTES[(Number(pendingCoverValue) || 0) % HERO_PALETTES.length];
+        box.className = `relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br ${pal} bg-zinc-950 p-4 min-h-[128px] flex flex-col justify-end`;
+      }
+      renderCoverModalPresets();
+      document.querySelectorAll('[data-cover-grad]').forEach(b => {
+        const active = !isPhoto && b.dataset.coverGrad === pendingCoverValue;
+        b.classList.toggle('ring-2', active);
+        b.classList.toggle('ring-orange-400', active);
+      });
+    }
+    function openCoverModal() {
+      const regMeta = tripsRegistry.find(t => t.id === activeTripId);
+      const defaultPhoto = activeTripId === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '0';
+      const curCover = regMeta?.coverBg || state.tripMeta?.coverBg || defaultPhoto;
+      document.getElementById('cover-preview-title').textContent = regMeta?.title || state.tripMeta?.title || 'My Trip';
+      document.getElementById('cover-preview-dates').textContent = regMeta?.datesText || state.tripMeta?.datesText || '';
+      applyCoverModalPreview(curCover);
+      openModal('modal-cover');
+      if (window.lucide) window.lucide.createIcons();
+    }
+    document.getElementById('btn-hero-cover')?.addEventListener('click', openCoverModal);
+    document.getElementById('btn-trip-cover-title')?.addEventListener('click', openCoverModal);
+    document.getElementById('btn-close-cover-modal')?.addEventListener('click', () => closeModal('modal-cover'));
+    document.getElementById('btn-cancel-cover')?.addEventListener('click', () => closeModal('modal-cover'));
+    document.getElementById('cover-preset-photos')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cover-photo]');
+      if (!btn) return;
+      const ph = PRESET_COVER_PHOTOS[Number(btn.dataset.coverPhoto)];
+      if (ph) applyCoverModalPreview(ph.url);
+    });
+    document.getElementById('cover-grad-list')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cover-grad]');
+      if (!btn) return;
+      applyCoverModalPreview(btn.dataset.coverGrad);
+    });
+    document.getElementById('btn-cover-upload')?.addEventListener('click', () => document.getElementById('cover-file-input')?.click());
+    document.getElementById('cover-file-input')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const rawUrl = String(r.result || '');
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 1200 / Math.max(img.width, 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          applyCoverModalPreview(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.onerror = () => applyCoverModalPreview(rawUrl);
+        img.src = rawUrl;
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    });
+    document.getElementById('btn-save-cover')?.addEventListener('click', () => {
+      const idx = tripsRegistry.findIndex(t => t.id === activeTripId);
+      if (idx >= 0) {
+        tripsRegistry[idx].coverBg = pendingCoverValue;
+        saveTripsRegistry(tripsRegistry);
+      }
+      if (state?.tripMeta) {
+        state.tripMeta.coverBg = pendingCoverValue;
+        saveState();
+      }
+      renderHeaderMeta();
+      renderHomeTrips();
+      closeModal('modal-cover');
+      showToast('Trip cover updated');
+    });
 
     document.getElementById('btn-nt-change-bg').addEventListener('click', () => {
       document.getElementById('nt-bg-picker').classList.toggle('hidden');
@@ -6536,14 +6784,14 @@
       const daysLen = saved?.days?.length || 0;
       const bookLen = saved?.bookings?.length || 0;
       const defaultPhoto = t.id === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '';
-      const coverSource = (t.coverBg && t.coverBg !== '0') ? t.coverBg : (defaultPhoto || t.coverBg || '');
+      const coverSource = (t.coverBg && !/^\d+$/.test(String(t.coverBg))) ? t.coverBg : (defaultPhoto || t.coverBg || '');
       const isPhoto = typeof coverSource === 'string' && (coverSource.startsWith('data:') || coverSource.startsWith('http'));
       const gradIdx = !isPhoto && coverSource !== '' ? (Number(coverSource) || 0) : idx;
       const grad = HERO_PALETTES[gradIdx % HERO_PALETTES.length];
       return `
         <div class="group relative rounded-3xl overflow-hidden border ${isCurrent ? 'border-emerald-400/50 shadow-2xl shadow-orange-500/15' : 'border-white/15 shadow-xl'} ${isPast ? 'opacity-80' : ''} transition hover:scale-[1.01]">
           <div class="absolute inset-0 ${isPhoto ? 'bg-zinc-900' : `bg-gradient-to-br ${grad}`}"></div>
-          ${isPhoto ? `<img src="${coverSource}" alt="${escapeHtml(t.title)}" decoding="async" fetchpriority="${isCurrent ? 'high' : 'auto'}" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.className='absolute inset-0 bg-gradient-to-br ${grad}'" class="home-hero-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300" />` : ''}
+          ${isPhoto ? `<img src="${coverSource}" alt="${escapeHtml(t.title)}" decoding="async" fetchpriority="${isCurrent ? 'high' : 'auto'}" onerror="if('${defaultPhoto}' && this.src!=='${defaultPhoto}'){this.src='${defaultPhoto}';return;} this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.className='absolute inset-0 bg-gradient-to-br ${grad}'" class="home-hero-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300" />` : ''}
           <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/45 to-zinc-950/20"></div>
 
           <div class="relative p-5 space-y-4">
