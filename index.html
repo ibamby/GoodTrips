@@ -10,15 +10,17 @@
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GoodTrips" />
-  <link rel="icon" type="image/png" sizes="1024x1024" href="ICONS/GoodTrips-Default-Icon.png" />
-  <link rel="shortcut icon" href="ICONS/GoodTrips-Default-Icon.png" />
+  <link rel="icon" type="image/png" href="ICONS/GoodTrips-Default-Icon.png" />
+  <link rel="shortcut icon" type="image/png" href="ICONS/GoodTrips-Default-Icon.png" />
   <link rel="apple-touch-icon" href="ICONS/GoodTrips-Default-Icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="ICONS/GoodTrips-Default-Icon.png" />
   <meta name="theme-color" content="#09090b" />
-  <link id="pwa-manifest-link" rel="manifest" href="" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -8947,31 +8949,9 @@
     document.getElementById('btn-auth-delete-account')?.addEventListener('click', promptDeleteAccountAndProfile);
 
 
-    // Dynamic PWA Manifest for Phone Home Screen Icon & Splash Screen dismissal
-    (function initPwaAndSplash() {
-      try {
-        const mLink = document.getElementById('pwa-manifest-link');
-        if (mLink) {
-          const base = window.location.href.split('#')[0].split('?')[0].replace(/\/[^/]*$/, '/');
-          const iconUrl = base + 'ICONS/GoodTrips-Default-Icon.png';
-          const manifest = {
-            name: 'GoodTrips',
-            short_name: 'GoodTrips',
-            start_url: base,
-            display: 'standalone',
-            background_color: '#09090b',
-            theme_color: '#09090b',
-            icons: [
-              { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
-              { src: iconUrl, sizes: '1024x1024', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          mLink.href = URL.createObjectURL(blob);
-        }
-      } catch (e) {}
-
+    // Splash Screen dismissal & Automatic Build Version Update Checker
+    const APP_BUILD_VERSION = '20261212-1915';
+    (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
         setTimeout(() => {
@@ -8979,6 +8959,31 @@
           setTimeout(() => splash.remove(), 520);
         }, 1400);
       }
+
+      let lastCheckAt = 0;
+      async function checkForNewBuild() {
+        if (!/^https?:$/i.test(window.location.protocol)) return;
+        const now = Date.now();
+        if (now - lastCheckAt < 30000) return;
+        lastCheckAt = now;
+        try {
+          const basePath = window.location.pathname || '/';
+          const res = await fetch(`${basePath}?_v=${now}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const text = await res.text();
+          const m = text.match(/APP_BUILD_VERSION\s*=\s*'([^']+)'/);
+          const remoteVer = m && m[1];
+          if (remoteVer && remoteVer !== APP_BUILD_VERSION && sessionStorage.getItem('gt_reloaded_ver') !== remoteVer) {
+            sessionStorage.setItem('gt_reloaded_ver', remoteVer);
+            window.location.reload();
+          }
+        } catch (e) {}
+      }
+
+      setTimeout(checkForNewBuild, 2000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkForNewBuild();
+      });
     })();
 
 
