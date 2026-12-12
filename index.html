@@ -232,7 +232,7 @@
               <i data-lucide="arrow-left" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-400"></i>
               <span>My Trips</span>
             </button>
-            <span id="header-trip-route" class="hidden">MLE → KUL → DPS</span>
+            <span id="header-trip-route" class="hidden">MLE · 7 Days</span>
             <button id="btn-sync-pill" type="button" class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-950/60 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-200 hover:bg-zinc-900/80 min-h-[30px] sm:min-h-[32px] shrink-0">
               <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
               <span id="sync-label">Local</span>
@@ -254,19 +254,19 @@
         </div>
         <div class="relative z-10 space-y-2 sm:space-y-3">
           <div>
-            <div id="hero-today-weather" class="mb-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-950/60 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-200 whitespace-nowrap">
+            <div id="hero-today-weather" class="mb-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-200 drop-shadow whitespace-nowrap">
               <i data-lucide="cloud-sun" class="w-3 h-3 text-amber-300 shrink-0"></i>
               <span id="hero-today-text">Today</span>
             </div>
             <div>
               <button id="btn-trip-cover-title" type="button" class="text-left group focus:outline-none" title="Change Trip Cover">
-                <h1 id="header-trip-title" class="text-xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-md group-hover:text-orange-100 transition">Bali &amp; Kuala Lumpur</h1>
+                <h1 id="header-trip-title" class="text-xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-md group-hover:text-orange-100 transition">Maldives Sample Trip</h1>
               </button>
             </div>
             <div class="mt-1.5">
-              <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 backdrop-blur-md max-w-full">
+              <div class="inline-flex items-center gap-1.5 max-w-full">
                 <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
-                <p id="header-trip-dates" class="text-[11px] sm:text-xs font-medium text-teal-100 leading-none truncate">Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults</p>
+                <p id="header-trip-dates" class="text-[11px] sm:text-xs font-medium text-teal-200 drop-shadow leading-none truncate">Dec 10 – Dec 16, 2026 · 7 Days · 2 Adults</p>
               </div>
             </div>
           </div>
@@ -819,9 +819,19 @@
         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(0deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.18) 50%, rgba(9,9,11,0) 100%);"></div>
         <div class="relative z-10">
           <p class="text-[10px] font-semibold uppercase tracking-wider text-orange-300/90 mb-0.5">Live Preview</p>
-          <p id="cover-preview-title" class="text-lg font-extrabold text-white truncate">Bali &amp; Kuala Lumpur</p>
-          <p id="cover-preview-dates" class="text-[11px] text-teal-200/90 truncate">Dec 25, 2026 – Jan 6, 2027</p>
+          <p id="cover-preview-title" class="text-lg font-extrabold text-white truncate">Maldives Sample Trip</p>
+          <p id="cover-preview-dates" class="text-[11px] text-teal-200/90 truncate">Dec 10 – Dec 16, 2026</p>
         </div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Search Free Photos</p>
+        <div class="flex gap-2">
+          <input id="cover-search-input" type="text" placeholder="Search places (e.g. Maldives, Kyoto, Alps)..." class="flex-1 min-w-0 rounded-xl bg-white/[0.06] border border-white/15 px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+          <button id="btn-cover-search" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-bold shrink-0 hover:opacity-95 transition">Search</button>
+        </div>
+        <p id="cover-search-status" class="hidden text-[11px] text-zinc-400"></p>
+        <div id="cover-search-results" class="hidden grid grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-0.5"></div>
       </div>
 
       <div class="space-y-2">
@@ -2301,8 +2311,8 @@
     }
 
     const DEFAULT_STATE = {
-      totalBudgetUsd: 1800,
-      hotelCapUsd: 150,
+      totalBudgetUsd: 3200,
+      hotelCapUsd: 220,
       breakdownOpen: false,
       guestMode: false,
       hidePersonalBudget: false,
@@ -2313,49 +2323,75 @@
       collaborators: [{ id: 'u1', name: 'You', role: 'owner', color: '#f97316' }],
       expFilterCat: 'all',
       fxRates: { IDR: 16200, MYR: 4.45, MVR: 15.42 },
-      allocations: { Flights: 700, Hotels: 450, FerriesTransfers: 100, Food: 250, Activities: 150, Shopping: 100, Misc: 50 },
+      allocations: { Flights: 900, Hotels: 1200, FerriesTransfers: 250, Food: 350, Activities: 300, Shopping: 100, Misc: 100 },
       bookings: [
-        { id: 'b1', linkedStopId: 's1', category: 'Flight', name: 'Sample Flight NRT → HND', dates: 'Dec 10', nights: 0, costUsd: 420, status: 'Booked', ref: 'Sample' },
-        { id: 'b2', linkedStopId: 's2', category: 'Hotel', name: 'Shinjuku Granbell Hotel', dates: 'Dec 10–13', nights: 3, costUsd: 390, status: 'Booked', ref: 'Sample' }
+        { id: 'b1', linkedStopId: 's1', category: 'Flight', name: 'Malé International Arrival (MLE)', dates: 'Dec 10', nights: 0, costUsd: 650, status: 'Booked', ref: 'Sample' },
+        { id: 'b2', linkedStopId: 's2', category: 'Ferry', name: 'Speedboat Transfer to Maafushi', dates: 'Dec 10', nights: 0, costUsd: 50, status: 'Booked', ref: 'Sample' },
+        { id: 'b3', linkedStopId: 's3', category: 'Hotel', name: 'Arena Beach Hotel, Maafushi', dates: 'Dec 10–13', nights: 3, costUsd: 420, status: 'Booked', ref: 'Sample' },
+        { id: 'b4', linkedStopId: 's8', category: 'Hotel', name: 'Dhigurah Island Boutique Stay', dates: 'Dec 13–16', nights: 3, costUsd: 480, status: 'Booked', ref: 'Sample' }
       ],
       exchanges: [],
       expenses: [],
       shoppingList: [
-        { id: 'sh1', item: 'IC Transit Card / Pocket Wi-Fi', store: 'Airport Terminal', costUsd: 25, bought: false, linkedExpenseId: null }
+        { id: 'sh1', item: 'Reef-safe Sunscreen & Dry Bag', store: 'Malé / Pre-trip', costUsd: 30, bought: false, linkedExpenseId: null },
+        { id: 'sh2', item: 'Maldives Tourist eSIM (15GB)', store: 'Velana Airport (MLE)', costUsd: 35, bought: false, linkedExpenseId: null }
       ],
       days: [
         {
-          id: 'd1', shortDate: 'Dec 10', pillNum: '10', pillDay: 'Thu', phase: 'tokyo', dotColor: 'bg-sky-400', date: 'Thu, Dec 10 · Arrival in Tokyo',
+          id: 'd1', shortDate: 'Dec 10', pillNum: '10', pillDay: 'Thu', phase: 'maldives', phaseLabel: 'Malé → Maafushi', dotColor: 'bg-sky-400', date: 'Thu, Dec 10 · Malé & Maafushi Arrival',
           stops: [
-            { id: 's1', cat: 'flight', time: '10:30', title: 'Fly to Tokyo (Sample NH102)', location: 'Terminal 1 · Arrival', notes: 'Sample flight entry', costUsd: 420, status: 'Booked', booked: true, rating: 0 },
-            { id: 's2', cat: 'hotel', time: '15:00', title: 'Check-in: Shinjuku Granbell Hotel', location: 'Shinjuku, Tokyo', notes: 'Sample 3-night stay', costUsd: 390, status: 'Booked', booked: true, rating: 0 },
-            { id: 's3', cat: 'food', time: '19:00', title: 'Ramen & Izakaya Walk', location: 'Omoide Yokocho, Shinjuku', notes: 'Sample dinner spot', costUsd: 35, status: 'Planned', booked: false, rating: 5 }
+            { id: 's1', cat: 'flight', time: '10:30', title: 'Arrive at Velana Intl Airport (MLE)', location: 'Malé, Maldives', notes: 'Clear customs & pick up SIM', costUsd: 650, status: 'Booked', booked: true, rating: 0 },
+            { id: 's2', cat: 'ferry', time: '12:30', title: 'Speedboat Transfer to Maafushi', location: 'Airport Jetty → Maafushi', notes: '35-min speedboat ride', costUsd: 50, status: 'Booked', booked: true, rating: 0 },
+            { id: 's3', cat: 'hotel', time: '14:00', title: 'Check-in: Arena Beach Hotel', location: 'Maafushi Island', notes: '3-night oceanfront stay', costUsd: 420, status: 'Booked', booked: true, rating: 0 },
+            { id: 's4', cat: 'food', time: '18:30', title: 'Sunset Walk & Beachfront Dinner', location: 'Bikini Beach, Maafushi', notes: 'Grilled reef fish & mocktails', costUsd: 40, status: 'Planned', booked: false, rating: 5 }
           ]
         },
         {
-          id: 'd2', shortDate: 'Dec 11', pillNum: '11', pillDay: 'Fri', phase: 'tokyo', dotColor: 'bg-teal-400', date: 'Fri, Dec 11 · Asakusa & Shibuya',
+          id: 'd2', shortDate: 'Dec 11', pillNum: '11', pillDay: 'Fri', phase: 'maldives', phaseLabel: 'Maafushi', dotColor: 'bg-teal-400', date: 'Fri, Dec 11 · Nurse Sharks & Sandbank',
           stops: [
-            { id: 's4', cat: 'sightseeing', time: '09:30', title: 'Senso-ji Temple & Nakamise Street', location: 'Asakusa, Tokyo', notes: 'Arrive early for photos', costUsd: 0, status: 'Planned', booked: false, rating: 0 },
-            { id: 's5', cat: 'sightseeing', time: '16:30', title: 'Shibuya Sky Sunset View', location: 'Shibuya Scramble Square', notes: 'Book timed entry ahead', costUsd: 20, status: 'Planned', booked: false, rating: 0 }
+            { id: 's5', cat: 'activity', time: '08:30', title: 'Vaavu Atoll Shark & Shipwreck Snorkel', location: 'Vaavu Atoll', notes: 'Full-day boat tour with lunch', costUsd: 75, status: 'Planned', booked: false, rating: 5 },
+            { id: 's6', cat: 'food', time: '19:30', title: 'Harbor Cafe Dinner', location: 'Maafushi Harbor', notes: 'Maldivian curry & roshi', costUsd: 30, status: 'Planned', booked: false, rating: 4 }
           ]
         },
         {
-          id: 'd3', shortDate: 'Dec 12', pillNum: '12', pillDay: 'Sat', phase: 'tokyo', dotColor: 'bg-orange-400', date: 'Sat, Dec 12 · Meiji Shrine & Harajuku',
+          id: 'd3', shortDate: 'Dec 12', pillNum: '12', pillDay: 'Sat', phase: 'maldives', phaseLabel: 'Maafushi', dotColor: 'bg-orange-400', date: 'Sat, Dec 12 · Coral Reef & Watersports',
           stops: [
-            { id: 's6', cat: 'sightseeing', time: '10:00', title: 'Meiji Jingu Forest Walk', location: 'Harajuku, Tokyo', notes: 'Peaceful morning stroll', costUsd: 0, status: 'Planned', booked: false, rating: 0 },
-            { id: 's7', cat: 'food', time: '13:00', title: 'Omotesando Cafe & Lunch', location: 'Omotesando', notes: 'Try matcha desserts', costUsd: 25, status: 'Planned', booked: false, rating: 4 }
+            { id: 's7', cat: 'activity', time: '09:30', title: 'House Reef Snorkel & Clear Kayak', location: 'Maafushi Lagoon', notes: 'Morning calm tide', costUsd: 45, status: 'Planned', booked: false, rating: 0 }
           ]
         },
         {
-          id: 'd4', shortDate: 'Dec 13', pillNum: '13', pillDay: 'Sun', phase: 'tokyo', dotColor: 'bg-violet-400', date: 'Sun, Dec 13 · Check-out & Departure',
+          id: 'd4', shortDate: 'Dec 13', pillNum: '13', pillDay: 'Sun', phase: 'maldives', phaseLabel: 'Maafushi → Dhigurah', dotColor: 'bg-emerald-400', date: 'Sun, Dec 13 · Transfer to Dhigurah',
           stops: [
-            { id: 's8', cat: 'hotel', time: '11:00', title: 'Check-out: Shinjuku Granbell Hotel', location: 'Shinjuku, Tokyo', notes: 'Airport limousine bus', costUsd: 0, status: 'Planned', booked: false, rating: 0 }
+            { id: 's8', cat: 'ferry', time: '09:00', title: 'Speedboat Transfer to Dhigurah', location: 'South Ari Atoll', notes: 'Via Malé / domestic connection', costUsd: 90, status: 'Planned', booked: false, rating: 0 },
+            { id: 's9', cat: 'hotel', time: '14:00', title: 'Check-in: Dhigurah Boutique Stay', location: 'Dhigurah Island', notes: '3-night island stay', costUsd: 480, status: 'Booked', booked: true, rating: 0 },
+            { id: 's10', cat: 'sightseeing', time: '17:30', title: 'Dhigurah Long Sandbank Sunset', location: 'South Tip Sandbank', notes: 'Iconic 3km white sandbar', costUsd: 0, status: 'Planned', booked: false, rating: 5 }
+          ]
+        },
+        {
+          id: 'd5', shortDate: 'Dec 14', pillNum: '14', pillDay: 'Mon', phase: 'maldives', phaseLabel: 'Dhigurah', dotColor: 'bg-cyan-400', date: 'Mon, Dec 14 · Whale Shark Safari',
+          stops: [
+            { id: 's11', cat: 'activity', time: '08:00', title: 'Whale Shark & Manta Ray Excursion', location: 'South Ari Marine Protected Area', notes: 'Bring underwater camera', costUsd: 110, status: 'Planned', booked: false, rating: 5 },
+            { id: 's12', cat: 'food', time: '19:00', title: 'Beachside Seafood Grill', location: 'Dhigurah Village', notes: 'Fresh catch of the day', costUsd: 38, status: 'Planned', booked: false, rating: 4 }
+          ]
+        },
+        {
+          id: 'd6', shortDate: 'Dec 15', pillNum: '15', pillDay: 'Tue', phase: 'maldives', phaseLabel: 'Dhigurah', dotColor: 'bg-amber-400', date: 'Tue, Dec 15 · Island Cycling & Lagoon',
+          stops: [
+            { id: 's13', cat: 'sightseeing', time: '09:30', title: 'Bicycle Ride & Jungle Trail', location: 'Dhigurah Island', notes: 'Shaded palm path to sandbank', costUsd: 10, status: 'Planned', booked: false, rating: 0 },
+            { id: 's14', cat: 'food', time: '18:30', title: 'Farewell Sunset Dinner', location: 'Dhigurah West Beach', notes: 'Last evening on the island', costUsd: 45, status: 'Planned', booked: false, rating: 5 }
+          ]
+        },
+        {
+          id: 'd7', shortDate: 'Dec 16', pillNum: '16', pillDay: 'Wed', phase: 'maldives', phaseLabel: 'Dhigurah → Malé', dotColor: 'bg-violet-400', date: 'Wed, Dec 16 · Malé City & Departure',
+          stops: [
+            { id: 's15', cat: 'ferry', time: '07:30', title: 'Morning Speedboat to Malé Airport', location: 'Dhigurah → MLE', notes: 'Arrive 3h before flight', costUsd: 70, status: 'Planned', booked: false, rating: 0 },
+            { id: 's16', cat: 'flight', time: '14:30', title: 'Departure from Velana Intl (MLE)', location: 'Malé, Maldives', notes: 'International return flight', costUsd: 0, status: 'Planned', booked: false, rating: 0 }
           ]
         }
       ],
       checklist: [
-        { id: 'c1', text: 'Reserve Shibuya Sky sunset tickets', done: false },
-        { id: 'c2', text: 'Download offline Tokyo metro map', done: false }
+        { id: 'c1', text: 'Confirm speedboat transfer times with Maafushi & Dhigurah hotels', done: false },
+        { id: 'c2', text: 'Pack snorkel mask, reef-safe sunscreen & dry bag', done: false }
       ]
     };
 
@@ -2363,14 +2399,20 @@
     const ACTIVE_TRIP_KEY = 'goodtrips_active_trip_v1';
     const TRIP_DATA_PREFIX = 'goodtrips_trip_';
     const DEFAULT_TRIPS = [
-      { id: 'sample-tokyo-2026', title: 'Tokyo Sample Trip', route: 'Sample · 4 Days', datesText: 'Dec 10 – Dec 13, 2026 · 4 Days · 2 Adults', isDefault: true, coverBg: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=75' }
+      { id: 'sample-maldives-2026', title: 'Maldives Sample Trip', route: 'MLE · 7 Days', datesText: 'Dec 10 – Dec 16, 2026 · 7 Days · 2 Adults', isDefault: true, coverBg: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=75' }
     ];
 
     function loadTripsRegistry() {
       try {
         const list = JSON.parse(localStorage.getItem(TRIPS_REG_KEY) || 'null');
         if (Array.isArray(list) && list.length) {
-          return list.map(t => (t.id === 'bali-kl-2026' && t.isDefault) ? { ...DEFAULT_TRIPS[0] } : t);
+          const filtered = list.filter(t => t && t.id !== 'sample-maldives-2026' && t.id !== 'sample-tokyo-2026');
+          if (filtered.length !== list.length) {
+            const next = filtered.length ? filtered : JSON.parse(JSON.stringify(DEFAULT_TRIPS));
+            saveTripsRegistry(next);
+            return next;
+          }
+          return filtered;
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_TRIPS));
@@ -2381,14 +2423,14 @@
     function getActiveTripId() {
       const id = localStorage.getItem(ACTIVE_TRIP_KEY);
       const list = loadTripsRegistry();
-      if (id && list.some(t => t.id === id)) return id;
+      if (id && id !== 'sample-maldives-2026' && id !== 'sample-tokyo-2026' && list.some(t => t.id === id)) return id;
       return list[0].id;
     }
     function setActiveTripId(id) {
       try { localStorage.setItem(ACTIVE_TRIP_KEY, id); } catch (e) {}
     }
     function getTripStorageKey(id) {
-      return TRIP_DATA_PREFIX + (id || 'bali-kl-2026');
+      return TRIP_DATA_PREFIX + (id || 'sample-maldives-2026');
     }
 
     function buildBlankTripState(meta) {
@@ -2476,17 +2518,17 @@
         }
       } catch (e) {}
       try {
-        // Migrate legacy v6 key into bali-kl-2026 on first load
+        // Migrate legacy v6 key into sample-maldives-2026 on first load
         const legacyRaw = localStorage.getItem(STORAGE_KEY);
         const targetKey = getTripStorageKey(activeTripId);
-        if (activeTripId === 'bali-kl-2026' && legacyRaw && !localStorage.getItem(targetKey)) {
+        if (activeTripId === 'sample-maldives-2026' && legacyRaw && !localStorage.getItem(targetKey)) {
           localStorage.setItem(targetKey, legacyRaw);
         }
         const raw = localStorage.getItem(targetKey);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.days) && Array.isArray(parsed.bookings)) {
-            return activeTripId === 'bali-kl-2026'
+            return activeTripId === 'sample-maldives-2026'
               ? { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed }
               : parsed;
           }
@@ -2623,7 +2665,7 @@
     const DEFAULT_SYNC_CFG = {
       url: 'https://rltbbsafzyionaexumvt.supabase.co',
       anonKey: 'sb_publishable_ARejhR7V0GeuHcnpAwNOrw_gWmr06bm',
-      tripId: 'bali-kl-2026',
+      tripId: 'sample-maldives-2026',
       userName: 'You',
       role: 'owner'
     };
@@ -3501,17 +3543,9 @@
 
         const inlineHeader = `
             <div class="pt-2 pb-1 flex items-start gap-3.5">
-              <div class="relative w-12 h-12 rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/15 shadow-lg shrink-0 flex flex-col items-center justify-end pb-1.5 mt-0.5">
-                <svg class="absolute top-0 inset-x-0 w-full h-[18px]" viewBox="0 0 48 18" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
-                    <mask id="cal-cut-${safeDayId}">
-                      <rect width="48" height="18" fill="white"></rect>
-                      <text x="24" y="12.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="black">${escapeHtml(calMonth)}</text>
-                    </mask>
-                  </defs>
-                  <rect width="48" height="18" fill="rgba(255,255,255,0.86)" mask="url(#cal-cut-${safeDayId})"></rect>
-                </svg>
-                <span class="relative z-10 text-[19px] leading-none font-extrabold text-white tracking-tight">${escapeHtml(calNum)}</span>
+              <div class="relative w-[58px] h-[58px] rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/15 shadow-lg shrink-0 flex flex-col items-center justify-between pb-1.5 mt-0.5">
+                <div class="w-full py-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider leading-none text-center">${escapeHtml(calMonth)}</div>
+                <span class="relative z-10 text-xl leading-none font-extrabold text-white tracking-tight my-auto">${escapeHtml(calNum)}</span>
               </div>
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex items-center justify-between gap-2">
@@ -4140,7 +4174,7 @@
       const cardEl = document.getElementById('trip-hero-card');
       const compactTitleEl = document.getElementById('compact-trip-title');
       if (compactTitleEl) compactTitleEl.textContent = meta.title || 'Trip';
-      const defaultPhoto = (activeTripId === 'bali-kl-2026' || activeTripId === 'sample-tokyo-2026') ? PRESET_COVER_PHOTOS[0].url : '';
+      const defaultPhoto = (activeTripId === 'sample-maldives-2026') ? PRESET_COVER_PHOTOS[0].url : '';
       const rawCover = (regMeta && regMeta.coverBg !== undefined) ? regMeta.coverBg : meta.coverBg;
       const hasExplicitCover = rawCover !== undefined && rawCover !== null && String(rawCover).trim() !== '';
       const coverSource = hasExplicitCover ? String(rawCover) : defaultPhoto;
@@ -5926,7 +5960,7 @@
 
     function openShareModal() {
       const cfg = { ...getSyncConfig(), tripId: activeTripId };
-      if (document.getElementById('sync-trip-id')) document.getElementById('sync-trip-id').value = cfg.tripId || 'bali-kl-2026';
+      if (document.getElementById('sync-trip-id')) document.getElementById('sync-trip-id').value = cfg.tripId || 'sample-maldives-2026';
       if (document.getElementById('sync-url')) document.getElementById('sync-url').value = cfg.url || '';
       if (document.getElementById('sync-key')) document.getElementById('sync-key').value = cfg.anonKey || '';
       renderUsersList();
@@ -5958,7 +5992,7 @@
     });
 
     document.getElementById('btn-save-sync')?.addEventListener('click', () => {
-      const tripId = document.getElementById('sync-trip-id').value.trim() || 'bali-kl-2026';
+      const tripId = document.getElementById('sync-trip-id').value.trim() || 'sample-maldives-2026';
       const url = document.getElementById('sync-url').value.trim();
       const anonKey = document.getElementById('sync-key').value.trim();
       if (!url || !anonKey) { showToast('Enter Supabase URL & Anon Key'); return; }
@@ -5970,7 +6004,7 @@
     document.getElementById('btn-disconnect-sync')?.addEventListener('click', () => {
       if (supaChannel && supaClient) supaClient.removeChannel(supaChannel);
       supaClient = null; supaChannel = null;
-      setSyncConfig({ url: '', anonKey: '', tripId: 'bali-kl-2026', userName: 'You', role: 'owner', disconnected: true });
+      setSyncConfig({ url: '', anonKey: '', tripId: 'sample-maldives-2026', userName: 'You', role: 'owner', disconnected: true });
       updateSyncStatusUI(false);
       showToast('Disconnected from Cloud Sync');
     });
@@ -6386,7 +6420,7 @@
     document.getElementById('btn-reset-prompt').addEventListener('click', () => openModal('modal-reset'));
     document.getElementById('btn-cancel-reset').addEventListener('click', () => closeModal('modal-reset'));
     document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-      if (activeTripId === 'bali-kl-2026') {
+      if (activeTripId === 'sample-maldives-2026') {
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       } else {
         const meta = state.tripMeta || tripsRegistry.find(t => t.id === activeTripId);
@@ -6405,9 +6439,9 @@
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
-          state = tripId === 'bali-kl-2026' ? { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed } : parsed;
+          state = tripId === 'sample-maldives-2026' ? { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed } : parsed;
         } catch (e) { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); }
-      } else if (tripId === 'bali-kl-2026') {
+      } else if (tripId === 'sample-maldives-2026') {
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       } else {
         const meta = tripsRegistry.find(t => t.id === tripId);
@@ -6477,7 +6511,7 @@
     }
     let ntManualCover = false;
     const PRESET_COVER_PHOTOS = [
-      { label: 'Bali Coast', url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Maldives', url: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=75' },
       { label: 'Skyline', url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75' },
       { label: 'Tropical', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=75' },
       { label: 'Mountains', url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=75' }
@@ -6585,7 +6619,7 @@
     }
     function openCoverModal() {
       const regMeta = tripsRegistry.find(t => t.id === activeTripId);
-      const defaultPhoto = activeTripId === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '0';
+      const defaultPhoto = activeTripId === 'sample-maldives-2026' ? PRESET_COVER_PHOTOS[0].url : '0';
       const curCover = regMeta?.coverBg || state.tripMeta?.coverBg || defaultPhoto;
       document.getElementById('cover-preview-title').textContent = regMeta?.title || state.tripMeta?.title || 'My Trip';
       document.getElementById('cover-preview-dates').textContent = regMeta?.datesText || state.tripMeta?.datesText || '';
@@ -6593,6 +6627,64 @@
       openModal('modal-cover');
       if (window.lucide) window.lucide.createIcons();
     }
+    async function searchFreeCoverPhotos(query) {
+      const q = String(query || '').trim();
+      const statusEl = document.getElementById('cover-search-status');
+      const resultsEl = document.getElementById('cover-search-results');
+      if (!statusEl || !resultsEl) return;
+      if (!q) {
+        statusEl.textContent = 'Type a destination or keyword to search.';
+        statusEl.classList.remove('hidden');
+        resultsEl.classList.add('hidden');
+        return;
+      }
+      statusEl.textContent = 'Searching free photos...';
+      statusEl.classList.remove('hidden');
+      resultsEl.classList.add('hidden');
+      resultsEl.innerHTML = '';
+      try {
+        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q + ' filetype:bitmap')}&gsrlimit=10&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error('Search failed');
+        const data = await res.json();
+        const pages = Object.values(data?.query?.pages || {});
+        const photos = pages.map(p => {
+          const info = p.imageinfo?.[0];
+          const url = info?.thumburl || info?.url || '';
+          const mime = info?.mime || '';
+          const title = String(p.title || '').replace(/^File:/, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+          return { url, mime, title };
+        }).filter(item => item.url && /^image\/(jpeg|png|webp)$/i.test(item.mime)).slice(0, 8);
+        if (!photos.length) {
+          statusEl.textContent = 'No free photos found. Try another keyword.';
+          return;
+        }
+        statusEl.classList.add('hidden');
+        resultsEl.innerHTML = photos.map(ph => `
+          <button type="button" data-cover-search-url="${escapeHtml(ph.url)}" class="relative h-16 rounded-xl overflow-hidden border border-white/15 hover:border-orange-400 transition group">
+            <img src="${escapeHtml(ph.url)}" alt="${escapeHtml(ph.title)}" loading="lazy" class="w-full h-full object-cover" />
+            <span class="absolute inset-x-0 bottom-0 px-2 py-1 text-[9px] font-semibold text-white bg-gradient-to-t from-black/85 to-transparent text-left truncate">${escapeHtml(ph.title)}</span>
+          </button>
+        `).join('');
+        resultsEl.classList.remove('hidden');
+      } catch (err) {
+        statusEl.textContent = 'Could not load search results right now.';
+      }
+    }
+    document.getElementById('btn-cover-search')?.addEventListener('click', () => {
+      searchFreeCoverPhotos(document.getElementById('cover-search-input')?.value);
+    });
+    document.getElementById('cover-search-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchFreeCoverPhotos(e.target.value);
+      }
+    });
+    document.getElementById('cover-search-results')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cover-search-url]');
+      if (!btn) return;
+      applyCoverModalPreview(btn.dataset.coverSearchUrl);
+    });
     document.getElementById('btn-hero-cover')?.addEventListener('click', openCoverModal);
     document.getElementById('btn-trip-cover-title')?.addEventListener('click', openCoverModal);
     document.getElementById('btn-close-cover-modal')?.addEventListener('click', () => closeModal('modal-cover'));
@@ -7044,7 +7136,7 @@
     function renderTripHeroCard(t, idx, isPast) {
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(getTripStorageKey(t.id)) || 'null'); } catch (e) {}
-      if (!saved && t.id === 'bali-kl-2026') saved = DEFAULT_STATE;
+      if (!saved && t.id === 'sample-maldives-2026') saved = DEFAULT_STATE;
       const isCurrent = t.id === activeTripId && !isPast;
       const budget = saved ? (Number(saved.totalBudgetUsd) || 0) : (Number(t.budget) || 0);
       const committed = (saved?.bookings || []).reduce((s, b) => s + (Number(b.costUsd) || 0), 0);
@@ -7052,7 +7144,7 @@
       const balance = budget - (committed + spent);
       const daysLen = saved?.days?.length || 0;
       const bookLen = saved?.bookings?.length || 0;
-      const defaultPhoto = t.id === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '';
+      const defaultPhoto = t.id === 'sample-maldives-2026' ? PRESET_COVER_PHOTOS[0].url : '';
       const coverSource = (t.coverBg && !/^\d+$/.test(String(t.coverBg))) ? t.coverBg : (defaultPhoto || t.coverBg || '');
       const isPhoto = typeof coverSource === 'string' && (coverSource.startsWith('data:') || coverSource.startsWith('http'));
       const gradIdx = !isPhoto && coverSource !== '' ? (Number(coverSource) || 0) : idx;
@@ -7070,7 +7162,7 @@
                   <span class="w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-zinc-950' : isPast ? 'bg-zinc-400' : 'bg-white'}"></span>
                   <span>${isPast ? 'Past' : isCurrent ? 'Current' : 'Planned'}</span>
                 </span>
-                ${t.sharedRole ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-500/25 border border-teal-400/40 text-teal-200 backdrop-blur-md">Shared · ${escapeHtml(t.sharedRole === 'viewer' ? 'Viewer' : 'Editor')}</span>` : ((t.id === 'bali-kl-2026' || t.isDefault) ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/25 border border-amber-400/40 text-amber-200 backdrop-blur-md">Sample Itinerary</span>` : '')}
+                ${t.sharedRole ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-500/25 border border-teal-400/40 text-teal-200 backdrop-blur-md">Shared · ${escapeHtml(t.sharedRole === 'viewer' ? 'Viewer' : 'Editor')}</span>` : ((t.id === 'sample-maldives-2026' || t.isDefault) ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/25 border border-amber-400/40 text-amber-200 backdrop-blur-md">Sample Itinerary</span>` : '')}
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="home-change-cover" data-trip-id="${escapeHtml(t.id)}" class="p-2 rounded-full bg-black/35 hover:bg-white/25 text-white/85 hover:text-white transition" title="Change cover photo"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>
@@ -7639,7 +7731,7 @@
           title: inv.tripTitle || 'Shared Trip',
           route: inv.tripRoute || 'Shared Trip',
           datesText: inv.datesText || 'Shared Collaboration',
-          coverBg: (inv.coverBg && inv.coverBg !== '0') ? inv.coverBg : (inv.tripId === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '0'),
+          coverBg: (inv.coverBg && inv.coverBg !== '0') ? inv.coverBg : (inv.tripId === 'sample-maldives-2026' ? PRESET_COVER_PHOTOS[0].url : '0'),
           sharedRole: assignedRole
         });
         saveTripsRegistry(tripsRegistry);
@@ -7716,7 +7808,7 @@
 
     async function buildCoeditInviteUrl() {
       const cfg = loadSyncCfg();
-      const roomId = (document.getElementById('sync-trip-id')?.value.trim() || cfg.tripId || activeTripId || 'bali-kl-2026');
+      const roomId = (document.getElementById('sync-trip-id')?.value.trim() || cfg.tripId || activeTripId || 'sample-maldives-2026');
       saveSyncCfg({ ...cfg, tripId: roomId });
       saveState();
       if (!supaClient) await initSupabaseSync(false);
@@ -7730,7 +7822,7 @@
         tripTitle: meta.title || 'Shared Trip',
         tripRoute: meta.route || 'Planned Trip',
         datesText: meta.datesText || '',
-        coverBg: (meta.coverBg && meta.coverBg !== '0') ? meta.coverBg : (roomId === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '0'),
+        coverBg: (meta.coverBg && meta.coverBg !== '0') ? meta.coverBg : (roomId === 'sample-maldives-2026' ? PRESET_COVER_PHOTOS[0].url : '0'),
         role: 'editor',
         inviteCode
       };
