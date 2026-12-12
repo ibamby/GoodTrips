@@ -112,18 +112,47 @@
     html.light-theme .text-emerald-300 { color: #047857 !important; }
     html.light-theme .text-amber-300 { color: #b45309 !important; }
     html.light-theme .text-rose-300 { color: #be123c !important; }
-    html.light-theme .bg-zinc-950\/90,
-    html.light-theme .bg-zinc-950\/80,
-    html.light-theme .bg-zinc-950\/65,
-    html.light-theme .bg-zinc-950\/60,
-    html.light-theme .bg-zinc-900\/95,
-    html.light-theme .bg-zinc-900\/85,
-    html.light-theme .bg-zinc-900,
-    html.light-theme .bg-zinc-800,
-    html.light-theme .bg-white\/\[0\.03\],
-    html.light-theme .bg-white\/\[0\.06\],
-    html.light-theme .bg-white\/10 {
-      background-color: rgba(255, 255, 255, 0.62) !important;
+    html.light-theme :is([class*="bg-zinc-950"], [class*="bg-zinc-900"], [class*="bg-zinc-800"], .bg-white\/\[0\.03\], .bg-white\/\[0\.06\], .bg-white\/10):not(#trip-hero-card):not(.home-hero-card):not(#app-splash):not(#app-bg-layer):not(#app-bg-scrim):not(#trip-hero-bg-img):not([class*="from-orange-500"]) {
+      background-color: rgba(255, 255, 255, 0.72) !important;
+    }
+    html.light-theme input:not(.bg-transparent):not([type="checkbox"]):not([type="radio"]),
+    html.light-theme select:not(.bg-transparent),
+    html.light-theme textarea:not(.bg-transparent) {
+      background-color: rgba(255, 255, 255, 0.82) !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    html.light-theme .fixed.inset-0[id^="modal-"] {
+      background-color: rgba(15, 23, 42, 0.38) !important;
+    }
+    html.light-theme [id^="modal-"] :is([class*="border-white/"]):not(.glass) {
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    html.light-theme .text-orange-300 { color: #ea580c !important; }
+    html.light-theme #modal-date-range > div {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(24px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+    }
+    html.light-theme #dr-months-wrap .dr-range-mid {
+      background: rgba(249, 115, 22, 0.14) !important;
+    }
+    html.light-theme #dr-months-wrap .dr-range-start {
+      background: linear-gradient(to right, transparent, rgba(249, 115, 22, 0.14), rgba(249, 115, 22, 0.14)) !important;
+    }
+    html.light-theme #dr-months-wrap .dr-range-end {
+      background: linear-gradient(to left, transparent, rgba(249, 115, 22, 0.14), rgba(249, 115, 22, 0.14)) !important;
+    }
+    html.light-theme #dr-months-wrap .dr-day-selected {
+      color: #ffffff !important;
+    }
+    html.light-theme #dr-months-wrap .dr-day-inrange {
+      color: #c2410c !important;
+    }
+    html.light-theme #calendar-grid > div.hidden.lg\:block {
+      background-color: rgba(255, 255, 255, 0.28) !important;
+      border-color: rgba(255, 255, 255, 0.5) !important;
     }
     html.light-theme .border-white\/15,
     html.light-theme .border-white\/10,
@@ -951,13 +980,27 @@
       </div>
 
       <div class="space-y-2">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Search Free Photos</p>
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Search Photos</p>
+          <a id="btn-cover-google-images" href="https://www.google.com/search?tbm=isch&q=Maldives+travel" target="_blank" rel="noopener" class="text-[11px] font-semibold text-orange-400 hover:underline inline-flex items-center gap-1">
+            <span>Google Images</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
         <div class="flex gap-2">
-          <input id="cover-search-input" type="text" placeholder="Search places (e.g. Maldives, Kyoto, Alps)..." class="flex-1 min-w-0 rounded-xl bg-white/[0.06] border border-white/15 px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+          <input id="cover-search-input" type="text" placeholder="Search places or paste image URL..." class="flex-1 min-w-0 rounded-xl bg-white/[0.06] border border-white/15 px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
           <button id="btn-cover-search" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-bold shrink-0 hover:opacity-95 transition">Search</button>
         </div>
+        <div id="cover-quick-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-cover-chip="Maldives" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 text-[10px] font-semibold text-zinc-300 shrink-0">Maldives</button>
+          <button type="button" data-cover-chip="Tokyo" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 text-[10px] font-semibold text-zinc-300 shrink-0">Tokyo</button>
+          <button type="button" data-cover-chip="Bali" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 text-[10px] font-semibold text-zinc-300 shrink-0">Bali</button>
+          <button type="button" data-cover-chip="Paris" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 text-[10px] font-semibold text-zinc-300 shrink-0">Paris</button>
+          <button type="button" data-cover-chip="Swiss Alps" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 text-[10px] font-semibold text-zinc-300 shrink-0">Swiss Alps</button>
+          <button type="button" data-cover-chip="Santorini" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 text-[10px] font-semibold text-zinc-300 shrink-0">Santorini</button>
+        </div>
         <p id="cover-search-status" class="hidden text-[11px] text-zinc-400"></p>
-        <div id="cover-search-results" class="hidden grid grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-0.5"></div>
+        <div id="cover-search-results" class="hidden grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-0.5"></div>
       </div>
 
       <div class="space-y-2">
@@ -1121,7 +1164,7 @@
               </button>
               <input id="settings-prof-avatar-file" type="file" accept="image/*" class="hidden" />
             </div>
-            <div id="settings-prof-email" class="text-xs text-zinc-400">Not signed in</div>
+            <div id="settings-prof-email" class="hidden"></div>
           </div>
 
           <div class="space-y-1.5">
@@ -1192,10 +1235,7 @@
         </form>
 
         <div class="pt-3 border-t border-white/10 space-y-2">
-          <button id="btn-settings-open-auth" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 min-h-[44px]">
-            <i data-lucide="user-circle-2" class="w-4 h-4 text-teal-300"></i>
-            <span>Account &amp; Sync</span>
-          </button>
+
           <button id="btn-settings-delete-account" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-bold text-rose-300 flex items-center justify-center gap-2 min-h-[44px] transition">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             <span>Delete Account &amp; Profile</span>
@@ -1365,7 +1405,7 @@
             </button>
             <input id="prof-avatar-file" type="file" accept="image/*" class="hidden" />
           </div>
-          <div id="prof-email-label" class="text-xs text-zinc-400">Not signed in</div>
+          <div id="prof-email-label" class="hidden"></div>
         </div>
 
         <div class="space-y-1.5">
@@ -6654,9 +6694,13 @@
     let ntManualCover = false;
     const PRESET_COVER_PHOTOS = [
       { label: 'Maldives', url: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Kyoto', url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Bali Coast', url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Paris', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Swiss Alps', url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=75' },
+      { label: 'Santorini', url: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=900&q=75' },
       { label: 'Skyline', url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75' },
-      { label: 'Tropical', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=75' },
-      { label: 'Mountains', url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=75' }
+      { label: 'Tropical', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=75' }
     ];
     let ntCoverDataUrl = '';
     let editingCoverTripId = null;
@@ -6763,56 +6807,92 @@
       const regMeta = tripsRegistry.find(t => t.id === activeTripId);
       const defaultPhoto = activeTripId === 'sample-maldives-2026' ? PRESET_COVER_PHOTOS[0].url : '0';
       const curCover = regMeta?.coverBg || state.tripMeta?.coverBg || defaultPhoto;
-      document.getElementById('cover-preview-title').textContent = regMeta?.title || state.tripMeta?.title || 'My Trip';
+      const tripTitle = regMeta?.title || state.tripMeta?.title || 'My Trip';
+      document.getElementById('cover-preview-title').textContent = tripTitle;
       document.getElementById('cover-preview-dates').textContent = regMeta?.datesText || state.tripMeta?.datesText || '';
       applyCoverModalPreview(curCover);
       openModal('modal-cover');
       if (window.lucide) window.lucide.createIcons();
+      const autoQuery = String(regMeta?.country || tripTitle || 'Maldives').replace(/sample trip/ig, '').trim() || 'Maldives';
+      const inp = document.getElementById('cover-search-input');
+      const gLink = document.getElementById('btn-cover-google-images');
+      if (gLink) gLink.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(autoQuery + ' travel')}`;
+      if (inp && !inp.value.trim()) {
+        inp.value = autoQuery;
+        searchFreeCoverPhotos(autoQuery);
+      }
     }
     async function searchFreeCoverPhotos(query) {
       const q = String(query || '').trim();
       const statusEl = document.getElementById('cover-search-status');
       const resultsEl = document.getElementById('cover-search-results');
       if (!statusEl || !resultsEl) return;
+      if (/^https?:\/\//i.test(q)) {
+        applyCoverModalPreview(q);
+        statusEl.textContent = 'Applied image URL to preview.';
+        statusEl.classList.remove('hidden');
+        return;
+      }
       if (!q) {
-        statusEl.textContent = 'Type a destination or keyword to search.';
+        statusEl.textContent = 'Type a destination or paste an image URL.';
         statusEl.classList.remove('hidden');
         resultsEl.classList.add('hidden');
         return;
       }
-      statusEl.textContent = 'Searching free photos...';
+      const gLink = document.getElementById('btn-cover-google-images');
+      if (gLink) gLink.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q + ' travel')}`;
+      statusEl.textContent = `Searching "${q}" photos...`;
       statusEl.classList.remove('hidden');
       resultsEl.classList.add('hidden');
       resultsEl.innerHTML = '';
+      let photos = [];
       try {
-        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q + ' filetype:bitmap')}&gsrlimit=10&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
-        const res = await fetch(apiUrl);
-        if (!res.ok) throw new Error('Search failed');
-        const data = await res.json();
-        const pages = Object.values(data?.query?.pages || {});
-        const photos = pages.map(p => {
-          const info = p.imageinfo?.[0];
-          const url = info?.thumburl || info?.url || '';
-          const mime = info?.mime || '';
-          const title = String(p.title || '').replace(/^File:/, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
-          return { url, mime, title };
-        }).filter(item => item.url && /^image\/(jpeg|png|webp)$/i.test(item.mime)).slice(0, 8);
-        if (!photos.length) {
-          statusEl.textContent = 'No free photos found. Try another keyword.';
-          return;
+        const ovRes = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=10&mature=false`);
+        if (ovRes.ok) {
+          const ovData = await ovRes.json();
+          photos = (ovData?.results || []).map(r => ({
+            url: r.url || r.thumbnail || '',
+            title: r.title || q
+          })).filter(p => /^https?:\/\//i.test(p.url)).slice(0, 8);
         }
-        statusEl.classList.add('hidden');
-        resultsEl.innerHTML = photos.map(ph => `
-          <button type="button" data-cover-search-url="${escapeHtml(ph.url)}" class="relative h-16 rounded-xl overflow-hidden border border-white/15 hover:border-orange-400 transition group">
-            <img src="${escapeHtml(ph.url)}" alt="${escapeHtml(ph.title)}" loading="lazy" class="w-full h-full object-cover" />
-            <span class="absolute inset-x-0 bottom-0 px-2 py-1 text-[9px] font-semibold text-white bg-gradient-to-t from-black/85 to-transparent text-left truncate">${escapeHtml(ph.title)}</span>
-          </button>
-        `).join('');
-        resultsEl.classList.remove('hidden');
-      } catch (err) {
-        statusEl.textContent = 'Could not load search results right now.';
+      } catch (e) {}
+      if (!photos.length) {
+        try {
+          const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q + ' filetype:bitmap')}&gsrlimit=10&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
+          const res = await fetch(apiUrl);
+          if (res.ok) {
+            const data = await res.json();
+            const pages = Object.values(data?.query?.pages || {});
+            photos = pages.map(p => {
+              const info = p.imageinfo?.[0];
+              const url = info?.thumburl || info?.url || '';
+              const mime = info?.mime || '';
+              const title = String(p.title || '').replace(/^File:/, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+              return { url, mime, title };
+            }).filter(item => item.url && /^image\/(jpeg|png|webp)$/i.test(item.mime)).slice(0, 8);
+          }
+        } catch (err) {}
       }
+      if (!photos.length) {
+        statusEl.textContent = 'No photos found — try another keyword or paste an image URL from Google Images.';
+        return;
+      }
+      statusEl.classList.add('hidden');
+      resultsEl.innerHTML = photos.map(ph => `
+        <button type="button" data-cover-search-url="${escapeHtml(ph.url)}" class="relative h-16 rounded-xl overflow-hidden border border-white/15 hover:border-orange-400 transition group">
+          <img src="${escapeHtml(ph.url)}" alt="${escapeHtml(ph.title)}" loading="lazy" class="w-full h-full object-cover" />
+          <span class="absolute inset-x-0 bottom-0 px-2 py-1 text-[9px] font-semibold text-white bg-gradient-to-t from-black/85 to-transparent text-left truncate">${escapeHtml(ph.title)}</span>
+        </button>
+      `).join('');
+      resultsEl.classList.remove('hidden');
     }
+    document.getElementById('cover-quick-chips')?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-cover-chip]');
+      if (!chip) return;
+      const inp = document.getElementById('cover-search-input');
+      if (inp) inp.value = chip.dataset.coverChip;
+      searchFreeCoverPhotos(chip.dataset.coverChip);
+    });
     document.getElementById('btn-cover-search')?.addEventListener('click', () => {
       searchFreeCoverPhotos(document.getElementById('cover-search-input')?.value);
     });
@@ -7077,10 +7157,10 @@
           const isEnd = drMode === 'range' && iso === eIso;
           const inRange = drMode === 'range' && drEnd && iso > sIso && iso < eIso;
           const isToday = iso === todayIso;
-          const wrapCls = inRange ? 'bg-white/10' : (isStart && drMode === 'range' && drEnd && sIso !== eIso ? 'bg-gradient-to-r from-transparent via-white/10 to-white/10' : (isEnd && sIso !== eIso ? 'bg-gradient-to-l from-transparent via-white/10 to-white/10' : ''));
+          const wrapCls = inRange ? 'dr-range-mid bg-white/10' : (isStart && drMode === 'range' && drEnd && sIso !== eIso ? 'dr-range-start bg-gradient-to-r from-transparent via-white/10 to-white/10' : (isEnd && sIso !== eIso ? 'dr-range-end bg-gradient-to-l from-transparent via-white/10 to-white/10' : ''));
           const btnCls = (isStart || isEnd)
-            ? 'bg-orange-500 text-white font-bold shadow-lg shadow-orange-500/40'
-            : (inRange ? 'text-white font-semibold' : 'text-zinc-200 hover:bg-white/10');
+            ? 'dr-day-selected bg-gradient-to-br from-orange-500 to-rose-500 text-white font-bold shadow-lg shadow-orange-500/40'
+            : (inRange ? 'dr-day-inrange text-white font-semibold' : 'text-zinc-200 hover:bg-white/10');
           cells += `
             <div class="flex items-center justify-center py-0.5 ${wrapCls}">
               <button type="button" data-dr-date="${iso}" class="relative w-10 h-10 rounded-full text-sm flex items-center justify-center transition ${btnCls}">
@@ -9120,7 +9200,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261212-2046';
+    const APP_BUILD_VERSION = '20261212-2205';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
@@ -9145,7 +9225,7 @@
           const remoteVer = m && m[1];
           if (remoteVer && remoteVer !== APP_BUILD_VERSION && sessionStorage.getItem('gt_reloaded_ver') !== remoteVer) {
             sessionStorage.setItem('gt_reloaded_ver', remoteVer);
-            window.location.reload();
+            window.location.replace(window.location.pathname + '?_v=' + encodeURIComponent(remoteVer));
           }
         } catch (e) {}
       }
