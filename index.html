@@ -25,7 +25,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root { --accent-from: #f97316; --accent-to: #f43f5e; --accent-text: #fb923c; --accent-border: rgba(249,115,22,0.45); --accent-soft: rgba(249,115,22,0.16); }
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #09090b; color: #f4f4f5; padding-top: env(safe-area-inset-top, 0px); }
+    .bg-gradient-to-r.from-orange-500.to-rose-500, .bg-gradient-to-br.from-orange-500.to-rose-500 {
+      --tw-gradient-from: var(--accent-from) var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: var(--accent-to) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+    .text-orange-400 { color: var(--accent-text) !important; }
+    .border-orange-500\/40, .border-orange-500\/45, .border-orange-500\/35 { border-color: var(--accent-border) !important; }
+    .bg-orange-500\/20, .bg-orange-500\/15 { background-color: var(--accent-soft) !important; }
     .glass { background: rgba(24, 24, 27, 0.74); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.09); }
     .budget-glass { background: linear-gradient(135deg, rgba(249, 115, 22, 0.14) 0%, rgba(24, 24, 27, 0.90) 60%, rgba(20, 184, 166, 0.10) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(249, 115, 22, 0.30); }
     .glass-strong { background: rgba(18, 18, 22, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); }
@@ -73,10 +82,10 @@
 
   <!-- Dynamic ambient theme & optional custom background photo -->
   <div id="app-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden -z-10 bg-zinc-950 transition-colors duration-500">
-    <img id="app-bg-photo" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-25 scale-105" />
-    <div id="app-bg-scrim" class="hidden absolute inset-0 bg-zinc-950/70 backdrop-blur-[2px]"></div>
-    <div id="app-glow-1" class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-orange-500/10 blur-3xl transition-colors duration-500"></div>
-    <div id="app-glow-2" class="absolute top-1/3 -left-24 w-72 h-72 rounded-full bg-teal-500/10 blur-3xl transition-colors duration-500"></div>
+    <img id="app-bg-photo" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-60 scale-105" />
+    <div id="app-bg-scrim" class="hidden absolute inset-0 bg-zinc-950/35"></div>
+    <div id="app-glow-1" class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-500/20 blur-3xl transition-colors duration-500"></div>
+    <div id="app-glow-2" class="absolute top-1/3 -left-24 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl transition-colors duration-500"></div>
   </div>
 
   <!-- GoodTrips Home -->
@@ -119,15 +128,19 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
+          <button id="btn-home-signout-mobile" type="button" class="hidden md:hidden px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-zinc-200 min-h-[34px] transition" title="Sign Out">Sign Out</button>
           <button id="btn-home-profile-mobile" type="button" class="md:hidden inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-100 min-h-[36px] transition" title="Profile &amp; Appearance">
             <span id="home-avatar-mobile" class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white text-xs font-bold flex items-center justify-center overflow-hidden shrink-0">G</span>
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="home-auth-dot-mobile" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+            <span id="home-auth-status-mobile" class="text-[11px] text-zinc-300">Guest</span>
           </button>
           <div class="hidden md:flex items-center gap-2.5">
             <button id="btn-home-auth-desktop" type="button" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center gap-2 min-h-[40px] transition">
               <span id="home-avatar-desktop" class="w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white text-[10px] font-bold flex items-center justify-center overflow-hidden shrink-0">G</span>
-              <span id="home-auth-label-desktop" class="truncate max-w-[160px]">Log in / Sign up</span>
+              <span id="home-auth-dot-desktop" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+              <span id="home-auth-label-desktop" class="truncate max-w-[160px]">Sign in with Google</span>
             </button>
+            <button id="btn-home-signout-desktop" type="button" class="hidden px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold min-h-[40px] transition">Sign Out</button>
             <button id="btn-home-profile-desktop" type="button" class="px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[40px] transition" title="Profile &amp; Appearance">
               <i data-lucide="palette" class="w-4 h-4 text-orange-300"></i>
               <span>Appearance</span>
@@ -270,24 +283,30 @@
               </div>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
-            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-zinc-100 shrink-0">
-              <i data-lucide="calendar" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-orange-400"></i>
-              <span id="hero-stat-days">13 Days</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-zinc-100 shrink-0">
-              <i data-lucide="ticket" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400"></i>
-              <span id="hero-stat-bookings">0 Bookings</span>
-            </span>
-            <span class="personal-budget-el inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-zinc-100 shrink-0">
-              <i data-lucide="wallet" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400"></i>
-              <span id="hero-stat-budget">$3,500 Budget</span>
-            </span>
-            <span class="personal-budget-el inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-zinc-950/65 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-emerald-300 shrink-0">
-              <i data-lucide="piggy-bank" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400"></i>
-              <span id="hero-stat-left">$0 Left</span>
-            </span>
-          </div>
+          <span id="hero-stat-days" class="hidden"></span>
+          <span id="hero-stat-bookings" class="hidden"></span>
+          <span id="hero-stat-budget" class="hidden"></span>
+          <span id="hero-stat-left" class="hidden"></span>
+        </div>
+      </div>
+
+      <!-- Compact Header for Bookmark / Expenses / Prep & Docs tabs -->
+      <div id="compact-tab-header" class="hidden flex items-center justify-between gap-2 glass rounded-2xl px-3 py-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="btn-compact-back" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white shrink-0">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>My Trips</span>
+          </button>
+          <span id="compact-trip-title" class="text-sm font-bold text-white truncate">Sample Trip</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 no-print">
+          <button id="btn-compact-share" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white inline-flex items-center gap-1">
+            <i data-lucide="share" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>Share</span>
+          </button>
+          <button id="btn-compact-settings" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 flex items-center justify-center">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
 
@@ -493,7 +512,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-white">Hotel Bookings, Flights &amp; Ferries</h2>
-            <p class="text-[11px] text-zinc-400">Synced from your Bookings tab so all trip costs appear in one place.</p>
+            <p class="text-[11px] text-zinc-400">Synced with your Itinerary so all trip costs appear in one place.</p>
           </div>
           <span id="exp-bookings-total" class="text-xs font-bold text-orange-300 bg-orange-500/15 border border-orange-500/30 px-2.5 py-1 rounded-full">$2,654</span>
         </div>
@@ -1242,7 +1261,7 @@
           <div id="prof-palette-grid" class="grid grid-cols-6 gap-1.5 text-center">
             <button type="button" data-theme-palette="obsidian-orange" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
               <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 ring-2 ring-orange-400 ring-offset-2 ring-offset-zinc-900"></span>
-              <span class="text-[10px] leading-tight text-zinc-200">Obsidian</span>
+              <span class="text-[10px] leading-tight text-zinc-200">Default</span>
             </button>
             <button type="button" data-theme-palette="ocean-teal" class="prof-pal-btn flex flex-col items-center gap-1.5 p-1 rounded-xl">
               <span class="pal-swatch w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600"></span>
@@ -1272,8 +1291,12 @@
             <span class="text-xs font-semibold text-zinc-300">Custom Background Photo</span>
             <button id="btn-prof-clear-bg" type="button" class="text-[11px] text-zinc-400 hover:text-white">Color Only</button>
           </div>
-          <div class="grid grid-cols-4 gap-2">
-            <button id="btn-prof-upload-bg" type="button" class="h-16 rounded-xl border border-dashed border-white/25 bg-zinc-950/80 hover:bg-white/5 text-[11px] text-zinc-300 flex flex-col items-center justify-center gap-1">
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-prof-bg="" class="prof-bg-preset h-16 rounded-xl border border-white/15 bg-zinc-950/90 hover:bg-white/5 text-[10px] text-zinc-300 flex flex-col items-center justify-center gap-1">
+              <i data-lucide="ban" class="w-4 h-4 text-zinc-400"></i>
+              <span>None</span>
+            </button>
+            <button id="btn-prof-upload-bg" type="button" class="h-16 rounded-xl border border-dashed border-white/25 bg-zinc-950/80 hover:bg-white/5 text-[10px] text-zinc-300 flex flex-col items-center justify-center gap-1">
               <i data-lucide="plus" class="w-4 h-4 text-orange-400"></i>
               <span>Upload</span>
             </button>
@@ -1295,7 +1318,11 @@
 
         <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/25 min-h-[48px] transition">Save Changes</button>
       </form>
-      <div class="pt-3 border-t border-white/10">
+      <div class="pt-3 border-t border-white/10 space-y-2">
+        <button id="btn-prof-signout" type="button" class="hidden w-full py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-100 flex items-center justify-center gap-2 min-h-[44px] transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Sign Out</span>
+        </button>
         <button id="btn-prof-delete-account" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-bold text-rose-300 flex items-center justify-center gap-2 min-h-[44px] transition">
           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           <span>Delete Account &amp; Profile</span>
@@ -1383,7 +1410,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modal-activity-title" class="text-base font-bold text-white">Add Activity</h3>
-        <button id="btn-close-act-modal" type="button" class="hidden text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-act-modal" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-activity" class="space-y-3">
         <input type="hidden" id="act-day-id" />
@@ -1636,7 +1663,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modal-booking-title" class="text-base font-bold text-white">Add Booking</h3>
-        <button id="btn-close-book-modal" type="button" class="hidden text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-book-modal" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-booking" class="space-y-3">
 
@@ -1862,7 +1889,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-white">Update Activity Time?</h3>
-        <button id="btn-close-move-time" type="button" class="hidden text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-move-time" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-0.5">
         <div id="mt-stop-title" class="text-sm font-semibold text-white truncate"></div>
@@ -1888,7 +1915,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-expense-title" class="text-base font-bold text-white">Log Expense</h3>
-        <button id="btn-close-exp-modal" type="button" class="hidden text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-exp-modal" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-expense" class="space-y-4">
         <input type="hidden" id="exp-method" value="Cash" />
@@ -1931,8 +1958,10 @@
           <select id="exp-date" class="shrink-0 px-3 py-2.5 text-base sm:text-sm bg-zinc-950/90 border border-white/15 rounded-2xl text-zinc-200 focus:outline-none"></select>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/25 min-h-[46px]">Save Expense</button>
-        <button id="btn-cancel-exp" type="button" class="hidden">Cancel</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-cancel-exp" type="button" class="py-3 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 text-sm font-semibold min-h-[46px]">Cancel</button>
+          <button type="submit" class="py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/25 min-h-[46px]">Save Expense</button>
+        </div>
       </form>
     </div>
   </div>
@@ -1942,7 +1971,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="modal-fx-title" class="text-base font-bold text-white">Log Money Exchange</h3>
-        <button id="btn-close-fx-modal" type="button" class="hidden text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-fx-modal" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-fx" class="space-y-3">
         <div class="grid grid-cols-2 gap-2">
@@ -1958,16 +1987,21 @@
             </select>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">USD Exchanged ($)</label>
-            <input id="fx-usd" type="number" inputmode="decimal" min="1" step="1" value="200" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+            <label class="block text-xs text-zinc-400 mb-1">USD ($)</label>
+            <input id="fx-usd" type="number" inputmode="decimal" min="1" step="0.01" value="200" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
           </div>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Local Cash Received</label>
-            <input id="fx-received" type="number" inputmode="decimal" min="1" step="1" value="3600000" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+            <label class="block text-xs text-zinc-400 mb-1">FX Rate</label>
+            <input id="fx-rate" type="number" inputmode="decimal" min="0.0001" step="any" value="16200" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Received</label>
+            <input id="fx-received" type="number" inputmode="decimal" min="1" step="any" value="3240000" required class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
           </div>
         </div>
+        <div id="fx-rate-preview" class="text-[11px] text-teal-300 font-medium">1 USD = 16,200 IDR</div>
         <div>
           <label class="block text-xs text-zinc-400 mb-1">Location / Notes</label>
           <input id="fx-note" type="text" placeholder="e.g., Central Kuta Exchange" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
@@ -2056,7 +2090,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-white">Edit Stop Cost</h3>
-        <button id="btn-close-stop-cost" type="button" class="hidden text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-stop-cost" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="stop-cost-title" class="text-xs text-zinc-300 font-medium truncate"></div>
       <form id="form-stop-cost" class="space-y-3">
@@ -2095,7 +2129,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-white">Edit Shopping Item</h3>
-        <button id="btn-close-edit-shop" type="button" class="hidden text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-edit-shop" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-edit-shop" class="space-y-3">
         <input type="hidden" id="esh-id" />
@@ -2264,8 +2298,8 @@
     }
 
     const DEFAULT_STATE = {
-      totalBudgetUsd: 3500,
-      hotelCapUsd: 100,
+      totalBudgetUsd: 1800,
+      hotelCapUsd: 150,
       breakdownOpen: false,
       guestMode: false,
       hidePersonalBudget: false,
@@ -2275,148 +2309,50 @@
       selectedDayId: 'd1',
       collaborators: [{ id: 'u1', name: 'You', role: 'owner', color: '#f97316' }],
       expFilterCat: 'all',
-      fxRates: { IDR: 18389, MYR: 4.14, MVR: 15.42 },
-      allocations: { Flights: 2150, Hotels: 500, FerriesTransfers: 150, Food: 350, Activities: 150, Shopping: 150, Misc: 50 },
+      fxRates: { IDR: 16200, MYR: 4.45, MVR: 15.42 },
+      allocations: { Flights: 700, Hotels: 450, FerriesTransfers: 100, Food: 250, Activities: 150, Shopping: 100, Misc: 50 },
       bookings: [
-        { id: 'b1', category: 'Flight', name: 'Batik Air OD294 / OD293 (MLE ↔ KUL, 2 adults, T1)', dates: 'Dec 25 & Jan 6', nights: 0, costUsd: 1350, ref: 'Check 20kg bag tier on Trip.com', status: 'To Book' },
-        { id: 'b2', category: 'Flight', name: 'Batik Air OD306 / OD178 (KUL ↔ DPS, 2 adults + 20kg)', dates: 'Dec 26 & Jan 3', nights: 0, costUsd: 742, ref: '$586 base + $156 bags', status: 'To Book' },
-        { id: 'b3', category: 'Hotel', name: 'Teedo Hotel, Kuala Lumpur', dates: 'Dec 25–26', nights: 1, costUsd: 52, ref: '$52/night · Default KL stopover', status: 'To Book' },
-        { id: 'b4', category: 'Hotel', name: 'Prime Plaza Hotel Sanur', dates: 'Dec 26–27', nights: 1, costUsd: 50, ref: '$46–$55/night via Klook/Traveloka', status: 'To Book' },
-        { id: 'b5', category: 'Hotel', name: 'Pandana Boutique Hotel (Tamarind Beach)', dates: 'Dec 27–29', nights: 2, costUsd: 158, ref: '$79/night · Request pier pickup', status: 'To Book' },
-        { id: 'b6', category: 'Hotel', name: 'Booked Bali Hotel (Mainland Bali)', dates: 'Dec 29–Jan 3', nights: 5, costUsd: 0, ref: 'Already booked', status: 'Booked' },
-        { id: 'b7', category: 'Hotel', name: 'Holiday Inn Express KLCC (Free Breakfast)', dates: 'Jan 3–6', nights: 3, costUsd: 188, ref: '$60–$65/night avg', status: 'To Book' },
-        { id: 'b8', category: 'Ferry', name: 'Sanur ↔ Nusa Lembongan Fast Boat (2 adults RT)', dates: 'Dec 27 & 29', nights: 0, costUsd: 50, ref: 'The Tanis / Rocky ($40–$62)', status: 'To Book' },
-        { id: 'b9', category: 'Activity', name: 'FINNS Beach Club NYE Festival 2026', dates: 'Dec 31', nights: 0, costUsd: 0, ref: 'Booked · Doors 14:00, 18+', status: 'Booked' },
-        { id: 'b10', category: 'Transfer', name: 'KLIA ↔ KL Transfers (4 rides, Grab / Ekspres)', dates: 'Dec 25–Jan 6', nights: 0, costUsd: 64, ref: 'Grab ~$16/car', status: 'To Book' }
+        { id: 'b1', linkedStopId: 's1', category: 'Flight', name: 'Sample Flight NRT → HND', dates: 'Dec 10', nights: 0, costUsd: 420, status: 'Booked', ref: 'Sample' },
+        { id: 'b2', linkedStopId: 's2', category: 'Hotel', name: 'Shinjuku Granbell Hotel', dates: 'Dec 10–13', nights: 3, costUsd: 390, status: 'Booked', ref: 'Sample' }
       ],
       exchanges: [],
       expenses: [],
       shoppingList: [
-        { id: 'sh1', item: 'Reef-safe sunscreen & dry bag', store: 'Sanur / Pharmacy', costUsd: 20, bought: false, linkedExpenseId: null },
-        { id: 'sh2', item: 'Balinese coffee & souvenirs', store: 'Ubud Market / Seminyak', costUsd: 35, bought: false, linkedExpenseId: null },
-        { id: 'sh3', item: 'Resort wear / Pavilion shopping', store: 'Seminyak / Pavilion KL', costUsd: 80, bought: false, linkedExpenseId: null }
+        { id: 'sh1', item: 'IC Transit Card / Pocket Wi-Fi', store: 'Airport Terminal', costUsd: 25, bought: false, linkedExpenseId: null }
       ],
       days: [
         {
-          id: 'd1', shortDate: 'Dec 25', pillNum: '25', pillDay: 'Fri', phase: 'kl-out', dotColor: 'bg-sky-400', date: 'Fri, Dec 25 · Kuala Lumpur', phaseLabel: 'KL Stopover', lodging: 'Teedo Hotel ($52)',
+          id: 'd1', shortDate: 'Dec 10', pillNum: '10', pillDay: 'Thu', phase: 'tokyo', dotColor: 'bg-sky-400', date: 'Thu, Dec 10 · Arrival in Tokyo',
           stops: [
-            { id: 's1', cat: 'flight', time: '12:45', title: 'Fly MLE → KUL (Batik Air OD294)', location: 'Velana T1 → KLIA T1 · 4h 45m', notes: 'Arrives 20:30 local time', costUsd: 0, booked: false, rating: 0 },
-            { id: 's2', cat: 'transfer', time: '21:15', title: 'KLIA Ekspres or Grab to Hotel', location: 'KLIA T1 → Central KL', notes: '28 min train ($13.28 pp) or Grab (~$16/car)', costUsd: 16, booked: false, rating: 0 },
-            { id: 's3', cat: 'food', time: '22:00', title: 'Late Dinner at Jalan Alor', location: 'Bukit Bintang / Chinatown', notes: 'Street food supper', costUsd: 25, booked: false, rating: 0 }
+            { id: 's1', cat: 'flight', time: '10:30', title: 'Fly to Tokyo (Sample NH102)', location: 'Terminal 1 · Arrival', notes: 'Sample flight entry', costUsd: 420, status: 'Booked', booked: true, rating: 0 },
+            { id: 's2', cat: 'hotel', time: '15:00', title: 'Check-in: Shinjuku Granbell Hotel', location: 'Shinjuku, Tokyo', notes: 'Sample 3-night stay', costUsd: 390, status: 'Booked', booked: true, rating: 0 },
+            { id: 's3', cat: 'food', time: '19:00', title: 'Ramen & Izakaya Walk', location: 'Omoide Yokocho, Shinjuku', notes: 'Sample dinner spot', costUsd: 35, status: 'Planned', booked: false, rating: 5 }
           ]
         },
         {
-          id: 'd2', shortDate: 'Dec 26', pillNum: '26', pillDay: 'Sat', phase: 'kl-out', dotColor: 'bg-sky-400', date: 'Sat, Dec 26 · KL → Sanur, Bali', phaseLabel: 'Transit to Bali', lodging: 'Prime Plaza Sanur ($50)',
+          id: 'd2', shortDate: 'Dec 11', pillNum: '11', pillDay: 'Fri', phase: 'tokyo', dotColor: 'bg-teal-400', date: 'Fri, Dec 11 · Asakusa & Shibuya',
           stops: [
-            { id: 's4', cat: 'transfer', time: '06:15', title: 'Transfer to KLIA Terminal 1', location: 'Central KL → KLIA T1', notes: 'Arrive 2.5h before OD306', costUsd: 16, booked: false, rating: 0 },
-            { id: 's5', cat: 'flight', time: '09:00', title: 'Fly KUL → DPS (Batik Air OD306)', location: 'KLIA T1 → Bali (DPS) · 3h 00m', notes: 'Arrives 12:00 noon', costUsd: 0, booked: false, rating: 0 },
-            { id: 's6', cat: 'hotel', time: '13:30', title: 'Check-in: Prime Plaza Hotel Sanur', location: 'Sanur · 33 min drive from DPS', notes: 'Base near Sanur Harbour', costUsd: 50, booked: false, rating: 0 },
-            { id: 's7', cat: 'food', time: '18:30', title: 'Beachfront Dinner in Sanur', location: 'Jl. Danau Tamblingan', notes: 'Early night before morning ferry', costUsd: 35, booked: false, rating: 0 }
+            { id: 's4', cat: 'sightseeing', time: '09:30', title: 'Senso-ji Temple & Nakamise Street', location: 'Asakusa, Tokyo', notes: 'Arrive early for photos', costUsd: 0, status: 'Planned', booked: false, rating: 0 },
+            { id: 's5', cat: 'sightseeing', time: '16:30', title: 'Shibuya Sky Sunset View', location: 'Shibuya Scramble Square', notes: 'Book timed entry ahead', costUsd: 20, status: 'Planned', booked: false, rating: 0 }
           ]
         },
         {
-          id: 'd3', shortDate: 'Dec 27', pillNum: '27', pillDay: 'Sun', phase: 'lembongan', dotColor: 'bg-teal-400', date: 'Sun, Dec 27 · Nusa Lembongan', phaseLabel: 'Island Hop', lodging: 'Pandana Boutique ($79/n)',
+          id: 'd3', shortDate: 'Dec 12', pillNum: '12', pillDay: 'Sat', phase: 'tokyo', dotColor: 'bg-orange-400', date: 'Sat, Dec 12 · Meiji Shrine & Harajuku',
           stops: [
-            { id: 's8', cat: 'ferry', time: '08:15', title: 'Fast Boat: Sanur Harbour → Nusa Lembongan', location: 'Sanur Harbour → Mushroom Bay', notes: '30 min crossing (The Tanis Fast Cruise)', costUsd: 25, booked: false, rating: 0 },
-            { id: 's9', cat: 'hotel', time: '09:30', title: 'Drop Bags at Pandana Boutique Hotel', location: 'Tamarind Beach · 5 min pier pickup', notes: 'Check-in 14:00 · 2 Nights', costUsd: 0, booked: false, rating: 0 },
-            { id: 's10', cat: 'food', time: '12:30', title: 'Beachside Warung Lunch', location: 'Tamarind / Mushroom Bay', notes: 'Fresh Indonesian lunch by the water', costUsd: 20, booked: false, rating: 0 },
-            { id: 's11', cat: 'sightseeing', time: '16:00', title: 'Devil’s Tears & Dream Beach Sunset', location: 'SW Nusa Lembongan', notes: 'Dramatic cliff blowholes & golden hour', costUsd: 0, booked: false, rating: 0 },
-            { id: 's12', cat: 'food', time: '19:00', title: 'Dinner at Warung Kevin / Jungut Batu', location: 'Tamarind Beach', notes: 'Family-run spot near Pandana', costUsd: 30, booked: false, rating: 0 }
+            { id: 's6', cat: 'sightseeing', time: '10:00', title: 'Meiji Jingu Forest Walk', location: 'Harajuku, Tokyo', notes: 'Peaceful morning stroll', costUsd: 0, status: 'Planned', booked: false, rating: 0 },
+            { id: 's7', cat: 'food', time: '13:00', title: 'Omotesando Cafe & Lunch', location: 'Omotesando', notes: 'Try matcha desserts', costUsd: 25, status: 'Planned', booked: false, rating: 4 }
           ]
         },
         {
-          id: 'd4', shortDate: 'Dec 28', pillNum: '28', pillDay: 'Mon', phase: 'lembongan', dotColor: 'bg-teal-400', date: 'Mon, Dec 28 · Nusa Lembongan', phaseLabel: 'Snorkel & Ceningan', lodging: 'Pandana Boutique ($79/n)',
+          id: 'd4', shortDate: 'Dec 13', pillNum: '13', pillDay: 'Sun', phase: 'tokyo', dotColor: 'bg-violet-400', date: 'Sun, Dec 13 · Check-out & Departure',
           stops: [
-            { id: 's13', cat: 'sightseeing', time: '08:30', title: 'Morning Snorkeling & Mangrove Tour', location: 'Manta Bay / Crystal Bay', notes: 'Best visibility in the morning', costUsd: 50, booked: false, rating: 0 },
-            { id: 's14', cat: 'food', time: '13:00', title: 'Lunch overlooking Yellow Bridge', location: 'Nusa Ceningan', notes: 'Cross bridge to Ceningan', costUsd: 25, booked: false, rating: 0 },
-            { id: 's15', cat: 'sightseeing', time: '15:30', title: 'Blue Lagoon Cliff Views & Pool', location: 'Nusa Ceningan → Pandana', notes: 'Relax before afternoon showers', costUsd: 0, booked: false, rating: 0 },
-            { id: 's16', cat: 'food', time: '19:30', title: 'Sunset Drinks & Dinner', location: 'Jungut Batu Beachfront', notes: 'Ohana’s or The Deck', costUsd: 40, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd5', shortDate: 'Dec 29', pillNum: '29', pillDay: 'Tue', phase: 'bali', dotColor: 'bg-orange-400', date: 'Tue, Dec 29 · Lembongan → Bali', phaseLabel: 'Mainland Bali', lodging: 'Booked Bali Hotel',
-          stops: [
-            { id: 's17', cat: 'ferry', time: '10:30', title: 'Fast Boat: Nusa Lembongan → Sanur Harbour', location: 'Mushroom Bay → Sanur Harbour', notes: '30 min crossing · Arrives 11:00', costUsd: 25, booked: false, rating: 0 },
-            { id: 's18', cat: 'transfer', time: '11:30', title: 'Drive to Booked Bali Hotel', location: 'Sanur → Canggu / Seminyak', notes: '34–46 min drive', costUsd: 18, booked: false, rating: 0 },
-            { id: 's19', cat: 'hotel', time: '13:00', title: 'Lunch & Bali Hotel Check-In', location: 'Canggu / Seminyak', notes: 'Already booked (Dec 29 – Jan 3)', costUsd: 30, booked: true, rating: 0 },
-            { id: 's20', cat: 'food', time: '19:30', title: 'Dinner near Hotel', location: 'Canggu / Seminyak', notes: 'Explore local restaurants', costUsd: 40, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd6', shortDate: 'Dec 30', pillNum: '30', pillDay: 'Wed', phase: 'bali', dotColor: 'bg-pink-400', date: 'Wed, Dec 30 · Canggu & Seminyak', phaseLabel: 'Shopping & Spa', lodging: 'Booked Bali Hotel',
-          stops: [
-            { id: 's21', cat: 'shopping', time: '10:00', title: 'Seminyak & Berawa Boutique Shopping', location: 'Seminyak / Berawa', notes: 'Beat afternoon rain', costUsd: 50, booked: false, rating: 0 },
-            { id: 's22', cat: 'food', time: '13:00', title: 'Lunch in Canggu', location: 'Canggu', notes: 'Relaxed midday meal', costUsd: 30, booked: false, rating: 0 },
-            { id: 's23', cat: 'sightseeing', time: '16:00', title: 'Balinese Spa & Massage', location: 'Berawa / Canggu', notes: 'Rest up ahead of NYE', costUsd: 45, booked: false, rating: 0 },
-            { id: 's24', cat: 'food', time: '19:30', title: 'Dinner in Berawa', location: 'Berawa', notes: 'Early night before FINNS', costUsd: 40, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd7', shortDate: 'Dec 31', pillNum: '31', pillDay: 'Thu', phase: 'bali', dotColor: 'bg-yellow-400', date: 'Thu, Dec 31 · FINNS NYE', phaseLabel: 'NYE Festival', lodging: 'Booked Bali Hotel',
-          stops: [
-            { id: 's25', cat: 'food', time: '10:30', title: 'Slow Pool Morning & Early Lunch', location: 'Booked Bali Hotel', notes: 'Hydrate before the festival', costUsd: 30, booked: false, rating: 0 },
-            { id: 's26', cat: 'nightlife', time: '14:30', title: 'FINNS Beach Club NYE Festival 2026', location: 'Jl. Pantai Berawa No.99, Canggu', notes: 'Doors 14:00 · No entry after 00:00 · 18+ cashless', costUsd: 0, booked: true, rating: 0 },
-            { id: 's27', cat: 'nightlife', time: '20:00', title: 'NYE Dinner & Countdown Inside FINNS', location: 'FINNS Beach Club', notes: 'Midnight fireworks on Berawa Beach', costUsd: 100, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd8', shortDate: 'Jan 1', pillNum: '01', pillDay: 'Fri', phase: 'bali', dotColor: 'bg-orange-400', date: 'Fri, Jan 1 · Uluwatu & Jimbaran', phaseLabel: 'New Year’s Day', lodging: 'Booked Bali Hotel',
-          stops: [
-            { id: 's28', cat: 'food', time: '11:30', title: 'Recovery Brunch / Lunch', location: 'Canggu / Seminyak', notes: 'New Year’s Day holiday', costUsd: 30, booked: false, rating: 0 },
-            { id: 's29', cat: 'sightseeing', time: '16:30', title: 'Uluwatu Temple & Kecak Fire Dance', location: 'Pecatu, South Kuta', notes: 'Open 07:00–19:00 · Allow holiday traffic buffer', costUsd: 25, booked: false, rating: 0 },
-            { id: 's30', cat: 'food', time: '19:30', title: 'Jimbaran Bay Seafood Dinner', location: 'Jimbaran Beach', notes: 'Grilled seafood on the sand', costUsd: 50, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd9', shortDate: 'Jan 2', pillNum: '02', pillDay: 'Sat', phase: 'bali', dotColor: 'bg-orange-400', date: 'Sat, Jan 2 · Ubud & Souvenirs', phaseLabel: 'Mainland Bali', lodging: 'Booked Bali Hotel',
-          stops: [
-            { id: 's31', cat: 'sightseeing', time: '08:30', title: 'Ubud Morning Excursion', location: 'Tegalalang / Waterfall', notes: 'Go early before afternoon rain', costUsd: 40, booked: false, rating: 0 },
-            { id: 's32', cat: 'shopping', time: '12:30', title: 'Ubud Market & Lunch', location: 'Ubud Center', notes: 'Souvenirs, crafts & local lunch', costUsd: 45, booked: false, rating: 0 },
-            { id: 's33', cat: 'food', time: '19:30', title: 'Farewell Bali Dinner', location: 'Seminyak / Canggu', notes: 'Pack for midday Jan 3 flight', costUsd: 45, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd10', shortDate: 'Jan 3', pillNum: '03', pillDay: 'Sun', phase: 'kl-ret', dotColor: 'bg-violet-400', date: 'Sun, Jan 3 · Bali → KL', phaseLabel: 'KL Return', lodging: 'Holiday Inn Express KLCC ($63/n)',
-          stops: [
-            { id: 's34', cat: 'transfer', time: '09:00', title: 'Drive to Bali Airport (DPS)', location: 'Hotel → DPS', notes: 'Arrive 2.5–3h before OD178', costUsd: 15, booked: false, rating: 0 },
-            { id: 's35', cat: 'flight', time: '12:00', title: 'Fly DPS → KUL (Batik Air OD178)', location: 'DPS → KLIA T1 · 3h 10m', notes: 'Arrives 15:10', costUsd: 0, booked: false, rating: 0 },
-            { id: 's36', cat: 'hotel', time: '16:30', title: 'Check-in: Holiday Inn Express KLCC', location: 'KLCC, Kuala Lumpur', notes: 'Free breakfast included (3 nights)', costUsd: 0, booked: false, rating: 0 },
-            { id: 's37', cat: 'food', time: '19:30', title: 'Dinner at Suria KLCC / Pavilion', location: 'KLCC / Bukit Bintang', notes: 'Easy walk from hotel', costUsd: 35, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd11', shortDate: 'Jan 4', pillNum: '04', pillDay: 'Mon', phase: 'kl-ret', dotColor: 'bg-pink-400', date: 'Mon, Jan 4 · Batu Caves & Shopping', phaseLabel: 'KL Explore', lodging: 'Holiday Inn Express KLCC ($63/n)',
-          stops: [
-            { id: 's38', cat: 'sightseeing', time: '09:00', title: 'Batu Caves Morning Visit', location: 'Gombak, Selangor', notes: 'Note: Petronas Skybridge closed Mondays', costUsd: 15, booked: false, rating: 0 },
-            { id: 's39', cat: 'food', time: '13:00', title: 'Lunch at Chinatown & Central Market', location: 'Petaling Street, KL', notes: 'Hawker lunch & souvenirs', costUsd: 25, booked: false, rating: 0 },
-            { id: 's40', cat: 'shopping', time: '16:30', title: 'TRX / Pavilion KL Shopping & Dinner', location: 'Bukit Bintang', notes: 'Major malls & evening dining', costUsd: 60, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd12', shortDate: 'Jan 5', pillNum: '05', pillDay: 'Tue', phase: 'kl-ret', dotColor: 'bg-violet-400', date: 'Tue, Jan 5 · Petronas Towers', phaseLabel: 'KL Highlights', lodging: 'Holiday Inn Express KLCC ($63/n)',
-          stops: [
-            { id: 's41', cat: 'sightseeing', time: '09:30', title: 'Petronas Twin Towers Skybridge', location: 'KLCC', notes: 'Open Tue–Sun 09:00–21:00 · Book ahead', costUsd: 45, booked: false, rating: 0 },
-            { id: 's42', cat: 'food', time: '12:30', title: 'Lunch at Suria KLCC & Park Walk', location: 'Suria KLCC', notes: 'Fountain views', costUsd: 30, booked: false, rating: 0 },
-            { id: 's43', cat: 'sightseeing', time: '15:00', title: 'Islamic Arts Museum / Merdeka Square', location: 'Central KL', notes: 'Great indoor option if rain hits', costUsd: 15, booked: false, rating: 0 },
-            { id: 's44', cat: 'food', time: '19:30', title: 'Farewell KL Rooftop Dinner', location: 'KLCC Area', notes: 'Pack for morning departure', costUsd: 55, booked: false, rating: 0 }
-          ]
-        },
-        {
-          id: 'd13', shortDate: 'Jan 6', pillNum: '06', pillDay: 'Wed', phase: 'kl-ret', dotColor: 'bg-sky-400', date: 'Wed, Jan 6 · Fly Home to Malé', phaseLabel: 'Fly Home', lodging: 'Home',
-          stops: [
-            { id: 's45', cat: 'transfer', time: '06:45', title: 'Transfer to KLIA Terminal 1', location: 'KLCC → KLIA T1', notes: 'Grab (~$18) or Ekspres ($13.28 pp)', costUsd: 18, booked: false, rating: 0 },
-            { id: 's46', cat: 'flight', time: '10:20', title: 'Fly KUL → MLE (Batik Air OD293)', location: 'KLIA T1 → Malé T1 · 4h 25m', notes: 'Arrives Malé 11:45', costUsd: 0, booked: false, rating: 0 }
+            { id: 's8', cat: 'hotel', time: '11:00', title: 'Check-out: Shinjuku Granbell Hotel', location: 'Shinjuku, Tokyo', notes: 'Airport limousine bus', costUsd: 0, status: 'Planned', booked: false, rating: 0 }
           ]
         }
       ],
       checklist: [
-        { id: 'c1', text: 'Verify 20 kg checked bag tier on Trip.com for Batik Air OD294/OD293 ($1,350)', done: false },
-        { id: 'c2', text: 'Book Batik Air KUL ↔ DPS (OD306 Dec 26 + OD178 Jan 3) with 20 kg baggage', done: false },
-        { id: 'c3', text: 'Book Pandana Boutique Hotel (Dec 27–29) & message host for pier pickup', done: false },
-        { id: 'c4', text: 'Book Prime Plaza Hotel Sanur (Dec 26–27) & Teedo Hotel KL (Dec 25–26)', done: false },
-        { id: 'c5', text: 'Book Holiday Inn Express KLCC (Jan 3–6, free breakfast)', done: false },
-        { id: 'c6', text: 'Book Sanur ↔ Nusa Lembongan round-trip fast boat (Dec 27 & Dec 29)', done: false },
-        { id: 'c7', text: 'Reserve Petronas Twin Towers timed tickets for Tue, Jan 5', done: false }
+        { id: 'c1', text: 'Reserve Shibuya Sky sunset tickets', done: false },
+        { id: 'c2', text: 'Download offline Tokyo metro map', done: false }
       ]
     };
 
@@ -2424,13 +2360,15 @@
     const ACTIVE_TRIP_KEY = 'goodtrips_active_trip_v1';
     const TRIP_DATA_PREFIX = 'goodtrips_trip_';
     const DEFAULT_TRIPS = [
-      { id: 'bali-kl-2026', title: 'Bali & Kuala Lumpur', route: 'MLE → KUL → DPS', datesText: 'Dec 25, 2026 – Jan 6, 2027 · 13 Days · 2 Adults', isDefault: true }
+      { id: 'sample-tokyo-2026', title: 'Tokyo Sample Trip', route: 'Sample · 4 Days', datesText: 'Dec 10 – Dec 13, 2026 · 4 Days · 2 Adults', isDefault: true, coverBg: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=75' }
     ];
 
     function loadTripsRegistry() {
       try {
         const list = JSON.parse(localStorage.getItem(TRIPS_REG_KEY) || 'null');
-        if (Array.isArray(list) && list.length) return list;
+        if (Array.isArray(list) && list.length) {
+          return list.map(t => (t.id === 'bali-kl-2026' && t.isDefault) ? { ...DEFAULT_TRIPS[0] } : t);
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_TRIPS));
     }
@@ -2794,7 +2732,8 @@
       const cfg = { ...getSyncConfig(), tripId: activeTripId };
       if (!cfg.url || !cfg.anonKey || !window.supabase) { updateSyncStatusUI(false); return; }
       try {
-        supaClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+        supaClient = ensureAuthClient() || window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
+        attachAuthListener(supaClient);
         const { data, error } = await supaClient.from('trip_rooms').select('data, updated_by').eq('id', cfg.tripId).maybeSingle();
         if (error) { updateSyncStatusUI(false, 'Sync Err'); return; }
         if (data && data.data) {
@@ -4071,6 +4010,9 @@
       ['itinerary', 'bookings', 'expenses', 'analytics', 'checklist'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', state.activeTab !== t);
       });
+      const isItin = state.activeTab === 'itinerary';
+      document.getElementById('trip-hero-card')?.classList.toggle('hidden', !isItin);
+      document.getElementById('compact-tab-header')?.classList.toggle('hidden', isItin);
     }
 
     function renderGuestMode() {
@@ -4164,9 +4106,12 @@
 
       const bgEl = document.getElementById('trip-hero-bg-img');
       const cardEl = document.getElementById('trip-hero-card');
-      const defaultPhoto = activeTripId === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '';
-      const rawCover = regMeta?.coverBg || meta.coverBg;
-      const coverSource = (rawCover && !/^\d+$/.test(String(rawCover))) ? rawCover : (defaultPhoto || rawCover || '');
+      const compactTitleEl = document.getElementById('compact-trip-title');
+      if (compactTitleEl) compactTitleEl.textContent = meta.title || 'Trip';
+      const defaultPhoto = (activeTripId === 'bali-kl-2026' || activeTripId === 'sample-tokyo-2026') ? PRESET_COVER_PHOTOS[0].url : '';
+      const rawCover = (regMeta && regMeta.coverBg !== undefined) ? regMeta.coverBg : meta.coverBg;
+      const hasExplicitCover = rawCover !== undefined && rawCover !== null && String(rawCover).trim() !== '';
+      const coverSource = hasExplicitCover ? String(rawCover) : defaultPhoto;
       const isPhoto = typeof coverSource === 'string' && (coverSource.startsWith('http') || coverSource.startsWith('data:'));
       if (bgEl && cardEl) {
         if (isPhoto) {
@@ -4400,10 +4345,20 @@
           const idx = day.stops.findIndex(s => s.id === actEl.dataset.stopId);
           if (idx > -1) {
             const [removed] = day.stops.splice(idx, 1);
-            saveState(); renderDays(); if (window.lucide) window.lucide.createIcons();
+            const removedBookings = [];
+            for (let bi = state.bookings.length - 1; bi >= 0; bi--) {
+              const b = state.bookings[bi];
+              const matchLink = b.linkedStopId && b.linkedStopId === removed.id;
+              const matchCat = ['hotel', 'flight', 'ferry'].includes(removed.cat) && b.name && removed.title && b.name.toLowerCase() === removed.title.replace(/^check-in:\s*/i, '').toLowerCase();
+              if (matchLink || matchCat) {
+                removedBookings.push({ idx: bi, item: state.bookings.splice(bi, 1)[0] });
+              }
+            }
+            saveState(); renderDays(); renderKPIs(); renderBookings(); renderExpensesAndFx(); if (window.lucide) window.lucide.createIcons();
             showUndoToast(`Deleted "${removed.title || 'Activity'}"`, () => {
               day.stops.splice(Math.min(idx, day.stops.length), 0, removed);
-              saveState(); renderDays(); if (window.lucide) window.lucide.createIcons();
+              removedBookings.reverse().forEach(rb => state.bookings.splice(Math.min(rb.idx, state.bookings.length), 0, rb.item));
+              saveState(); renderDays(); renderKPIs(); renderBookings(); renderExpensesAndFx(); if (window.lucide) window.lucide.createIcons();
             });
           }
         }
@@ -4440,6 +4395,10 @@
           document.getElementById('fx-to-curr').value = fx.toCurrency || 'IDR';
           document.getElementById('fx-usd').value = fx.usd || 0;
           document.getElementById('fx-received').value = fx.received || 0;
+          if (fx.usd > 0 && fx.received > 0) {
+            document.getElementById('fx-rate').value = (fx.toCurrency === 'IDR') ? Math.round(fx.received / fx.usd) : Number((fx.received / fx.usd).toFixed(4));
+          }
+          updateFxFromReceived();
           document.getElementById('fx-note').value = fx.note || '';
           openModal('modal-fx');
         }
@@ -4455,10 +4414,24 @@
         const idx = state.bookings.findIndex(x => x.id === actEl.dataset.bookingId);
         if (idx > -1) {
           const [removed] = state.bookings.splice(idx, 1);
-          saveState(); renderKPIs(); renderBookings(); renderExpensesAndFx(); if (window.lucide) window.lucide.createIcons();
+          const removedStops = [];
+          if (['Hotel', 'Flight', 'Ferry'].includes(removed.category)) {
+            state.days.forEach(d => {
+              for (let si = d.stops.length - 1; si >= 0; si--) {
+                const st = d.stops[si];
+                const matchLink = removed.linkedStopId && st.id === removed.linkedStopId;
+                const matchTitle = removed.name && st.title && st.title.replace(/^check-in:\s*/i, '').toLowerCase() === removed.name.toLowerCase();
+                if (matchLink || matchTitle) {
+                  removedStops.push({ day: d, idx: si, stop: d.stops.splice(si, 1)[0] });
+                }
+              }
+            });
+          }
+          saveState(); renderDays(); renderKPIs(); renderBookings(); renderExpensesAndFx(); if (window.lucide) window.lucide.createIcons();
           showUndoToast(`Removed "${removed.name || 'Bookmark'}"`, () => {
             state.bookings.splice(Math.min(idx, state.bookings.length), 0, removed);
-            saveState(); renderKPIs(); renderBookings(); renderExpensesAndFx(); if (window.lucide) window.lucide.createIcons();
+            removedStops.forEach(rs => rs.day.stops.splice(Math.min(rs.idx, rs.day.stops.length), 0, rs.stop));
+            saveState(); renderDays(); renderKPIs(); renderBookings(); renderExpensesAndFx(); if (window.lucide) window.lucide.createIcons();
           });
         }
       } else if (action === 'delete-expense') {
@@ -4600,6 +4573,17 @@
       m.classList.remove('hidden', 'modal-anim-out');
       m.classList.add('flex', 'modal-anim-in');
     }
+    document.addEventListener('click', (e) => {
+      const m = e.target;
+      if (m && m.classList && m.classList.contains('fixed') && m.classList.contains('inset-0') && m.id && m.id.startsWith('modal-')) {
+        closeModal(m.id);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openModals = Array.from(document.querySelectorAll('[id^="modal-"].flex'));
+      if (openModals.length) closeModal(openModals[openModals.length - 1].id);
+    });
     function closeModal(id) {
       const m = document.getElementById(id);
       if (m.classList.contains('hidden')) return;
@@ -5329,6 +5313,7 @@
     let tpState = { hour: 15, minute: 0, onApply: null };
     const TIME_PICKER_FIELDS = [
       { id: 'act-time', title: 'Activity Time', fallback: '15:00' },
+      { id: 'mt-time', title: 'Update Activity Time', fallback: '12:00' },
       { id: 'act-flt-arr', title: 'Arrival Time', fallback: '' },
       { id: 'act-htl-in', title: 'Check-In Time', fallback: '14:00' },
       { id: 'act-htl-out', title: 'Check-Out Time', fallback: '12:00' },
@@ -5747,6 +5732,38 @@
       e.target.reset(); closeModal('modal-expense'); showToast(`Logged $${usd.toFixed(2)} USD`);
     });
 
+    function defaultFxRateFor(curr) {
+      return curr === 'MYR' ? 4.45 : 16200;
+    }
+    function updateFxFromRate() {
+      const curr = document.getElementById('fx-to-curr').value;
+      const usd = Number(document.getElementById('fx-usd').value) || 0;
+      const rate = Number(document.getElementById('fx-rate').value) || 0;
+      const rec = curr === 'IDR' ? Math.round(usd * rate) : Number((usd * rate).toFixed(2));
+      document.getElementById('fx-received').value = rec > 0 ? rec : '';
+      const prev = document.getElementById('fx-rate-preview');
+      if (prev) prev.textContent = rate > 0 ? `1 USD = ${rate.toLocaleString()} ${curr}` : `Enter rate for ${curr}`;
+    }
+    function updateFxFromReceived() {
+      const curr = document.getElementById('fx-to-curr').value;
+      const usd = Number(document.getElementById('fx-usd').value) || 0;
+      const rec = Number(document.getElementById('fx-received').value) || 0;
+      if (usd > 0 && rec > 0) {
+        const rate = curr === 'IDR' ? Math.round(rec / usd) : Number((rec / usd).toFixed(4));
+        document.getElementById('fx-rate').value = rate;
+        const prev = document.getElementById('fx-rate-preview');
+        if (prev) prev.textContent = `1 USD = ${rate.toLocaleString()} ${curr}`;
+      }
+    }
+    document.getElementById('fx-usd')?.addEventListener('input', updateFxFromRate);
+    document.getElementById('fx-rate')?.addEventListener('input', updateFxFromRate);
+    document.getElementById('fx-received')?.addEventListener('input', updateFxFromReceived);
+    document.getElementById('fx-to-curr')?.addEventListener('change', () => {
+      if (!editingFxId) {
+        document.getElementById('fx-rate').value = defaultFxRateFor(document.getElementById('fx-to-curr').value);
+      }
+      updateFxFromRate();
+    });
     document.getElementById('btn-add-fx').addEventListener('click', () => {
       editingFxId = null;
       document.getElementById('modal-fx-title').textContent = 'Log Money Exchange';
@@ -5758,12 +5775,16 @@
         const sc = smartCurrencyForDay(activeDay.id);
         if (sc === 'IDR' || sc === 'MYR') document.getElementById('fx-to-curr').value = sc;
       }
+      document.getElementById('fx-rate').value = defaultFxRateFor(document.getElementById('fx-to-curr').value);
+      updateFxFromRate();
       openModal('modal-fx');
     });
     document.getElementById('fx-date').addEventListener('change', (e) => {
       if (!editingFxId) {
         const sc = smartCurrencyForDay(e.target.value);
         if (sc === 'IDR' || sc === 'MYR') document.getElementById('fx-to-curr').value = sc;
+        document.getElementById('fx-rate').value = defaultFxRateFor(document.getElementById('fx-to-curr').value);
+        updateFxFromRate();
       }
     });
     document.getElementById('btn-close-fx-modal').addEventListener('click', () => closeModal('modal-fx'));
@@ -7701,12 +7722,23 @@
     let authMode = 'login';
     let currentAuthUser = null;
 
+    let supaAuthListenerAttached = false;
+    function attachAuthListener(client) {
+      if (!client || supaAuthListenerAttached) return;
+      supaAuthListenerAttached = true;
+      client.auth.onAuthStateChange((_ev, session) => {
+        updateAuthUI(session?.user || null);
+      });
+    }
     function ensureAuthClient() {
-      if (supaClient) return supaClient;
+      if (supaClient) { attachAuthListener(supaClient); return supaClient; }
       if (window.supabase) {
         const cfg = loadSyncCfg();
         if (cfg.url && cfg.anonKey) {
-          supaClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+          supaClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
+            auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+          });
+          attachAuthListener(supaClient);
         }
       }
       return supaClient;
@@ -7790,6 +7822,9 @@
       showToast('Signed out');
     };
     document.getElementById('btn-auth-signout').addEventListener('click', handleSignOut);
+    document.getElementById('btn-compact-back')?.addEventListener('click', () => document.getElementById('btn-back-to-home')?.click());
+    document.getElementById('btn-compact-share')?.addEventListener('click', () => document.getElementById('btn-share-open')?.click());
+    document.getElementById('btn-compact-settings')?.addEventListener('click', () => document.getElementById('btn-trip-settings')?.click());
     document.getElementById('btn-home-signout-mobile')?.addEventListener('click', handleSignOut);
     document.getElementById('btn-home-signout-desktop')?.addEventListener('click', handleSignOut);
     document.getElementById('btn-prof-signout')?.addEventListener('click', handleSignOut);
@@ -7802,9 +7837,12 @@
       const client = ensureAuthClient();
       if (!client) return;
       try {
-        const { data } = await client.auth.getUser();
-        if (data?.user) updateAuthUI(data.user);
-        client.auth.onAuthStateChange((_ev, session) => updateAuthUI(session?.user || null));
+        const { data } = await client.auth.getSession();
+        if (data?.session?.user) updateAuthUI(data.session.user);
+        else {
+          const res = await client.auth.getUser();
+          if (res?.data?.user) updateAuthUI(res.data.user);
+        }
       } catch (e) {}
     });
 
@@ -8471,6 +8509,7 @@
                 ? `Moved to ${targetDay.shortDate} · Current time: ${movedStop.time}`
                 : `Reordered in ${targetDay.shortDate} · Current time: ${movedStop.time}`;
               document.getElementById('mt-time').value = movedStop.time || '12:00';
+              syncAllTimePickerButtons();
               openModal('modal-move-time');
             }
           }
