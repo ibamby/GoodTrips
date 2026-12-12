@@ -4980,6 +4980,22 @@
           costUsd: usd, origAmount: amt, origCurr: cur,
           status: 'Planned', booked: false, rating: 0, ...extraMeta
         });
+        if (['hotel', 'flight', 'ferry'].includes(cat)) {
+          const bCat = cat === 'hotel' ? 'Hotel' : cat === 'flight' ? 'Flight' : 'Ferry';
+          const cleanName = title.replace(/^check[-\s]?in:\s*/i, '');
+          if (!state.bookings.some(b => b.linkedStopId === newStopId)) {
+            state.bookings.push({
+              id: 'b' + (Date.now() + 3),
+              linkedStopId: newStopId,
+              category: bCat,
+              name: cleanName,
+              dates: day.shortDate || '',
+              costUsd: usd,
+              status: 'To Book',
+              notes: notes || ''
+            });
+          }
+        }
         let addedExtraLabel = '';
         if (cat === 'hotel' && extraMeta.hotelMeta?.checkOutIso && extraMeta.hotelMeta.checkOutIso > chosenIso) {
           const outDayId = ensureDayForIso(extraMeta.hotelMeta.checkOutIso);
@@ -7001,7 +7017,7 @@
                   <span class="w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-zinc-950' : isPast ? 'bg-zinc-400' : 'bg-white'}"></span>
                   <span>${isPast ? 'Past' : isCurrent ? 'Current' : 'Planned'}</span>
                 </span>
-                ${t.sharedRole ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-500/25 border border-teal-400/40 text-teal-200 backdrop-blur-md">Shared · ${escapeHtml(t.sharedRole === 'viewer' ? 'Viewer' : 'Editor')}</span>` : ''}
+                ${t.sharedRole ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-500/25 border border-teal-400/40 text-teal-200 backdrop-blur-md">Shared · ${escapeHtml(t.sharedRole === 'viewer' ? 'Viewer' : 'Editor')}</span>` : ((t.id === 'bali-kl-2026' || t.isDefault) ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/25 border border-amber-400/40 text-amber-200 backdrop-blur-md">Sample Itinerary</span>` : '')}
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="home-change-cover" data-trip-id="${escapeHtml(t.id)}" class="p-2 rounded-full bg-black/35 hover:bg-white/25 text-white/85 hover:text-white transition" title="Change cover photo"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>
@@ -7155,7 +7171,18 @@
         if (dx > 75 && Math.abs(dy) < 55) showHomeScreen();
       }, { passive: true });
     })();
+    let pendingNewTripAfterAuth = false;
     const triggerNewTripModal = () => {
+      if (!currentAuthUser) {
+        pendingNewTripAfterAuth = true;
+        const msgEl = document.getElementById('auth-msg');
+        if (msgEl) {
+          msgEl.textContent = 'Sign in with Google to create and save your own private trips.';
+          msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-orange-500/15 text-orange-200 border border-orange-500/30';
+        }
+        openAuthModal();
+        return;
+      }
       openTripsModal();
       setTimeout(() => document.getElementById('nt-title')?.focus(), 120);
     };
@@ -7311,12 +7338,12 @@
     // User Profile & Appearance Settings (Colors + Custom Background Photo)
     const PROFILE_KEY = 'gt_user_profile_v1';
     const THEME_PALETTES = {
-      'obsidian-orange': { bg: '#09090b', g1: 'rgba(249,115,22,0.12)', g2: 'rgba(20,184,166,0.12)' },
-      'ocean-teal':      { bg: '#06121b', g1: 'rgba(6,182,212,0.16)',  g2: 'rgba(37,99,235,0.14)' },
-      'midnight-violet': { bg: '#0d0917', g1: 'rgba(168,85,247,0.16)', g2: 'rgba(99,102,241,0.14)' },
-      'emerald-forest':  { bg: '#06140e', g1: 'rgba(16,185,129,0.15)', g2: 'rgba(20,184,166,0.12)' },
-      'sunset-rose':     { bg: '#16090e', g1: 'rgba(244,63,94,0.16)',  g2: 'rgba(245,158,11,0.12)' },
-      'slate-gold':      { bg: '#12110d', g1: 'rgba(245,158,11,0.14)', g2: 'rgba(120,113,108,0.16)' }
+      'obsidian-orange': { bg: '#09090b', g1: 'rgba(249,115,22,0.22)', g2: 'rgba(20,184,166,0.18)', a1: '#f97316', a2: '#f43f5e', at: '#fb923c', ab: 'rgba(249,115,22,0.45)', as: 'rgba(249,115,22,0.16)' },
+      'ocean-teal':      { bg: '#051524', g1: 'rgba(6,182,212,0.30)',  g2: 'rgba(37,99,235,0.26)',  a1: '#06b6d4', a2: '#2563eb', at: '#22d3ee', ab: 'rgba(6,182,212,0.45)',  as: 'rgba(6,182,212,0.18)' },
+      'midnight-violet': { bg: '#110922', g1: 'rgba(168,85,247,0.30)', g2: 'rgba(99,102,241,0.26)', a1: '#a855f7', a2: '#6366f1', at: '#c084fc', ab: 'rgba(168,85,247,0.45)', as: 'rgba(168,85,247,0.18)' },
+      'emerald-forest':  { bg: '#051910', g1: 'rgba(16,185,129,0.28)', g2: 'rgba(20,184,166,0.24)', a1: '#10b981', a2: '#0d9488', at: '#34d399', ab: 'rgba(16,185,129,0.45)', as: 'rgba(16,185,129,0.18)' },
+      'sunset-rose':     { bg: '#1c0810', g1: 'rgba(244,63,94,0.30)',  g2: 'rgba(245,158,11,0.24)', a1: '#f43f5e', a2: '#f59e0b', at: '#fb7185', ab: 'rgba(244,63,94,0.45)',  as: 'rgba(244,63,94,0.18)' },
+      'slate-gold':      { bg: '#17140b', g1: 'rgba(245,158,11,0.28)', g2: 'rgba(168,162,158,0.22)',a1: '#f59e0b', a2: '#d97706', at: '#fbbf24', ab: 'rgba(245,158,11,0.45)', as: 'rgba(245,158,11,0.18)' }
     };
     function loadUserProfile() {
       try {
@@ -7337,6 +7364,12 @@
       if (layer) layer.style.backgroundColor = pal.bg;
       if (g1) g1.style.backgroundColor = pal.g1;
       if (g2) g2.style.backgroundColor = pal.g2;
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--accent-from', pal.a1);
+      rootStyle.setProperty('--accent-to', pal.a2);
+      rootStyle.setProperty('--accent-text', pal.at);
+      rootStyle.setProperty('--accent-border', pal.ab);
+      rootStyle.setProperty('--accent-soft', pal.as);
       if (photoEl && scrimEl) {
         if (p.bgPhoto) {
           photoEl.src = p.bgPhoto;
@@ -7508,15 +7541,22 @@
       const invitedList = remoteCollabs.length ? remoteCollabs : payloadCollabs;
       let assignedRole = inv.role || 'editor';
       if (invitedList.length > 0) {
-        const candidate = enteredEmail || authEmail;
-        const match = invitedList.find(c => c.email === candidate) || (enteredEmail && authEmail ? invitedList.find(c => c.email === authEmail) : null);
+        if (!authEmail) {
+          if (verifyWrap) verifyWrap.classList.remove('hidden');
+          if (verifyMsg) {
+            verifyMsg.textContent = 'Please sign in with Google using the invited Gmail address.';
+            verifyMsg.classList.remove('hidden');
+          }
+          openAuthModal();
+          return;
+        }
+        const match = invitedList.find(c => c.email === authEmail);
         if (!match) {
           if (verifyWrap) verifyWrap.classList.remove('hidden');
           if (verifyMsg) {
-            verifyMsg.textContent = enteredEmail ? `"${enteredEmail}" does not match any invited collaborator email for this trip.` : 'Enter the invited email address to verify your invitation.';
+            verifyMsg.textContent = `Signed in as "${authEmail}", which is not on this trip's invite list. Please sign out and sign in with the invited Gmail.`;
             verifyMsg.classList.remove('hidden');
           }
-          emailInput?.focus();
           return;
         }
         assignedRole = match.role || assignedRole;
@@ -7674,12 +7714,26 @@
 
     function updateAuthUI(user) {
       currentAuthUser = user || null;
+      if (user && pendingNewTripAfterAuth) {
+        pendingNewTripAfterAuth = false;
+        closeModal('modal-auth');
+        setTimeout(() => { openTripsModal(); document.getElementById('nt-title')?.focus(); }, 220);
+      }
       if (typeof renderHomeAuthAndInvite === 'function') renderHomeAuthAndInvite();
       const displayLabel = user ? (user.user_metadata?.full_name || user.email || 'Signed in') : 'Sign in with Google';
       const lbl = document.getElementById('home-auth-label');
       if (lbl) lbl.textContent = displayLabel;
       const lblDesk = document.getElementById('home-auth-label-desktop');
       if (lblDesk) lblDesk.textContent = displayLabel;
+      const dotMob = document.getElementById('home-auth-dot-mobile');
+      if (dotMob) dotMob.className = `w-2 h-2 rounded-full ${user ? 'bg-emerald-400' : 'bg-zinc-500'}`;
+      const statusMob = document.getElementById('home-auth-status-mobile');
+      if (statusMob) statusMob.textContent = user ? (user.user_metadata?.full_name?.split(' ')[0] || 'Signed in') : 'Guest';
+      const dotDesk = document.getElementById('home-auth-dot-desktop');
+      if (dotDesk) dotDesk.className = `w-2 h-2 rounded-full shrink-0 ${user ? 'bg-emerald-400' : 'bg-zinc-500'}`;
+      document.getElementById('btn-home-signout-mobile')?.classList.toggle('hidden', !user);
+      document.getElementById('btn-home-signout-desktop')?.classList.toggle('hidden', !user);
+      document.getElementById('btn-prof-signout')?.classList.toggle('hidden', !user);
       const signedInView = document.getElementById('auth-signed-in-view');
       const oauthWrap = document.getElementById('auth-oauth-wrap');
       if (signedInView) {
@@ -7727,13 +7781,21 @@
     }
     document.getElementById('btn-auth-google')?.addEventListener('click', () => startOAuthLogin('google'));
 
-    document.getElementById('btn-auth-signout').addEventListener('click', async () => {
+    const handleSignOut = async () => {
       const client = ensureAuthClient();
       if (client) await client.auth.signOut();
       updateAuthUI(null);
       closeModal('modal-auth');
+      closeModal('modal-profile-settings');
       showToast('Signed out');
-    });
+    };
+    document.getElementById('btn-auth-signout').addEventListener('click', handleSignOut);
+    document.getElementById('btn-home-signout-mobile')?.addEventListener('click', handleSignOut);
+    document.getElementById('btn-home-signout-desktop')?.addEventListener('click', handleSignOut);
+    document.getElementById('btn-prof-signout')?.addEventListener('click', handleSignOut);
+    document.getElementById('btn-compact-back')?.addEventListener('click', () => document.getElementById('btn-back-to-home')?.click());
+    document.getElementById('btn-compact-share')?.addEventListener('click', () => document.getElementById('btn-share-open')?.click());
+    document.getElementById('btn-compact-settings')?.addEventListener('click', () => document.getElementById('btn-trip-settings')?.click());
 
     window.addEventListener('DOMContentLoaded', async () => {
       if (window.lucide) window.lucide.createIcons();
