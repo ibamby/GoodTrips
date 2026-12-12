@@ -1395,6 +1395,7 @@
           <span>Continue with Google</span>
         </button>
         <div id="auth-msg" class="hidden text-xs rounded-xl px-3 py-2"></div>
+        <button id="btn-auth-resend" type="button" class="hidden w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-orange-300 transition">Resend Confirmation Email</button>
       </div>
     </div>
   </div>
@@ -8181,7 +8182,7 @@
 
     async function buildCoeditInviteUrl() {
       const cfg = loadSyncCfg();
-      const roomId = (document.getElementById('sync-trip-id')?.value.trim() || cfg.tripId || activeTripId || 'sample-maldives-2026');
+      const roomId = (activeTripId || document.getElementById('sync-trip-id')?.value.trim() || cfg.tripId || 'sample-maldives-2026');
       saveSyncCfg({ ...cfg, tripId: roomId });
       saveState();
       if (!supaClient) await initSupabaseSync(false);
@@ -8347,6 +8348,23 @@
       const msgEl = document.getElementById('auth-msg');
       if (msgEl) msgEl.classList.add('hidden');
     }
+
+    document.getElementById('btn-auth-resend')?.addEventListener('click', async () => {
+      const email = document.getElementById('auth-email-input')?.value.trim();
+      const msgEl = document.getElementById('auth-msg');
+      const client = ensureAuthClient();
+      if (!client || !email) return;
+      const emailRedirectTo = window.location.origin.startsWith('http')
+        ? window.location.origin + window.location.pathname
+        : 'https://ibamby.github.io/GoodTrips/';
+      const { error } = await client.auth.resend({ type: 'signup', email, options: { emailRedirectTo } });
+      if (msgEl) {
+        msgEl.textContent = error ? error.message : 'Confirmation email resent! Check your inbox.';
+        msgEl.className = `text-xs rounded-xl px-3 py-2 ${error ? 'bg-rose-500/20 text-rose-200 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/30'}`;
+        msgEl.classList.remove('hidden');
+      }
+    });
+
     document.getElementById('btn-auth-tab-login')?.addEventListener('click', () => setAuthTabMode('login'));
     document.getElementById('btn-auth-tab-signup')?.addEventListener('click', () => setAuthTabMode('signup'));
 
@@ -8360,8 +8378,11 @@
       if (!client || !email || !password) return;
       if (subBtn) { subBtn.disabled = true; subBtn.textContent = authMode === 'signup' ? 'Creating...' : 'Signing in...'; }
       try {
+        const emailRedirectTo = window.location.origin.startsWith('http')
+          ? window.location.origin + window.location.pathname
+          : 'https://ibamby.github.io/GoodTrips/';
         const res = authMode === 'signup'
-          ? await client.auth.signUp({ email, password })
+          ? await client.auth.signUp({ email, password, options: { emailRedirectTo } })
           : await client.auth.signInWithPassword({ email, password });
         if (res.error) throw res.error;
         if (res.data?.session?.user) {
@@ -8376,8 +8397,13 @@
           }
         }
       } catch (err) {
+        const errMsg = err?.message || 'Authentication failed. Please check your email & password.';
+        const isUnconfirmed = /email not confirmed/i.test(errMsg);
+        document.getElementById('btn-auth-resend')?.classList.toggle('hidden', !isUnconfirmed);
         if (msgEl) {
-          msgEl.textContent = err?.message || 'Authentication failed. Please check your email & password.';
+          msgEl.textContent = isUnconfirmed
+            ? 'Email not confirmed yet. Check your inbox (or tap Resend below). If you already tapped the link and saw 404, try Sign In again.'
+            : errMsg;
           msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
           msgEl.classList.remove('hidden');
         }
@@ -9382,7 +9408,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261212-2345';
+    const APP_BUILD_VERSION = '20261213-0005';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
