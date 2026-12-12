@@ -82,8 +82,8 @@
 
   <!-- Dynamic ambient theme & optional custom background photo -->
   <div id="app-bg-layer" class="fixed inset-0 pointer-events-none overflow-hidden -z-10 bg-zinc-950 transition-colors duration-500">
-    <img id="app-bg-photo" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-60 scale-105" />
-    <div id="app-bg-scrim" class="hidden absolute inset-0 bg-zinc-950/35"></div>
+    <img id="app-bg-photo" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-30 scale-105" />
+    <div id="app-bg-scrim" class="hidden absolute inset-0 bg-zinc-950/75"></div>
     <div id="app-glow-1" class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-500/20 blur-3xl transition-colors duration-500"></div>
     <div id="app-glow-2" class="absolute top-1/3 -left-24 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl transition-colors duration-500"></div>
   </div>
@@ -128,21 +128,13 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-home-signout-mobile" type="button" class="hidden md:hidden px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-zinc-200 min-h-[34px] transition" title="Sign Out">Sign Out</button>
           <button id="btn-home-profile-mobile" type="button" class="md:hidden inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-100 min-h-[36px] transition" title="Profile &amp; Appearance">
             <span id="home-avatar-mobile" class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white text-xs font-bold flex items-center justify-center overflow-hidden shrink-0">G</span>
-            <span id="home-auth-dot-mobile" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-            <span id="home-auth-status-mobile" class="text-[11px] text-zinc-300">Guest</span>
+            <span class="text-[11px] text-zinc-200">Appearance</span>
           </button>
           <div class="hidden md:flex items-center gap-2.5">
-            <button id="btn-home-auth-desktop" type="button" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center gap-2 min-h-[40px] transition">
+            <button id="btn-home-profile-desktop" type="button" class="px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold inline-flex items-center gap-2 min-h-[40px] transition" title="Profile &amp; Appearance">
               <span id="home-avatar-desktop" class="w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 text-white text-[10px] font-bold flex items-center justify-center overflow-hidden shrink-0">G</span>
-              <span id="home-auth-dot-desktop" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
-              <span id="home-auth-label-desktop" class="truncate max-w-[160px]">Sign in with Google</span>
-            </button>
-            <button id="btn-home-signout-desktop" type="button" class="hidden px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold min-h-[40px] transition">Sign Out</button>
-            <button id="btn-home-profile-desktop" type="button" class="px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 min-h-[40px] transition" title="Profile &amp; Appearance">
-              <i data-lucide="palette" class="w-4 h-4 text-orange-300"></i>
               <span>Appearance</span>
             </button>
             <button id="btn-home-new-trip-desktop" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/30 inline-flex items-center gap-1.5 min-h-[40px] transition active:scale-[0.98]">
@@ -167,12 +159,11 @@
           </div>
           <button id="btn-dismiss-invite" type="button" class="text-zinc-400 hover:text-white p-1" title="Dismiss"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-        <div id="invite-verify-wrap" class="hidden space-y-1.5">
-          <input id="invite-email-input" type="email" placeholder="Enter your invited email address" class="w-full px-3.5 py-2.5 text-base sm:text-xs bg-zinc-950/90 border border-white/15 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+        <div id="invite-verify-wrap" class="space-y-1.5">
+          <input id="invite-code-input" type="text" maxlength="10" autocomplete="off" placeholder="Enter 6-character invite code (e.g., GT7K2M)" class="w-full px-3.5 py-2.5 text-base sm:text-xs uppercase tracking-widest font-mono bg-zinc-950/90 border border-white/15 rounded-xl text-white placeholder-zinc-500 placeholder:normal-case placeholder:tracking-normal placeholder:font-sans focus:outline-none focus:border-orange-400" />
           <div id="invite-verify-msg" class="hidden text-xs text-rose-300"></div>
         </div>
         <div id="home-invite-actions" class="flex flex-wrap items-center gap-2.5">
-          <button id="btn-invite-signin" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-bold inline-flex items-center gap-2 min-h-[42px] transition">Sign in with Google to Accept</button>
           <button id="btn-invite-join" type="button" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-bold shadow-lg shadow-orange-500/25 min-h-[42px] transition">Accept &amp; Join Trip</button>
         </div>
       </div>
@@ -209,14 +200,10 @@
     </div>
   </div>
 
-  <!-- Home Screen Fixed Bottom Bar (hidden when signed out) -->
+  <!-- Home Screen Fixed Bottom Bar -->
   <div id="home-bottom-bar" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-zinc-950/90 backdrop-blur-xl border-t border-white/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-      <button id="btn-home-auth" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold inline-flex items-center justify-center gap-2 min-h-[44px] transition">
-        <i data-lucide="user-circle-2" class="w-4 h-4 text-teal-300"></i>
-        <span id="home-auth-label" class="truncate max-w-[160px]">Log in / Sign up</span>
-      </button>
-      <button id="btn-home-new-trip" type="button" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/30 inline-flex items-center justify-center gap-1.5 min-h-[44px] transition active:scale-[0.98]">
+    <div class="max-w-5xl mx-auto flex items-center justify-center">
+      <button id="btn-home-new-trip" type="button" class="w-full px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-orange-500/30 inline-flex items-center justify-center gap-1.5 min-h-[44px] transition active:scale-[0.98]">
         <i data-lucide="plus" class="w-4 h-4"></i>
         <span>New Trip</span>
       </button>
@@ -235,7 +222,7 @@
 
     <!-- Top Header: Cinematic Hero Banner -->
     <header class="space-y-3">
-      <div id="trip-hero-card" class="relative overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 px-3.5 py-3.5 sm:p-6 min-h-[168px] sm:min-h-[245px] flex flex-col justify-between gap-3 sm:gap-4 shadow-2xl">
+      <div id="trip-hero-card" class="relative overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 px-3.5 py-3.5 sm:p-6 min-h-[225px] sm:min-h-[255px] flex flex-col justify-between gap-3 sm:gap-4 shadow-2xl">
         <img id="trip-hero-bg-img" alt="" class="hidden absolute inset-0 w-full h-full object-cover object-center" />
         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(9,9,11,0.98) 0%, rgba(9,9,11,0.88) 32%, rgba(9,9,11,0.28) 62%, rgba(9,9,11,0) 100%);"></div>
         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(0deg, rgba(9,9,11,0.88) 0%, rgba(9,9,11,0.2) 45%, rgba(9,9,11,0) 100%);"></div>
@@ -1230,7 +1217,7 @@
           <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">GoodTrips</div>
           <h3 class="text-base font-bold text-white">Profile &amp; Appearance</h3>
         </div>
-        <button id="btn-prof-open-auth" type="button" class="text-[11px] font-semibold text-orange-300 hover:text-orange-200 px-2 py-1">Account</button>
+        <span class="w-8"></span>
       </div>
 
       <form id="form-profile-settings" class="space-y-4">
@@ -2025,11 +2012,24 @@
         <button id="btn-close-share-modal" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
+      <!-- Invite Code -->
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Invite Code</div>
+          <span class="text-[10px] text-zinc-400">Share with co-editors</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="share-invite-code-display" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-white/15 font-mono text-sm font-bold tracking-widest text-teal-300 text-center select-all">------</div>
+          <button id="btn-copy-invite-code" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-200 min-h-[38px]">Copy</button>
+          <button id="btn-regen-invite-code" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-zinc-200 min-h-[38px]" title="Generate a new code">New</button>
+        </div>
+      </div>
+
       <!-- Collaborators / Users -->
       <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Trip Collaborators</div>
         <form id="form-add-user" class="flex items-center gap-1.5">
-          <input id="new-user-name" type="email" placeholder="Email address (e.g., partner@gmail.com)" required class="flex-1 min-w-0 px-2.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white min-h-[40px]" />
+          <input id="new-user-name" type="text" placeholder="Collaborator name (e.g., Sarah)" required class="flex-1 min-w-0 px-2.5 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-white min-h-[40px]" />
           <select id="new-user-role" class="px-2 py-2 text-base sm:text-xs bg-zinc-950 border border-white/15 rounded-xl text-zinc-200 min-h-[40px]">
             <option value="editor">Editor</option>
             <option value="viewer">Viewer</option>
@@ -2129,7 +2129,7 @@
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-white">Edit Shopping Item</h3>
-        <button id="btn-close-edit-shop" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-full hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button id="btn-close-edit-shop" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white flex items-center justify-center transition" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="form-edit-shop" class="space-y-3">
         <input type="hidden" id="esh-id" />
@@ -2157,9 +2157,12 @@
           <span class="text-zinc-400">Converted US$</span>
           <span id="esh-usd-preview" class="font-bold text-pink-300">$0.00 USD</span>
         </div>
-        <div class="flex justify-end gap-2 pt-1">
-          <button id="btn-cancel-edit-shop" type="button" class="px-4 py-2 rounded-xl border border-white/15 text-xs text-zinc-300 min-h-[44px]">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold min-h-[44px]">Save</button>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="btn-delete-edit-shop" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300 inline-flex items-center gap-1.5 min-h-[44px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Delete</span></button>
+          <div class="flex items-center gap-2">
+            <button id="btn-cancel-edit-shop" type="button" class="px-4 py-2 rounded-xl border border-white/15 text-xs text-zinc-300 min-h-[44px]">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold min-h-[44px]">Save</button>
+          </div>
         </div>
       </form>
     </div>
@@ -3577,7 +3580,10 @@
                               <button type="button" ${state.guestMode ? 'disabled' : ''} data-action="cycle-stop-status" data-day-id="${day.id}" data-stop-id="${stop.id}" class="px-2.5 py-1 rounded-full border text-[11px] font-semibold transition ${statusPill}" title="Tap to cycle: Planned → Booked → Done">
                                 ${status}
                               </button>
-                              <button type="button" data-action="delete-stop" data-day-id="${day.id}" data-stop-id="${stop.id}" class="edit-only no-print w-7 h-7 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/15 hidden sm:flex items-center justify-center transition" title="Delete activity">
+                              <button type="button" data-action="open-edit-stop" data-day-id="${day.id}" data-stop-id="${stop.id}" class="edit-only no-print w-7 h-7 rounded-lg text-zinc-500 hover:text-sky-300 hover:bg-white/10 hidden md:flex items-center justify-center transition" title="Edit activity">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                              </button>
+                              <button type="button" data-action="delete-stop" data-day-id="${day.id}" data-stop-id="${stop.id}" class="edit-only no-print w-7 h-7 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/15 hidden md:flex items-center justify-center transition" title="Delete activity">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                               </button>
                               <button type="button" data-drag-handle="stop" class="edit-only no-print w-7 h-7 rounded-lg text-zinc-500 hover:text-orange-400 hover:bg-white/10 flex items-center justify-center cursor-grab active:cursor-grabbing transition" style="touch-action:none" title="Hold &amp; drag to reorder">
@@ -3649,6 +3655,10 @@
                     <input type="number" inputmode="decimal" min="0" value="${Number(b.costUsd) || 0}" ${state.guestMode ? 'disabled' : ''} data-action="edit-booking-cost" data-booking-id="${b.id}" class="w-16 bg-transparent text-base sm:text-sm font-bold text-white focus:outline-none text-right" />
                   </div>
                   <button type="button" ${state.guestMode ? 'disabled' : ''} data-action="toggle-booking-status" data-booking-id="${b.id}" class="px-3 py-1.5 rounded-full text-[11px] font-semibold min-h-[32px] ${b.status === 'Booked' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">${escapeHtml(b.status)}</button>
+                  <div class="hidden md:flex items-center gap-0.5 edit-only no-print">
+                    <button type="button" data-action="open-edit-booking" data-booking-id="${b.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-sky-300 hover:bg-white/5 transition" title="Edit booking"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" data-action="delete-booking" data-booking-id="${b.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition" title="Delete booking"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3685,6 +3695,10 @@
                     <div class="font-bold text-white">$${Number(fx.usd).toLocaleString()} → <span class="text-teal-300">${fx.toCurrency === 'IDR' ? 'Rp ' : 'RM '}${Number(fx.received).toLocaleString()}</span></div>
                     <div class="text-[11px] text-zinc-400 mt-0.5">${escapeHtml(fx.date)} · Rate: ${effRate.toLocaleString()} ${fx.note ? '· ' + escapeHtml(fx.note) : ''}</div>
                   </div>
+                  <div class="hidden md:flex items-center gap-0.5 edit-only no-print shrink-0">
+                    <button type="button" data-action="open-edit-fx" data-fx-id="${fx.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-sky-300 hover:bg-white/5 transition" title="Edit exchange"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" data-action="delete-fx" data-fx-id="${fx.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition" title="Delete exchange"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
                 </div>
               </div>
             `;
@@ -3716,9 +3730,15 @@
                     </div>
                     <div class="font-semibold text-white text-sm mt-1 truncate">${escapeHtml(ex.desc)}</div>
                   </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-bold text-orange-300 text-sm">$${usd.toFixed(2)}</div>
-                    <div class="text-[10px] text-zinc-400">${origPrefix}${Number(ex.amount).toLocaleString()}</div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="text-right">
+                      <div class="font-bold text-orange-300 text-sm">$${usd.toFixed(2)}</div>
+                      <div class="text-[10px] text-zinc-400">${origPrefix}${Number(ex.amount).toLocaleString()}</div>
+                    </div>
+                    <div class="hidden md:flex items-center gap-0.5 edit-only no-print">
+                      <button type="button" data-action="open-edit-expense" data-exp-id="${ex.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-sky-300 hover:bg-white/5 transition" title="Edit expense"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                      <button type="button" data-action="delete-expense" data-exp-id="${ex.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition" title="Delete expense"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -3747,7 +3767,13 @@
               <div class="font-semibold text-white mt-1 truncate">${escapeHtml(b.name)}</div>
               <div class="text-[11px] text-zinc-400">${escapeHtml(b.dates)}</div>
             </div>
-            <div class="font-bold text-teal-300 text-sm shrink-0">$${Number(b.costUsd).toLocaleString()}</div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="font-bold text-teal-300 text-sm">$${Number(b.costUsd).toLocaleString()}</div>
+              <div class="hidden md:flex items-center gap-0.5 edit-only no-print">
+                <button type="button" data-action="open-edit-booking" data-booking-id="${b.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-sky-300 hover:bg-white/5 transition" title="Edit booking"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-action="delete-booking" data-booking-id="${b.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition" title="Delete booking"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
           </div>
         </div>
       `).join('');
@@ -3960,7 +3986,7 @@
                       ${parts.sub ? `<div class="text-[11px] ${item.done ? 'text-zinc-600' : 'text-zinc-400'} mt-0.5">${escapeHtml(parts.sub)}</div>` : ''}
                     </div>
                   </label>
-                  <div class="flex items-center gap-1 shrink-0 edit-only no-print">
+                  <div class="hidden md:flex items-center gap-1 shrink-0 edit-only no-print">
                     <button type="button" data-action="open-edit-task" data-check-id="${item.id}" class="p-1.5 rounded-lg text-zinc-500 hover:text-sky-300 hover:bg-white/5 transition" title="Edit task"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                     <button type="button" data-action="delete-check" data-check-id="${item.id}" class="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-white/5 transition" title="Delete task"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                   </div>
@@ -3992,9 +4018,15 @@
                       <div class="text-[11px] text-zinc-400">${escapeHtml(sh.store || 'General')} ${sh.bought && sh.linkedExpenseId ? '· <span class="text-teal-300">Logged to Expenses</span>' : ''}</div>
                     </div>
                   </div>
-                  <div class="text-right shrink-0">
-                    <span class="text-xs font-bold text-pink-300 bg-pink-500/10 border border-pink-500/25 px-2.5 py-0.5 rounded-lg inline-block">$${Number(sh.costUsd) || 0}</span>
-                    ${sh.origCurr && sh.origCurr !== 'USD' && sh.origAmount ? `<div class="text-[10px] text-zinc-400 mt-0.5">${sh.origCurr} ${Number(sh.origAmount).toLocaleString()}</div>` : ''}
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="text-right">
+                      <span class="text-xs font-bold text-pink-300 bg-pink-500/10 border border-pink-500/25 px-2.5 py-0.5 rounded-lg inline-block">$${Number(sh.costUsd) || 0}</span>
+                      ${sh.origCurr && sh.origCurr !== 'USD' && sh.origAmount ? `<div class="text-[10px] text-zinc-400 mt-0.5">${sh.origCurr} ${Number(sh.origAmount).toLocaleString()}</div>` : ''}
+                    </div>
+                    <div class="hidden md:flex items-center gap-0.5 edit-only no-print">
+                      <button type="button" data-action="open-edit-shop" data-shop-id="${sh.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-sky-300 hover:bg-white/5 transition" title="Edit item"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                      <button type="button" data-action="delete-shop" data-shop-id="${sh.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition" title="Delete item"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -4115,7 +4147,7 @@
       const isPhoto = typeof coverSource === 'string' && (coverSource.startsWith('http') || coverSource.startsWith('data:'));
       if (bgEl && cardEl) {
         if (isPhoto) {
-          cardEl.className = 'relative overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 px-3.5 py-3.5 sm:p-6 min-h-[168px] sm:min-h-[245px] flex flex-col justify-between gap-3 sm:gap-4 shadow-2xl';
+          cardEl.className = 'relative overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 px-3.5 py-3.5 sm:p-6 min-h-[225px] sm:min-h-[255px] flex flex-col justify-between gap-3 sm:gap-4 shadow-2xl';
           bgEl.onerror = () => {
             if (defaultPhoto && bgEl.src !== defaultPhoto) { bgEl.src = defaultPhoto; }
             else { bgEl.classList.add('hidden'); }
@@ -4126,7 +4158,7 @@
           bgEl.removeAttribute('src');
           bgEl.classList.add('hidden');
           const pal = HERO_PALETTES[(Number(coverSource) || 0) % HERO_PALETTES.length];
-          cardEl.className = `relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br ${pal} bg-zinc-950 backdrop-blur-xl px-3.5 py-3.5 sm:p-6 min-h-[168px] sm:min-h-[245px] flex flex-col justify-between gap-3 sm:gap-4 shadow-2xl`;
+          cardEl.className = `relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br ${pal} bg-zinc-950 backdrop-blur-xl px-3.5 py-3.5 sm:p-6 min-h-[225px] sm:min-h-[255px] flex flex-col justify-between gap-3 sm:gap-4 shadow-2xl`;
         }
       }
     }
@@ -7194,16 +7226,6 @@
     })();
     let pendingNewTripAfterAuth = false;
     const triggerNewTripModal = () => {
-      if (!currentAuthUser) {
-        pendingNewTripAfterAuth = true;
-        const msgEl = document.getElementById('auth-msg');
-        if (msgEl) {
-          msgEl.textContent = 'Sign in with Google to create and save your own private trips.';
-          msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-orange-500/15 text-orange-200 border border-orange-500/30';
-        }
-        openAuthModal();
-        return;
-      }
       openTripsModal();
       setTimeout(() => document.getElementById('nt-title')?.focus(), 120);
     };
@@ -7532,14 +7554,43 @@
         else localStorage.removeItem(PENDING_INVITE_KEY);
       } catch (e) {}
     }
+    function generateInviteCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+    function ensureTripInviteCode() {
+      if (!state.inviteCode) {
+        state.inviteCode = generateInviteCode();
+        saveState();
+      }
+      const disp = document.getElementById('share-invite-code-display');
+      if (disp) disp.textContent = state.inviteCode;
+      return state.inviteCode;
+    }
+    document.getElementById('btn-share-open')?.addEventListener('click', () => { ensureTripInviteCode(); });
+    document.getElementById('btn-compact-share')?.addEventListener('click', () => { ensureTripInviteCode(); });
+    document.getElementById('btn-copy-invite-code')?.addEventListener('click', async () => {
+      const code = ensureTripInviteCode();
+      try { await navigator.clipboard.writeText(code); showToast(`Invite code ${code} copied!`); }
+      catch (e) { fallbackCopy(code); showToast(`Invite code ${code} copied!`); }
+    });
+    document.getElementById('btn-regen-invite-code')?.addEventListener('click', async () => {
+      state.inviteCode = generateInviteCode();
+      saveState();
+      ensureTripInviteCode();
+      await pushToSupabase();
+      showToast(`New invite code: ${state.inviteCode}`);
+    });
+
     async function acceptPendingInvite(inv) {
       if (!inv || !inv.tripId) return;
       const cfg = getSyncConfig();
       const verifyWrap = document.getElementById('invite-verify-wrap');
-      const emailInput = document.getElementById('invite-email-input');
+      const codeInput = document.getElementById('invite-code-input');
       const verifyMsg = document.getElementById('invite-verify-msg');
-      const enteredEmail = (emailInput?.value || '').trim().toLowerCase();
-      const authEmail = (currentAuthUser?.email || '').trim().toLowerCase();
+      const enteredCode = (codeInput?.value || '').trim().toUpperCase();
       let remoteData = null;
       try {
         const client = ensureAuthClient() || window.supabase?.createClient(inv.url || cfg.url, inv.anonKey || cfg.anonKey);
@@ -7557,33 +7608,21 @@
           return;
         }
       }
-      const remoteCollabs = (remoteData?.collaborators || []).filter(c => c.role !== 'owner' && c.email).map(c => ({ email: c.email.trim().toLowerCase(), role: c.role || 'editor' }));
-      const payloadCollabs = (inv.invitedEmails || []).map(e => ({ email: String(e).trim().toLowerCase(), role: inv.role || 'editor' }));
-      const invitedList = remoteCollabs.length ? remoteCollabs : payloadCollabs;
-      let assignedRole = inv.role || 'editor';
-      if (invitedList.length > 0) {
-        if (!authEmail) {
-          if (verifyWrap) verifyWrap.classList.remove('hidden');
-          if (verifyMsg) {
-            verifyMsg.textContent = 'Please sign in with Google using the invited Gmail address.';
-            verifyMsg.classList.remove('hidden');
-          }
-          openAuthModal();
-          return;
+      const expectedCode = String(remoteData?.inviteCode || inv.inviteCode || '').trim().toUpperCase();
+      if (expectedCode && enteredCode !== expectedCode) {
+        if (verifyWrap) verifyWrap.classList.remove('hidden');
+        if (verifyMsg) {
+          verifyMsg.textContent = enteredCode
+            ? 'Incorrect invite code. Please check the 6-character code from the trip owner.'
+            : 'Please enter the 6-character invite code shared by the trip owner.';
+          verifyMsg.classList.remove('hidden');
         }
-        const match = invitedList.find(c => c.email === authEmail);
-        if (!match) {
-          if (verifyWrap) verifyWrap.classList.remove('hidden');
-          if (verifyMsg) {
-            verifyMsg.textContent = `Signed in as "${authEmail}", which is not on this trip's invite list. Please sign out and sign in with the invited Gmail.`;
-            verifyMsg.classList.remove('hidden');
-          }
-          return;
-        }
-        assignedRole = match.role || assignedRole;
+        codeInput?.focus();
+        return;
       }
+      let assignedRole = inv.role || 'editor';
       if (verifyMsg) verifyMsg.classList.add('hidden');
-      const userName = loadUserProfile().displayName || currentAuthUser?.user_metadata?.full_name || currentAuthUser?.email?.split('@')[0] || enteredEmail.split('@')[0] || inv.userName || 'Collaborator';
+      const userName = loadUserProfile().displayName || inv.userName || 'Collaborator';
       setSyncConfig({
         ...cfg,
         url: inv.url || cfg.url,
@@ -7628,7 +7667,7 @@
       const body = document.getElementById('home-trips-body');
       const bottomBar = document.getElementById('home-bottom-bar');
       // Never block existing/new local trips behind a mandatory login wall; only show full gate for signed-out invitees
-      const showGate = !currentAuthUser && !gateSkipped && !!inv;
+      const showGate = false;
       if (gate) gate.classList.toggle('hidden', !showGate);
       if (body) body.classList.toggle('hidden', showGate);
       if (bottomBar && document.getElementById('app')?.classList.contains('hidden')) {
@@ -7649,9 +7688,7 @@
           const titleEl = document.getElementById('home-invite-title');
           const subEl = document.getElementById('home-invite-sub');
           if (titleEl) titleEl.textContent = `Invited to "${inv.tripTitle || 'Shared Trip'}"`;
-          if (subEl) subEl.textContent = currentAuthUser
-            ? `Signed in as ${currentAuthUser.email || 'traveler'} — tap Accept & Join to verify your invite.`
-            : 'Sign in with Google or tap Accept & Join to verify your invited email.';
+          if (subEl) subEl.textContent = 'Enter the 6-character invite code from the trip owner to join & co-edit.';
           document.getElementById('btn-invite-signin')?.classList.toggle('hidden', !!currentAuthUser);
           document.getElementById('btn-invite-join')?.classList.remove('hidden');
         } else {
@@ -7685,7 +7722,7 @@
       if (!supaClient) await initSupabaseSync(false);
       await pushToSupabase();
       const meta = getActiveTripMeta() || {};
-      const invitedEmails = (state.collaborators || []).filter(c => c.role !== 'owner' && c.email).map(c => c.email.trim().toLowerCase());
+      const inviteCode = ensureTripInviteCode();
       const invPayload = {
         url: cfg.url,
         anonKey: cfg.anonKey,
@@ -7695,7 +7732,7 @@
         datesText: meta.datesText || '',
         coverBg: (meta.coverBg && meta.coverBg !== '0') ? meta.coverBg : (roomId === 'bali-kl-2026' ? PRESET_COVER_PHOTOS[0].url : '0'),
         role: 'editor',
-        invitedEmails
+        inviteCode
       };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(invPayload))));
       const base = window.location.origin.startsWith('http')
@@ -7734,9 +7771,16 @@
       if (supaClient) { attachAuthListener(supaClient); return supaClient; }
       if (window.supabase) {
         const cfg = loadSyncCfg();
-        if (cfg.url && cfg.anonKey) {
-          supaClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
-            auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+        const url = cfg.url || DEFAULT_SYNC_CFG.url;
+        const anonKey = cfg.anonKey || DEFAULT_SYNC_CFG.anonKey;
+        if (url && anonKey) {
+          supaClient = window.supabase.createClient(url, anonKey, {
+            auth: {
+              detectSessionInUrl: true,
+              persistSession: true,
+              autoRefreshToken: true,
+              lock: async (_name, _acquireTimeout, fn) => await fn()
+            }
           });
           attachAuthListener(supaClient);
         }
@@ -7790,6 +7834,8 @@
     document.getElementById('btn-close-auth-modal')?.addEventListener('click', () => closeModal('modal-auth'));
 
     async function startOAuthLogin(provider) {
+      const cfg = loadSyncCfg();
+      if (cfg.disconnected) setSyncConfig({ ...cfg, url: DEFAULT_SYNC_CFG.url, anonKey: DEFAULT_SYNC_CFG.anonKey, disconnected: false });
       const client = ensureAuthClient();
       const msgEl = document.getElementById('auth-msg');
       if (!client) {
@@ -7834,14 +7880,68 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       if (window.lucide) window.lucide.createIcons();
+      const hashStr = window.location.hash ? window.location.hash.slice(1) : '';
+      const hashParams = new URLSearchParams(hashStr.includes('=') ? hashStr : '');
+      const searchParams = new URLSearchParams(window.location.search || '');
+      const authErr = hashParams.get('error_description') || hashParams.get('error') || searchParams.get('error_description') || searchParams.get('error');
+      const hasAccessToken = hashParams.get('access_token');
+      const hasRefreshToken = hashParams.get('refresh_token');
+      const hasCode = searchParams.get('code');
+
+      if (authErr) {
+        const msgEl = document.getElementById('auth-msg');
+        if (msgEl) {
+          msgEl.textContent = authErr;
+          msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+        }
+        openAuthModal();
+        history.replaceState(null, '', window.location.pathname);
+        return;
+      }
+
       const client = ensureAuthClient();
       if (!client) return;
       try {
+        let user = null;
         const { data } = await client.auth.getSession();
-        if (data?.session?.user) updateAuthUI(data.session.user);
-        else {
+        if (data?.session?.user) {
+          user = data.session.user;
+        } else if (hasAccessToken && hasRefreshToken) {
+          const { data: setRes, error: setErr } = await client.auth.setSession({
+            access_token: hasAccessToken,
+            refresh_token: hasRefreshToken
+          });
+          if (setRes?.session?.user) user = setRes.session.user;
+          else if (setErr) {
+            const msgEl = document.getElementById('auth-msg');
+            if (msgEl) {
+              msgEl.textContent = setErr.message || 'Sign-in session error.';
+              msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+            }
+            openAuthModal();
+          }
+        } else if (hasCode) {
+          const { data: exRes, error: exErr } = await client.auth.exchangeCodeForSession(hasCode);
+          if (exRes?.session?.user) user = exRes.session.user;
+          else if (exErr) {
+            const msgEl = document.getElementById('auth-msg');
+            if (msgEl) {
+              msgEl.textContent = exErr.message || 'Sign-in code exchange failed.';
+              msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+            }
+            openAuthModal();
+          }
+        }
+        if (!user) {
           const res = await client.auth.getUser();
-          if (res?.data?.user) updateAuthUI(res.data.user);
+          if (res?.data?.user) user = res.data.user;
+        }
+        if (user) {
+          updateAuthUI(user);
+          if (hasAccessToken || hasCode) {
+            history.replaceState(null, '', window.location.pathname);
+            showToast(`Signed in as ${user.email || user.user_metadata?.full_name || 'Google user'}`);
+          }
         }
       } catch (e) {}
     });
@@ -8129,6 +8229,21 @@
     let editingStopRef = null;
     document.getElementById('btn-close-edit-shop').addEventListener('click', () => closeModal('modal-edit-shop'));
     document.getElementById('btn-cancel-edit-shop').addEventListener('click', () => closeModal('modal-edit-shop'));
+    document.getElementById('btn-delete-edit-shop')?.addEventListener('click', () => {
+      const id = document.getElementById('esh-id').value;
+      const idx = state.shoppingList.findIndex(x => x.id === id);
+      if (idx > -1) {
+        const [removed] = state.shoppingList.splice(idx, 1);
+        saveState(); renderKPIs(); renderExpensesAndFx(); renderChecklist();
+        if (window.lucide) window.lucide.createIcons();
+        closeModal('modal-edit-shop');
+        showUndoToast(`Deleted "${removed.item || 'Item'}"`, () => {
+          state.shoppingList.splice(Math.min(idx, state.shoppingList.length), 0, removed);
+          saveState(); renderKPIs(); renderExpensesAndFx(); renderChecklist();
+          if (window.lucide) window.lucide.createIcons();
+        });
+      }
+    });
     document.getElementById('form-edit-shop').addEventListener('submit', (e) => {
       e.preventDefault();
       const sh = state.shoppingList.find(x => x.id === document.getElementById('esh-id').value);
