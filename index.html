@@ -279,6 +279,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="btn-home-theme-toggle" type="button" class="w-9 h-9 min-w-[36px] min-h-[36px] shrink-0 rounded-full glass hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition" title="Toggle Dark / Frosted Glass"><i data-lucide="sun-moon" class="w-4 h-4"></i></button>
+          <button id="btn-home-quick-signin" type="button" class="glass px-3 h-9 rounded-full inline-flex items-center gap-1.5 text-xs font-bold text-orange-300 border border-orange-400/35 hover:bg-orange-500/15 transition shrink-0"><i data-lucide="user" class="w-3.5 h-3.5"></i><span>Sign In</span></button>
           <button id="btn-home-refresh" type="button" class="w-9 h-9 min-w-[36px] min-h-[36px] shrink-0 rounded-full glass hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition" title="Refresh app">
             <i data-lucide="rotate-cw" class="w-4 h-4"></i>
           </button>
@@ -1360,15 +1361,30 @@
             <i data-lucide="user-check" class="w-5 h-5"></i>
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-[11px] text-emerald-300 font-semibold">Signed in</div>
+            <div class="text-[11px] text-emerald-300 font-semibold">Signed in &amp; Cloud Synced</div>
             <div id="auth-user-email" class="text-sm font-bold text-white truncate"></div>
           </div>
         </div>
+        <button id="btn-auth-sync-now" type="button" class="w-full py-2.5 rounded-2xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/35 text-teal-200 text-xs font-bold min-h-[44px] inline-flex items-center justify-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Sync My Trips Now</span></button>
         <button id="btn-auth-signout" type="button" class="w-full py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 text-xs font-bold min-h-[44px]">Sign Out</button>
         <button id="btn-auth-delete-account" type="button" class="w-full py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold min-h-[44px] inline-flex items-center justify-center gap-1.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Delete Account &amp; Profile</span></button>
       </div>
 
       <div id="auth-oauth-wrap" class="space-y-3">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-zinc-950 border border-white/10">
+          <button id="btn-auth-tab-login" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white transition">Sign In</button>
+          <button id="btn-auth-tab-signup" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">Create Account</button>
+        </div>
+        <form id="form-auth-email" class="space-y-2.5">
+          <input id="auth-email-input" type="email" required placeholder="Email address" class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+          <input id="auth-password-input" type="password" required minlength="6" placeholder="Password (min 6 characters)" class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-orange-400" />
+          <button id="btn-auth-email-submit" type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg min-h-[44px] transition">Sign In</button>
+        </form>
+        <div class="flex items-center gap-2 text-[11px] text-zinc-500">
+          <div class="flex-1 h-px bg-white/10"></div>
+          <span>or</span>
+          <div class="flex-1 h-px bg-white/10"></div>
+        </div>
         <button id="btn-auth-google" type="button" class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 text-xs sm:text-sm font-bold shadow-lg inline-flex items-center justify-center gap-2.5 min-h-[48px] transition active:scale-[0.98]">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
@@ -1499,6 +1515,21 @@
         <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/25 min-h-[48px] transition">Save Changes</button>
       </form>
       <div class="pt-3 border-t border-white/10 space-y-2">
+        <button id="btn-prof-open-auth" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-100 flex items-center justify-center gap-2 min-h-[44px] transition">
+          <i data-lucide="cloud" class="w-3.5 h-3.5 text-teal-400"></i>
+          <span id="prof-auth-btn-label">Sign in with Google to Save Trips</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-prof-export-backup" type="button" class="py-2 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 min-h-[40px] transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>Export Backup</span>
+          </button>
+          <button id="btn-prof-import-backup" type="button" class="py-2 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 min-h-[40px] transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span>Import Backup</span>
+          </button>
+        </div>
+        <input id="prof-import-file" type="file" accept=".json,application/json" class="hidden" />
         <button id="btn-prof-signout" type="button" class="hidden w-full py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-100 flex items-center justify-center gap-2 min-h-[44px] transition">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           <span>Sign Out</span>
@@ -1700,7 +1731,7 @@
                 <input id="act-flt-ret-no" type="text" placeholder="OD295" class="w-full px-2.5 py-2 text-base sm:text-sm uppercase bg-zinc-950 border border-white/15 rounded-xl text-white" />
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-3 gap-2">
               <div>
                 <label class="block text-[11px] text-zinc-400 mb-1">Departure</label>
                 <input id="act-flt-ret-time" type="text" placeholder="10:00" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
@@ -1709,7 +1740,26 @@
                 <label class="block text-[11px] text-zinc-400 mb-1">Arrival</label>
                 <input id="act-flt-ret-arr" type="text" placeholder="13:00" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
               </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Duration</label>
+                <input id="act-flt-ret-dur" type="text" placeholder="4h 25m" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+              </div>
             </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Airline</label>
+                <input id="act-flt-ret-airline" type="text" placeholder="Batik Air" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Terminal / Gate</label>
+                <input id="act-flt-ret-term" type="text" placeholder="T1 → T1" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Aircraft / Baggage</label>
+                <input id="act-flt-ret-craft" type="text" placeholder="B737 · 20kg" class="w-full px-2.5 py-2 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-xl text-white" />
+              </div>
+            </div>
+            <div id="act-flt-ret-hint" class="hidden text-[11px] text-teal-300/90 pt-0.5"></div>
           </div>
         </div>
 
@@ -2602,6 +2652,7 @@
     }
     function saveTripsRegistry(list) {
       try { localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(list)); } catch (e) {}
+      if (typeof pushUserRegistryToCloud === 'function') pushUserRegistryToCloud(list);
     }
     function getActiveTripId() {
       const id = localStorage.getItem(ACTIVE_TRIP_KEY);
@@ -2637,7 +2688,8 @@
           pillDay: wd,
           date: `${wd}, ${mo} ${dt}`,
           phase: 'custom',
-          phaseLabel: meta.route || meta.title,
+          phaseLabel: '',
+          customTitle: '',
           lodging: 'TBD',
           stops: []
         });
@@ -3710,6 +3762,35 @@
 
       const FULL_WEEKDAYS = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
 
+      function computeAutoDayTitle(day, dayIdx) {
+        if (day.customTitle && String(day.customTitle).trim()) return String(day.customTitle).trim();
+        const stops = Array.isArray(day.stops) ? day.stops : [];
+        if (stops.length) {
+          const parts = [];
+          const flt = stops.find(s => s.cat === 'flight');
+          if (flt) {
+            const fc = flt.flightMeta?.fromCode, tc = flt.flightMeta?.toCode;
+            parts.push(fc && tc ? `${fc} → ${tc}` : String(flt.title || 'Flight').replace(/^Fly\s+/i, '').replace(/\s*\([^)]*\)$/, '').trim());
+          }
+          const htl = stops.find(s => s.cat === 'hotel');
+          if (htl && parts.length < 2) {
+            const hName = String(htl.title || 'Stay').replace(/^(Check-in|Check-out):\s*/i, '').trim();
+            if (hName) parts.push(htl.hotelMeta?.isCheckOut ? `Check-out ${hName}` : hName);
+          }
+          for (const s of stops) {
+            if (parts.length >= 2) break;
+            if (s.cat === 'flight' || s.cat === 'hotel') continue;
+            const t = String(s.title || '').trim();
+            if (t && !parts.includes(t)) parts.push(t);
+          }
+          if (parts.length) return parts.join(' · ');
+        }
+        const rawDateStr = String(day.date || '');
+        const dotSplit = rawDateStr.split('·');
+        if (dotSplit.length > 1) return dotSplit.slice(1).join('·').trim();
+        return 'Open Day';
+      }
+
       container.innerHTML = displayDays.map((day, dayIdx) => {
         const dayEst = day.stops.reduce((acc, s) => acc + (Number(s.costUsd) || 0), 0);
         const shortParts = String(day.shortDate || '').trim().split(/\s+/);
@@ -3718,11 +3799,12 @@
         const rawDateStr = String(day.date || '');
         const dotSplit = rawDateStr.split('·');
         const leftDatePart = dotSplit[0] ? dotSplit[0].trim() : '';
-        const destTitle = dotSplit.length > 1 ? dotSplit.slice(1).join('·').trim() : (day.phaseLabel || rawDateStr || `Day ${dayIdx + 1}`);
+        const destTitle = computeAutoDayTitle(day, dayIdx);
         const wkMatch = leftDatePart.match(/^([A-Za-z]{3})/);
         const wkAbbr = wkMatch ? wkMatch[1] : (day.pillDay || '');
         const weekdayFull = FULL_WEEKDAYS[wkAbbr] || wkAbbr;
         const safeDayId = String(day.id || dayIdx).replace(/[^a-zA-Z0-9_-]/g, '');
+        const subMetaLabel = (day.phaseLabel && day.phaseLabel.toLowerCase() !== String(state.tripMeta?.route || '').toLowerCase() && day.phaseLabel.toLowerCase() !== String(state.tripMeta?.title || '').toLowerCase()) ? `${escapeHtml(day.phaseLabel)} · ` : '';
 
         const inlineHeader = `
             <div class="pt-2 pb-1 flex items-start gap-3.5">
@@ -3734,7 +3816,7 @@
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 flex-wrap min-w-0">
                     <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-[0_0_12px_rgba(249,115,22,0.45)] shrink-0">Day ${dayIdx + 1}</span>
-                    <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400 leading-tight">${escapeHtml(day.phaseLabel || '')} · ${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
+                    <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400 leading-tight">${subMetaLabel}${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
                   </div>
                   <span class="personal-budget-el inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-medium text-zinc-300 shrink-0">
                     <span class="text-zinc-400">Day Total</span>
@@ -3742,7 +3824,17 @@
                     <span class="font-bold text-teal-300">$${dayEst.toLocaleString()}</span>
                   </span>
                 </div>
-                <h2 class="text-lg sm:text-xl tracking-tight text-white leading-snug break-words"><span class="font-extrabold">${escapeHtml(destTitle)}</span>${weekdayFull ? ` <span class="font-light text-zinc-300">· ${escapeHtml(weekdayFull)}</span>` : ''}</h2>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="day-title-display-${safeDayId}" class="text-lg sm:text-xl tracking-tight text-white leading-snug break-words inline-flex items-center gap-1.5 flex-wrap">
+                    <span class="font-extrabold">${escapeHtml(destTitle)}</span>${weekdayFull ? ` <span class="font-light text-zinc-300">· ${escapeHtml(weekdayFull)}</span>` : ''}
+                    <button type="button" data-action="edit-day-title" data-day-id="${day.id}" class="edit-only no-print p-1 rounded-lg text-zinc-400 hover:text-orange-400 hover:bg-white/10 transition inline-flex items-center justify-center" title="Edit day title"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  </h2>
+                  <div id="day-title-edit-${safeDayId}" class="hidden items-center gap-1.5 w-full max-w-md pt-0.5">
+                    <input id="day-title-input-${safeDayId}" type="text" value="${escapeHtml(day.customTitle || '')}" placeholder="Auto: ${escapeHtml(destTitle)} (clear for auto)" class="flex-1 min-w-0 px-2.5 py-1.5 text-sm bg-zinc-950 border border-white/20 rounded-xl text-white focus:outline-none focus:border-orange-400" />
+                    <button type="button" data-action="save-day-title" data-day-id="${day.id}" class="px-2.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold shrink-0">Save</button>
+                    <button type="button" data-action="cancel-day-title" data-day-id="${day.id}" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 text-xs font-semibold shrink-0">Cancel</button>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="h-px w-full bg-gradient-to-r from-teal-400/75 via-orange-400/50 to-transparent"></div>`;
@@ -4577,6 +4669,28 @@
           openModal('modal-stop-cost');
           updateUsdPreviews();
         }
+      } else if (action === 'edit-day-title') {
+        const safeId = String(actEl.dataset.dayId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        document.getElementById(`day-title-display-${safeId}`)?.classList.add('hidden');
+        const editWrap = document.getElementById(`day-title-edit-${safeId}`);
+        if (editWrap) { editWrap.classList.remove('hidden'); editWrap.classList.add('flex'); }
+        const inp = document.getElementById(`day-title-input-${safeId}`);
+        if (inp) { inp.focus(); inp.select(); }
+      } else if (action === 'save-day-title') {
+        const dId = actEl.dataset.dayId;
+        const safeId = String(dId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        const day = state.days.find(d => d.id === dId);
+        const inp = document.getElementById(`day-title-input-${safeId}`);
+        if (day && inp) {
+          day.customTitle = inp.value.trim();
+          saveState(); renderDays(); if (window.lucide) window.lucide.createIcons();
+          showToast(day.customTitle ? 'Day title updated' : 'Reverted to auto title');
+        }
+      } else if (action === 'cancel-day-title') {
+        const safeId = String(actEl.dataset.dayId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        document.getElementById(`day-title-edit-${safeId}`)?.classList.add('hidden');
+        document.getElementById(`day-title-edit-${safeId}`)?.classList.remove('flex');
+        document.getElementById(`day-title-display-${safeId}`)?.classList.remove('hidden');
       } else if (action === 'open-add-act') {
         openActivityPicker(actEl.dataset.dayId);
       } else if (action === 'rate-stop') {
@@ -5257,6 +5371,12 @@
             const rNo = (document.getElementById('act-flt-ret-no')?.value.trim() || '').toUpperCase();
             const rTime = document.getElementById('act-flt-ret-time')?.value.trim() || '10:00';
             const rArr = document.getElementById('act-flt-ret-arr')?.value.trim() || '—';
+            const rDur = document.getElementById('act-flt-ret-dur')?.value.trim() || '—';
+            const rAir = document.getElementById('act-flt-ret-airline')?.value.trim() || extraMeta.flightMeta?.airline || '—';
+            const rTermRaw = document.getElementById('act-flt-ret-term')?.value.trim() || '';
+            const rTermParts = rTermRaw.split(/→|->/).map(s => s.trim());
+            const rCraftRaw = document.getElementById('act-flt-ret-craft')?.value.trim() || '';
+            const rCraftParts = rCraftRaw.split(/·/).map(s => s.trim());
             const ra1 = AIRPORT_DB[rFrom], ra2 = AIRPORT_DB[rTo];
             const rTzD = (ra1 && ra2) ? (ra2.tz - ra1.tz) : 0;
             if (retDay) {
@@ -5270,16 +5390,16 @@
                 costUsd: 0, origAmount: 0, origCurr: cur,
                 status: 'Planned', booked: false, rating: 0,
                 flightMeta: {
-                  flightNo: rNo, fromCode: rFrom, fromName: ra1?.name || rFrom, fromTerm: '',
+                  flightNo: rNo, fromCode: rFrom, fromName: ra1?.name || rFrom, fromTerm: rTermParts[0] || '',
                   depTime: rTime, depDate: retDay.shortDate || '',
-                  toCode: rTo, toName: ra2?.name || rTo, toTerm: '',
+                  toCode: rTo, toName: ra2?.name || rTo, toTerm: rTermParts[1] || '',
                   arrTime: rArr, arrDate: retDay.shortDate || '',
-                  duration: '—',
+                  duration: rDur,
                   tzDiff: rTzD === 0 ? 'Same timezone' : `${rTzD > 0 ? '+' : '-'} ${Math.abs(rTzD)} hrs`,
                   distance: (ra1 && ra2) ? `${calcDistanceKm(ra1, ra2).toLocaleString()} km` : '—',
-                  airline: extraMeta.flightMeta?.airline || '—',
-                  aircraft: extraMeta.flightMeta?.aircraft || '—',
-                  baggage: extraMeta.flightMeta?.baggage || '—'
+                  airline: rAir,
+                  aircraft: rCraftParts[0] || extraMeta.flightMeta?.aircraft || '—',
+                  baggage: rCraftParts[1] || extraMeta.flightMeta?.baggage || '—'
                 }
               });
               addedExtraLabel = ' + Return flight added';
@@ -8155,6 +8275,10 @@
       document.getElementById('btn-home-signout-mobile')?.classList.toggle('hidden', !user);
       document.getElementById('btn-home-signout-desktop')?.classList.toggle('hidden', !user);
       document.getElementById('btn-prof-signout')?.classList.toggle('hidden', !user);
+      document.getElementById('btn-home-quick-signin')?.classList.toggle('hidden', !!user);
+      const profAuthLbl = document.getElementById('prof-auth-btn-label');
+      if (profAuthLbl) profAuthLbl.textContent = user ? `Synced: ${user.email || 'Google Account'}` : 'Sign in with Google to Save Trips';
+      if (user && typeof syncUserRegistryFromCloud === 'function') syncUserRegistryFromCloud(user);
       const signedInView = document.getElementById('auth-signed-in-view');
       const oauthWrap = document.getElementById('auth-oauth-wrap');
       if (signedInView) {
@@ -8203,6 +8327,64 @@
       }
     }
     document.getElementById('btn-auth-google')?.addEventListener('click', () => startOAuthLogin('google'));
+    document.getElementById('btn-home-quick-signin')?.addEventListener('click', openAuthModal);
+    document.getElementById('btn-auth-sync-now')?.addEventListener('click', async () => {
+      if (!currentAuthUser) return;
+      showToast('Syncing trips...');
+      await syncUserRegistryFromCloud(currentAuthUser);
+      showToast('Trips synced');
+    });
+
+    function setAuthTabMode(mode) {
+      authMode = mode === 'signup' ? 'signup' : 'login';
+      const isSignup = authMode === 'signup';
+      const tLogin = document.getElementById('btn-auth-tab-login');
+      const tSignup = document.getElementById('btn-auth-tab-signup');
+      const subBtn = document.getElementById('btn-auth-email-submit');
+      if (tLogin) tLogin.className = `py-1.5 rounded-lg text-xs transition ${!isSignup ? 'font-bold bg-orange-500 text-white' : 'font-semibold text-zinc-400 hover:text-white'}`;
+      if (tSignup) tSignup.className = `py-1.5 rounded-lg text-xs transition ${isSignup ? 'font-bold bg-orange-500 text-white' : 'font-semibold text-zinc-400 hover:text-white'}`;
+      if (subBtn) subBtn.textContent = isSignup ? 'Create Account' : 'Sign In';
+      const msgEl = document.getElementById('auth-msg');
+      if (msgEl) msgEl.classList.add('hidden');
+    }
+    document.getElementById('btn-auth-tab-login')?.addEventListener('click', () => setAuthTabMode('login'));
+    document.getElementById('btn-auth-tab-signup')?.addEventListener('click', () => setAuthTabMode('signup'));
+
+    document.getElementById('form-auth-email')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email-input')?.value.trim();
+      const password = document.getElementById('auth-password-input')?.value || '';
+      const msgEl = document.getElementById('auth-msg');
+      const subBtn = document.getElementById('btn-auth-email-submit');
+      const client = ensureAuthClient();
+      if (!client || !email || !password) return;
+      if (subBtn) { subBtn.disabled = true; subBtn.textContent = authMode === 'signup' ? 'Creating...' : 'Signing in...'; }
+      try {
+        const res = authMode === 'signup'
+          ? await client.auth.signUp({ email, password })
+          : await client.auth.signInWithPassword({ email, password });
+        if (res.error) throw res.error;
+        if (res.data?.session?.user) {
+          updateAuthUI(res.data.session.user);
+          closeModal('modal-auth');
+          showToast(authMode === 'signup' ? 'Account created & signed in!' : 'Signed in!');
+        } else if (res.data?.user) {
+          if (msgEl) {
+            msgEl.textContent = 'Account created! Check your email for a confirmation link, then sign in.';
+            msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-emerald-500/20 text-emerald-200 border border-emerald-500/30';
+            msgEl.classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        if (msgEl) {
+          msgEl.textContent = err?.message || 'Authentication failed. Please check your email & password.';
+          msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+          msgEl.classList.remove('hidden');
+        }
+      } finally {
+        if (subBtn) { subBtn.disabled = false; subBtn.textContent = authMode === 'signup' ? 'Create Account' : 'Sign In'; }
+      }
+    });
 
     const handleSignOut = async () => {
       const client = ensureAuthClient();
@@ -9200,7 +9382,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261212-2205';
+    const APP_BUILD_VERSION = '20261212-2345';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
@@ -9292,16 +9474,17 @@
 
     function autoFillFlightFields(mode) {
       const isAct = mode === 'act';
-      const noEl = document.getElementById(isAct ? 'act-flt-no' : 'book-flt-no');
-      const fromEl = document.getElementById(isAct ? 'act-flt-from' : 'book-flt-from');
-      const toEl = document.getElementById(isAct ? 'act-flt-to' : 'book-flt-to');
-      const airlineEl = document.getElementById(isAct ? 'act-flt-airline' : 'book-flt-airline');
-      const arrEl = document.getElementById(isAct ? 'act-flt-arr' : 'book-flt-arr');
-      const depEl = document.getElementById(isAct ? 'act-time' : 'book-flt-dep');
-      const durEl = isAct ? document.getElementById('act-flt-dur') : null;
-      const termEl = document.getElementById(isAct ? 'act-flt-term' : 'book-flt-term');
-      const craftEl = document.getElementById(isAct ? 'act-flt-craft' : 'book-flt-craft');
-      const hintEl = document.getElementById(isAct ? 'act-flt-hint' : 'book-flt-hint');
+      const isRet = mode === 'act-ret';
+      const noEl = document.getElementById(isRet ? 'act-flt-ret-no' : (isAct ? 'act-flt-no' : 'book-flt-no'));
+      const fromEl = document.getElementById(isRet ? 'act-flt-ret-from' : (isAct ? 'act-flt-from' : 'book-flt-from'));
+      const toEl = document.getElementById(isRet ? 'act-flt-ret-to' : (isAct ? 'act-flt-to' : 'book-flt-to'));
+      const airlineEl = document.getElementById(isRet ? 'act-flt-ret-airline' : (isAct ? 'act-flt-airline' : 'book-flt-airline'));
+      const arrEl = document.getElementById(isRet ? 'act-flt-ret-arr' : (isAct ? 'act-flt-arr' : 'book-flt-arr'));
+      const depEl = document.getElementById(isRet ? 'act-flt-ret-time' : (isAct ? 'act-time' : 'book-flt-dep'));
+      const durEl = document.getElementById(isRet ? 'act-flt-ret-dur' : (isAct ? 'act-flt-dur' : ''));
+      const termEl = document.getElementById(isRet ? 'act-flt-ret-term' : (isAct ? 'act-flt-term' : 'book-flt-term'));
+      const craftEl = document.getElementById(isRet ? 'act-flt-ret-craft' : (isAct ? 'act-flt-craft' : 'book-flt-craft'));
+      const hintEl = document.getElementById(isRet ? 'act-flt-ret-hint' : (isAct ? 'act-flt-hint' : 'book-flt-hint'));
       if (!noEl || !hintEl) return;
 
       const clean = noEl.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -9330,7 +9513,7 @@
           if (titleEl) titleEl.value = `${match.from} → ${match.to} (${match.code})`;
           if (locEl) locEl.value = `${match.from} → ${match.to}`;
           syncAllTimePickerButtons();
-        } else {
+        } else if (!isRet) {
           const nameEl = document.getElementById('book-name');
           if (nameEl) nameEl.value = `${match.airline} ${match.code} (${match.from} → ${match.to})`;
         }
@@ -9351,7 +9534,119 @@
     }
     ['input', 'change'].forEach(evt => {
       document.getElementById('act-flt-no')?.addEventListener(evt, () => autoFillFlightFields('act'));
+      document.getElementById('act-flt-ret-no')?.addEventListener(evt, () => autoFillFlightFields('act-ret'));
       document.getElementById('book-flt-no')?.addEventListener(evt, () => autoFillFlightFields('book'));
+    });
+
+
+    let cloudRegSyncInFlight = false;
+    async function pushUserRegistryToCloud(list) {
+      const uid = currentAuthUser?.id;
+      const client = typeof ensureAuthClient === 'function' ? ensureAuthClient() : supaClient;
+      if (!uid || !client) return;
+      try {
+        const cleanList = (Array.isArray(list) ? list : loadTripsRegistry()).filter(t => t && !t.isDefault);
+        await client.from('trip_rooms').upsert({
+          id: 'gt_user_trips_' + uid,
+          data: { trips: cleanList, activeTripId, updatedAt: new Date().toISOString() },
+          updated_by: currentAuthUser.email || 'user',
+          updated_at: new Date().toISOString()
+        });
+      } catch (e) {}
+    }
+
+    async function syncUserRegistryFromCloud(user) {
+      if (!user?.id || cloudRegSyncInFlight) return;
+      const client = typeof ensureAuthClient === 'function' ? ensureAuthClient() : supaClient;
+      if (!client) return;
+      cloudRegSyncInFlight = true;
+      try {
+        const { data } = await client.from('trip_rooms').select('data').eq('id', 'gt_user_trips_' + user.id).maybeSingle();
+        const cloudTrips = Array.isArray(data?.data?.trips) ? data.data.trips.filter(t => t && t.id && !t.isDefault) : [];
+        const localTrips = loadTripsRegistry().filter(t => t && t.id && !t.isDefault);
+        const mergedMap = new Map();
+        cloudTrips.forEach(t => mergedMap.set(t.id, t));
+        localTrips.forEach(t => mergedMap.set(t.id, { ...(mergedMap.get(t.id) || {}), ...t }));
+        const merged = Array.from(mergedMap.values());
+        if (merged.length) {
+          localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(merged));
+          tripsRegistry = merged;
+          for (const t of merged) {
+            if (!localStorage.getItem(getTripStorageKey(t.id))) {
+              const { data: tRow } = await client.from('trip_rooms').select('data').eq('id', t.id).maybeSingle();
+              if (tRow?.data && Array.isArray(tRow.data.days)) {
+                localStorage.setItem(getTripStorageKey(t.id), JSON.stringify(tRow.data));
+              }
+            }
+          }
+          if (!merged.some(t => t.id === activeTripId)) {
+            activeTripId = merged[0].id;
+            setActiveTripId(activeTripId);
+            state = loadStateForTrip(activeTripId);
+          }
+          if (localTrips.length > cloudTrips.length) await pushUserRegistryToCloud(merged);
+          renderHomeTrips();
+          renderAll();
+          if (window.lucide) window.lucide.createIcons();
+        } else if (localTrips.length) {
+          await pushUserRegistryToCloud(localTrips);
+        }
+      } catch (e) {} finally {
+        cloudRegSyncInFlight = false;
+      }
+    }
+
+    document.getElementById('btn-prof-export-backup')?.addEventListener('click', () => {
+      const reg = loadTripsRegistry();
+      const tripsData = {};
+      reg.forEach(t => {
+        const raw = localStorage.getItem(getTripStorageKey(t.id));
+        if (raw) { try { tripsData[t.id] = JSON.parse(raw); } catch (e) {} }
+      });
+      const payload = { version: 1, exportedAt: new Date().toISOString(), registry: reg, activeTripId, tripsData };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `GoodTrips-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      showToast('Backup file downloaded');
+    });
+
+    document.getElementById('btn-prof-import-backup')?.addEventListener('click', () => {
+      document.getElementById('prof-import-file')?.click();
+    });
+    document.getElementById('prof-import-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed.registry) || !parsed.tripsData) throw new Error('Invalid backup');
+        const current = loadTripsRegistry().filter(t => t && !t.isDefault);
+        const map = new Map(current.map(t => [t.id, t]));
+        parsed.registry.forEach(t => { if (t && t.id && !t.isDefault) map.set(t.id, t); });
+        const nextReg = Array.from(map.values());
+        if (nextReg.length) {
+          Object.entries(parsed.tripsData).forEach(([id, data]) => {
+            if (data && Array.isArray(data.days)) localStorage.setItem(getTripStorageKey(id), JSON.stringify(data));
+          });
+          saveTripsRegistry(nextReg);
+          tripsRegistry = nextReg;
+          activeTripId = parsed.activeTripId && map.has(parsed.activeTripId) ? parsed.activeTripId : nextReg[0].id;
+          setActiveTripId(activeTripId);
+          state = loadStateForTrip(activeTripId);
+          renderHomeTrips();
+          renderAll();
+          closeModal('modal-profile-settings');
+          if (window.lucide) window.lucide.createIcons();
+          showToast('Trips restored from backup');
+        }
+      } catch (err) {
+        showToast('Could not read backup file');
+      } finally {
+        e.target.value = '';
+      }
     });
 
     renderAll();
