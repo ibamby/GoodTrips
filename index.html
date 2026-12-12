@@ -68,6 +68,117 @@
       .no-print { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
     }
+
+    /* Frosted Glass Light Theme */
+    html.light-theme body { background-color: #d8eef0 !important; color: #0f172a !important; }
+    html.light-theme #app-bg-layer {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(94, 234, 212, 0.55) 0%, transparent 52%),
+        radial-gradient(circle at 85% 20%, rgba(125, 211, 252, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 75% 78%, rgba(253, 213, 177, 0.72) 0%, transparent 55%),
+        radial-gradient(circle at 20% 85%, rgba(165, 243, 252, 0.55) 0%, transparent 50%),
+        linear-gradient(160deg, #cffafe 0%, #e0f2fe 42%, #f5e6d3 100%) !important;
+    }
+    html.light-theme #app-bg-scrim { background: rgba(255, 255, 255, 0.42) !important; }
+    html.light-theme #app-glow-1 { background-color: rgba(45, 212, 191, 0.25) !important; }
+    html.light-theme #app-glow-2 { background-color: rgba(251, 146, 60, 0.22) !important; }
+    html.light-theme .glass {
+      background: rgba(255, 255, 255, 0.58) !important;
+      backdrop-filter: blur(20px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+      border-color: rgba(255, 255, 255, 0.78) !important;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    html.light-theme .budget-glass {
+      background: linear-gradient(135deg, rgba(255, 247, 237, 0.74) 0%, rgba(255, 255, 255, 0.64) 60%, rgba(240, 253, 250, 0.68) 100%) !important;
+      backdrop-filter: blur(20px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+      border-color: rgba(249, 115, 22, 0.35) !important;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    html.light-theme .glass-strong {
+      background: rgba(255, 255, 255, 0.74) !important;
+      backdrop-filter: blur(24px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+      border-top-color: rgba(255, 255, 255, 0.88) !important;
+      box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.07) !important;
+    }
+    html.light-theme .text-white { color: #0f172a !important; }
+    html.light-theme .text-zinc-100, html.light-theme .text-zinc-200 { color: #1e293b !important; }
+    html.light-theme .text-zinc-300 { color: #334155 !important; }
+    html.light-theme .text-zinc-400 { color: #475569 !important; }
+    html.light-theme .text-zinc-500 { color: #64748b !important; }
+    html.light-theme .text-teal-300, html.light-theme .text-teal-200 { color: #0f766e !important; }
+    html.light-theme .text-emerald-300 { color: #047857 !important; }
+    html.light-theme .text-amber-300 { color: #b45309 !important; }
+    html.light-theme .text-rose-300 { color: #be123c !important; }
+    html.light-theme .bg-zinc-950\/90,
+    html.light-theme .bg-zinc-950\/80,
+    html.light-theme .bg-zinc-950\/65,
+    html.light-theme .bg-zinc-950\/60,
+    html.light-theme .bg-zinc-900\/95,
+    html.light-theme .bg-zinc-900\/85,
+    html.light-theme .bg-zinc-900,
+    html.light-theme .bg-zinc-800,
+    html.light-theme .bg-white\/\[0\.03\],
+    html.light-theme .bg-white\/\[0\.06\],
+    html.light-theme .bg-white\/10 {
+      background-color: rgba(255, 255, 255, 0.62) !important;
+    }
+    html.light-theme .border-white\/15,
+    html.light-theme .border-white\/10,
+    html.light-theme .border-white\/20,
+    html.light-theme .border-white\/25 {
+      border-color: rgba(255, 255, 255, 0.78) !important;
+    }
+    html.light-theme input, html.light-theme select, html.light-theme textarea {
+      color: #0f172a !important;
+    }
+    html.light-theme input::placeholder, html.light-theme textarea::placeholder {
+      color: #64748b !important;
+    }
+    /* Keep white text inside Hero photo cards, gradient buttons, and badges */
+    html.light-theme #trip-hero-card .text-white,
+    html.light-theme .home-hero-card .text-white,
+    html.light-theme [class*="from-orange-500"] .text-white,
+    html.light-theme [class*="from-orange-500"].text-white,
+    html.light-theme .bg-emerald-500 .text-white,
+    html.light-theme .bg-rose-500 .text-white,
+    html.light-theme .bg-sky-500 .text-white,
+    html.light-theme #app-splash .text-white,
+    html.light-theme .day-cal-badge .day-cal-month {
+      color: #ffffff !important;
+    }
+    html.light-theme #trip-hero-card #hero-today-weather,
+    html.light-theme #trip-hero-card #header-trip-dates,
+    html.light-theme .home-hero-card .text-zinc-200,
+    html.light-theme .home-hero-card .text-zinc-300,
+    html.light-theme .home-hero-card .text-teal-200 {
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+    html.light-theme #trip-hero-card #btn-back-to-home,
+    html.light-theme #trip-hero-card #btn-sync-pill,
+    html.light-theme #trip-hero-card #btn-hero-cover,
+    html.light-theme #trip-hero-card #btn-share-open,
+    html.light-theme #trip-hero-card #btn-trip-settings {
+      background-color: rgba(255, 255, 255, 0.76) !important;
+      color: #0f172a !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+    }
+    html.light-theme #trip-hero-card #btn-back-to-home span,
+    html.light-theme #trip-hero-card #btn-sync-pill span,
+    html.light-theme #trip-hero-card #btn-hero-cover span,
+    html.light-theme #trip-hero-card #btn-share-open span {
+      color: #0f172a !important;
+    }
+    html.light-theme .day-cal-badge {
+      background: rgba(255, 255, 255, 0.68) !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    }
+    html.light-theme .day-cal-badge .day-cal-num { color: #0f172a !important; }
+    html.light-theme .editable-field:hover { background-color: rgba(15, 23, 42, 0.06); }
+    html.light-theme .editable-field:focus { background-color: rgba(255, 255, 255, 0.95); color: #0f172a; }
   </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased pb-28">
@@ -125,6 +236,7 @@
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
           </span>
+          <button id="btn-home-theme-toggle" type="button" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-zinc-300 flex items-center justify-center transition" title="Toggle Dark / Frosted Glass"><i data-lucide="sun-moon" class="w-4 h-4"></i></button>
           <button id="btn-home-refresh" type="button" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition" title="Refresh app">
             <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
           </button>
@@ -1251,6 +1363,23 @@
           <div class="relative flex items-center rounded-2xl bg-zinc-950/90 border border-white/15 px-3.5 py-2.5">
             <input id="prof-display-name" type="text" placeholder="Your Name" class="w-full bg-transparent text-base sm:text-sm font-medium text-white placeholder-zinc-500 focus:outline-none" />
             <i data-lucide="pencil" class="w-3.5 h-3.5 text-zinc-400 ml-2 shrink-0"></i>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+            <i data-lucide="sun-moon" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>Appearance Mode</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-theme-mode="dark" class="prof-mode-btn py-2 px-3 rounded-xl border border-white/15 bg-zinc-950/80 text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="moon" class="w-3.5 h-3.5 text-orange-400"></i>
+              <span>Dark</span>
+            </button>
+            <button type="button" data-theme-mode="light" class="prof-mode-btn py-2 px-3 rounded-xl border border-white/15 bg-white/10 text-xs font-semibold text-zinc-300 inline-flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Frosted Glass</span>
+            </button>
           </div>
         </div>
 
@@ -3547,9 +3676,9 @@
 
         const inlineHeader = `
             <div class="pt-2 pb-1 flex items-start gap-3.5">
-              <div class="relative w-[58px] h-[58px] rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/15 shadow-lg shrink-0 flex flex-col items-center justify-between pb-1.5 mt-0.5">
-                <div class="w-full py-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider leading-none text-center">${escapeHtml(calMonth)}</div>
-                <span class="relative z-10 text-xl leading-none font-extrabold text-white tracking-tight my-auto">${escapeHtml(calNum)}</span>
+              <div class="day-cal-badge relative w-[58px] h-[58px] rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/15 shadow-lg shrink-0 flex flex-col items-center justify-between pb-1.5 mt-0.5">
+                <div class="day-cal-month w-full py-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider leading-none text-center">${escapeHtml(calMonth)}</div>
+                <span class="day-cal-num relative z-10 text-xl leading-none font-extrabold text-white tracking-tight my-auto">${escapeHtml(calNum)}</span>
               </div>
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex items-center justify-between gap-2">
@@ -7153,7 +7282,7 @@
       const gradIdx = !isPhoto && coverSource !== '' ? (Number(coverSource) || 0) : idx;
       const grad = HERO_PALETTES[gradIdx % HERO_PALETTES.length];
       return `
-        <div class="group relative rounded-3xl overflow-hidden border ${isCurrent ? 'border-emerald-400/50 shadow-2xl shadow-orange-500/15' : 'border-white/15 shadow-xl'} ${isPast ? 'opacity-80' : ''} transition hover:scale-[1.01]">
+        <div class="home-hero-card group relative rounded-3xl overflow-hidden border ${isCurrent ? 'border-emerald-400/50 shadow-2xl shadow-orange-500/15' : 'border-white/15 shadow-xl'} ${isPast ? 'opacity-80' : ''} transition hover:scale-[1.01]">
           <div class="absolute inset-0 ${isPhoto ? 'bg-zinc-900' : `bg-gradient-to-br ${grad}`}"></div>
           ${isPhoto ? `<img src="${coverSource}" alt="${escapeHtml(t.title)}" decoding="async" fetchpriority="${isCurrent ? 'high' : 'auto'}" onerror="if('${defaultPhoto}' && this.src!=='${defaultPhoto}'){this.src='${defaultPhoto}';return;} this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.className='absolute inset-0 bg-gradient-to-br ${grad}'" class="home-hero-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300" />` : ''}
           <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/45 to-zinc-950/20"></div>
@@ -7493,6 +7622,10 @@
     }
     function applyUserAppearance() {
       const p = loadUserProfile();
+      const isLight = p.mode === 'light';
+      document.documentElement.classList.toggle('light-theme', isLight);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isLight ? '#d8eef0' : '#09090b');
       const pal = THEME_PALETTES[p.palette || 'obsidian-orange'] || THEME_PALETTES['obsidian-orange'];
       const layer = document.getElementById('app-bg-layer');
       const g1 = document.getElementById('app-glow-1');
@@ -7531,9 +7664,34 @@
         }
       });
     }
+    let draftProfMode = 'dark';
     let draftProfPalette = 'obsidian-orange';
     let draftProfBgPhoto = '';
     let draftProfAvatar = '';
+    function syncProfileModeButtons() {
+      document.querySelectorAll('.prof-mode-btn').forEach(btn => {
+        const active = btn.dataset.themeMode === draftProfMode;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-orange-400', active);
+        btn.classList.toggle('border-orange-400/60', active);
+      });
+    }
+    document.querySelectorAll('.prof-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        draftProfMode = btn.dataset.themeMode === 'light' ? 'light' : 'dark';
+        syncProfileModeButtons();
+        const p = loadUserProfile();
+        saveUserProfile({ ...p, mode: draftProfMode });
+        applyUserAppearance();
+      });
+    });
+    document.getElementById('btn-home-theme-toggle')?.addEventListener('click', () => {
+      const p = loadUserProfile();
+      const nextMode = p.mode === 'light' ? 'dark' : 'light';
+      saveUserProfile({ ...p, mode: nextMode });
+      applyUserAppearance();
+      showToast(nextMode === 'light' ? 'Frosted Glass Light mode' : 'Dark mode');
+    });
     function syncProfilePaletteButtons() {
       document.querySelectorAll('.prof-pal-btn').forEach(btn => {
         const active = btn.dataset.themePalette === draftProfPalette;
@@ -7550,6 +7708,7 @@
     }
     function openProfileSettingsModal() {
       const p = loadUserProfile();
+      draftProfMode = p.mode === 'light' ? 'light' : 'dark';
       draftProfPalette = p.palette || 'obsidian-orange';
       draftProfBgPhoto = p.bgPhoto || '';
       draftProfAvatar = p.avatar || '';
@@ -7557,6 +7716,7 @@
       if (nameInput) nameInput.value = p.displayName || currentAuthUser?.user_metadata?.full_name || '';
       const emailLbl = document.getElementById('prof-email-label');
       if (emailLbl) emailLbl.textContent = currentAuthUser?.email || 'Sign in on Home to sync profile';
+      syncProfileModeButtons();
       syncProfilePaletteButtons();
       applyUserAppearance();
       openModal('modal-profile-settings');
@@ -7628,7 +7788,7 @@
     document.getElementById('form-profile-settings')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const displayName = document.getElementById('prof-display-name')?.value.trim() || '';
-      const next = { displayName, palette: draftProfPalette, bgPhoto: draftProfBgPhoto, avatar: draftProfAvatar };
+      const next = { displayName, mode: draftProfMode, palette: draftProfPalette, bgPhoto: draftProfBgPhoto, avatar: draftProfAvatar };
       saveUserProfile(next);
       if (displayName && currentAuthUser && supaClient) {
         try { await supaClient.auth.updateUser({ data: { full_name: displayName } }); } catch (err) {}
@@ -8950,7 +9110,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261212-1915';
+    const APP_BUILD_VERSION = '20261212-1930';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
