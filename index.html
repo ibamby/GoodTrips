@@ -324,9 +324,15 @@
 
       <!-- Current Trips Header + Cards -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-white">Current Trips</h3>
-          <span id="home-trips-count" class="text-xs font-medium text-zinc-400">1 trip</span>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h3 class="text-base font-bold text-white">Current Trips</h3>
+            <span id="home-trips-count" class="text-xs font-medium text-zinc-400">1 trip</span>
+          </div>
+          <button id="btn-home-join-trip" type="button" class="px-3 py-1.5 rounded-full bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-300 text-[11px] font-bold inline-flex items-center gap-1 transition">
+            <i data-lucide="users" class="w-3 h-3"></i>
+            <span>Join by Code</span>
+          </button>
         </div>
         <div id="home-trips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
@@ -1344,6 +1350,26 @@
     </div>
   </div>
 
+  
+  <!-- Join Shared Trip by Code or Link Modal -->
+  <div id="modal-join-trip" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Join Shared Trip</h3>
+          <p class="text-[11px] text-zinc-400">Enter the 6-character invite code or paste a share link (no account needed)</p>
+        </div>
+        <button id="btn-close-join-trip" type="button" class="text-zinc-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-join-trip" class="space-y-3">
+        <input id="join-trip-input" type="text" required placeholder="e.g., AD5S2S or paste share link..." class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-teal-400" />
+        <input id="join-trip-name" type="text" placeholder="Your name (shown on edits, e.g. Shafa)" class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-zinc-950 border border-white/15 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-teal-400" />
+        <div id="join-trip-msg" class="hidden text-xs rounded-xl px-3 py-2"></div>
+        <button id="btn-join-trip-submit" type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg min-h-[44px] transition">Join &amp; Sync Trip</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Supabase Auth Login / Register Modal -->
   <div id="modal-auth" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="glass bg-zinc-900/95 border border-white/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
@@ -1515,30 +1541,37 @@
 
         <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-orange-500/25 min-h-[48px] transition">Save Changes</button>
       </form>
-      <div class="pt-3 border-t border-white/10 space-y-2">
-        <button id="btn-prof-open-auth" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-100 flex items-center justify-center gap-2 min-h-[44px] transition">
-          <i data-lucide="cloud" class="w-3.5 h-3.5 text-teal-400"></i>
-          <span id="prof-auth-btn-label">Sign in with Google to Save Trips</span>
-        </button>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btn-prof-export-backup" type="button" class="py-2 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 min-h-[40px] transition">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-orange-400"></i>
-            <span>Export Backup</span>
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="cloud" class="w-4 h-4 text-teal-400 shrink-0"></i>
+              <span id="prof-auth-btn-label" class="text-xs font-semibold text-zinc-200 truncate">Not signed in (local only)</span>
+            </div>
+            <button id="btn-prof-open-auth" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-white shrink-0 transition">Account</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10">
+            <button id="btn-prof-export-backup" type="button" class="py-2 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-zinc-200 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-orange-400"></i>
+              <span>Export</span>
+            </button>
+            <button id="btn-prof-import-backup" type="button" class="py-2 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-zinc-200 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-teal-400"></i>
+              <span>Import</span>
+            </button>
+          </div>
+          <input id="prof-import-file" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-prof-signout" type="button" class="hidden flex-1 py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-100 flex items-center justify-center gap-1.5 min-h-[42px] transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Sign Out</span>
           </button>
-          <button id="btn-prof-import-backup" type="button" class="py-2 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 min-h-[40px] transition">
-            <i data-lucide="upload" class="w-3.5 h-3.5 text-teal-400"></i>
-            <span>Import Backup</span>
+          <button id="btn-prof-delete-account" type="button" class="flex-1 py-2.5 px-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-bold text-rose-300 flex items-center justify-center gap-1.5 min-h-[42px] transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Delete Profile</span>
           </button>
         </div>
-        <input id="prof-import-file" type="file" accept=".json,application/json" class="hidden" />
-        <button id="btn-prof-signout" type="button" class="hidden w-full py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-100 flex items-center justify-center gap-2 min-h-[44px] transition">
-          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-          <span>Sign Out</span>
-        </button>
-        <button id="btn-prof-delete-account" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-bold text-rose-300 flex items-center justify-center gap-2 min-h-[44px] transition">
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-          <span>Delete Account &amp; Profile</span>
-        </button>
       </div>
     </div>
   </div>
@@ -2292,6 +2325,13 @@
           </div>
           <input id="share-hide-budget" type="checkbox" checked class="w-4 h-4 accent-orange-500 rounded shrink-0" />
         </label>
+        <label class="flex items-center justify-between gap-3 cursor-pointer pt-2 border-t border-white/10">
+          <div>
+            <div class="text-zinc-100 font-semibold">Hide budget &amp; expenses from co-editors too</div>
+            <div class="text-[11px] text-zinc-400">Co-editors can edit plans without seeing your personal budget</div>
+          </div>
+          <input id="share-hide-budget-coedit" type="checkbox" class="w-4 h-4 accent-orange-500 rounded shrink-0" />
+        </label>
         <div class="hidden">
           <input type="checkbox" value="kl-out" checked class="share-leg" />
           <input type="checkbox" value="lembongan" checked class="share-leg" />
@@ -3003,7 +3043,7 @@
         await supaClient.from('trip_rooms').upsert({
           id: cfg.tripId,
           data: state,
-          updated_by: cfg.userName || 'You',
+          updated_by: (typeof getEditorDisplayName === 'function' ? getEditorDisplayName() : cfg.userName) || 'You',
           updated_at: new Date().toISOString()
         });
       } catch (e) {}
@@ -3911,6 +3951,7 @@
                             </button>
                             ${starsHtml}
                             ${mapUrl ? `<a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300 inline-flex items-center gap-1 hover:bg-teal-500/25"><i data-lucide="map-pin" class="w-3 h-3"></i><span>Maps</span></a>` : ''}
+                            ${stop.editedBy && stop.editedBy !== getEditorDisplayName() ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 font-semibold">Edited by ${escapeHtml(stop.editedBy)}</span>` : ''}
                             <span class="text-[11px] text-zinc-400">${escapeHtml(stop.notes)}</span>
                           </div>
                         </div>
@@ -5288,7 +5329,7 @@
         const stop = state.days.find(d => d.id === editingStopRef.dayId)?.stops.find(s => s.id === stopId);
         if (stop) {
           stop.cat = cat; stop.time = time; stop.title = title; stop.location = location; stop.country = actCountry; stop.mapUrl = mapUrlVal; stop.notes = notes;
-          stop.costUsd = usd; stop.origAmount = amt; stop.origCurr = cur;
+          stop.costUsd = usd; stop.origAmount = amt; stop.origCurr = cur; stop.editedBy = getEditorDisplayName(); stop.editedAt = new Date().toISOString();
           if (extraMeta.flightMeta) stop.flightMeta = extraMeta.flightMeta;
           if (extraMeta.hotelMeta) stop.hotelMeta = extraMeta.hotelMeta;
           if (extraMeta.ferryMeta) stop.ferryMeta = extraMeta.ferryMeta;
@@ -7630,7 +7671,7 @@
         switchTrip(tripId);
       } else {
         renderAll();
-        if (!supaClient) initSupabaseSync(false);
+        initSupabaseSync(false);
       }
       document.getElementById('home-screen').classList.add('hidden');
       document.getElementById('home-bottom-bar').classList.add('hidden');
@@ -8198,6 +8239,7 @@
         datesText: meta.datesText || '',
         coverBg: (meta.coverBg && meta.coverBg !== '0') ? meta.coverBg : (roomId === 'sample-maldives-2026' ? PRESET_COVER_PHOTOS[0].url : '0'),
         role: 'editor',
+        hideBudget: !!document.getElementById('share-hide-budget-coedit')?.checked,
         inviteCode
       };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(invPayload))));
@@ -8278,7 +8320,7 @@
       document.getElementById('btn-prof-signout')?.classList.toggle('hidden', !user);
       document.getElementById('btn-home-quick-signin')?.classList.toggle('hidden', !!user);
       const profAuthLbl = document.getElementById('prof-auth-btn-label');
-      if (profAuthLbl) profAuthLbl.textContent = user ? `Synced: ${user.email || 'Google Account'}` : 'Sign in with Google to Save Trips';
+      if (profAuthLbl) profAuthLbl.textContent = user ? `${user.email || 'Cloud Synced'}` : 'Sign in to save & sync trips';
       if (user && typeof syncUserRegistryFromCloud === 'function') syncUserRegistryFromCloud(user);
       const signedInView = document.getElementById('auth-signed-in-view');
       const oauthWrap = document.getElementById('auth-oauth-wrap');
@@ -9284,9 +9326,8 @@
     }
     document.getElementById('btn-settings-tab-trip')?.addEventListener('click', () => setUnifiedSettingsTab('trip'));
     document.getElementById('btn-settings-tab-profile')?.addEventListener('click', () => {
-      syncSettingsProfileFields();
-      setUnifiedSettingsTab('profile');
-      if (window.lucide) window.lucide.createIcons();
+      closeModal('modal-trip-settings');
+      openProfileSettingsModal();
     });
     document.getElementById('btn-trip-settings')?.addEventListener('click', () => {
       setUnifiedSettingsTab('trip');
@@ -9408,7 +9449,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261213-0005';
+    const APP_BUILD_VERSION = '20261213-0845';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
@@ -9672,6 +9713,95 @@
         showToast('Could not read backup file');
       } finally {
         e.target.value = '';
+      }
+    });
+
+
+    function getEditorDisplayName() {
+      const profName = (typeof loadUserProfile === 'function' ? loadUserProfile().displayName : '') || '';
+      const cfgName = getSyncConfig().userName;
+      const authName = currentAuthUser?.user_metadata?.full_name || (currentAuthUser?.email ? currentAuthUser.email.split('@')[0] : '');
+      return (profName || (cfgName && cfgName !== 'You' ? cfgName : '') || authName || 'You').trim();
+    }
+
+    document.getElementById('btn-home-join-trip')?.addEventListener('click', () => {
+      const nameEl = document.getElementById('join-trip-name');
+      if (nameEl && !nameEl.value) {
+        const curName = getEditorDisplayName();
+        if (curName !== 'You') nameEl.value = curName;
+      }
+      document.getElementById('join-trip-msg')?.classList.add('hidden');
+      openModal('modal-join-trip');
+      setTimeout(() => document.getElementById('join-trip-input')?.focus(), 100);
+    });
+    document.getElementById('btn-close-join-trip')?.addEventListener('click', () => closeModal('modal-join-trip'));
+
+    document.getElementById('form-join-trip')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawInput = document.getElementById('join-trip-input')?.value.trim() || '';
+      const editorName = document.getElementById('join-trip-name')?.value.trim();
+      const msgEl = document.getElementById('join-trip-msg');
+      const btn = document.getElementById('btn-join-trip-submit');
+      if (!rawInput) return;
+      if (editorName) {
+        const p = loadUserProfile();
+        saveUserProfile({ ...p, displayName: editorName });
+        const cfg = getSyncConfig();
+        setSyncConfig({ ...cfg, userName: editorName });
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Finding trip...'; }
+      try {
+        if (rawInput.includes('#invite=')) {
+          const b64 = decodeURIComponent(rawInput.split('#invite=')[1].split('&')[0]);
+          const inv = JSON.parse(decodeURIComponent(escape(atob(b64))));
+          if (!inv?.tripId) throw new Error('Invalid invite link');
+          setPendingInvite(inv);
+          closeModal('modal-join-trip');
+          renderHomeAuthAndInvite();
+          const codeEl = document.getElementById('invite-code-input');
+          if (codeEl && inv.inviteCode) codeEl.value = inv.inviteCode;
+          showToast('Invite loaded — tap Accept & Join Trip');
+          return;
+        }
+        const code = rawInput.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const client = ensureAuthClient() || window.supabase?.createClient(DEFAULT_SYNC_CFG.url, DEFAULT_SYNC_CFG.anonKey);
+        if (!client) throw new Error('Offline — cannot reach cloud sync');
+        let foundRow = null;
+        const { data: byCode } = await client.from('trip_rooms').select('id, data').eq('data->>inviteCode', code).limit(1).maybeSingle();
+        if (byCode && byCode.data && Array.isArray(byCode.data.days)) foundRow = byCode;
+        if (!foundRow) {
+          const { data: byId } = await client.from('trip_rooms').select('id, data').eq('id', rawInput).maybeSingle();
+          if (byId && byId.data && Array.isArray(byId.data.days)) foundRow = byId;
+        }
+        if (!foundRow) throw new Error('No shared trip found for that code. Ask the owner to open Share Trip once so it syncs.');
+        const remoteData = foundRow.data;
+        const tripId = foundRow.id;
+        localStorage.setItem(getTripStorageKey(tripId), JSON.stringify(remoteData));
+        if (!tripsRegistry.some(t => t.id === tripId)) {
+          tripsRegistry.unshift({
+            id: tripId,
+            title: remoteData.tripMeta?.title || 'Shared Trip',
+            route: remoteData.tripMeta?.route || 'Shared Trip',
+            datesText: remoteData.tripMeta?.datesText || 'Shared Collaboration',
+            coverBg: remoteData.tripMeta?.coverBg || '0',
+            sharedRole: 'editor'
+          });
+          saveTripsRegistry(tripsRegistry);
+        }
+        const cfg = getSyncConfig();
+        setSyncConfig({ ...cfg, tripId, userName: editorName || cfg.userName || 'Collaborator', role: 'editor', hideBudget: !!remoteData.hidePersonalBudget });
+        closeModal('modal-join-trip');
+        renderHomeTrips();
+        enterTrip(tripId);
+        showToast(`Joined "${remoteData.tripMeta?.title || 'Shared Trip'}"!`);
+      } catch (err) {
+        if (msgEl) {
+          msgEl.textContent = err?.message || 'Could not join trip.';
+          msgEl.className = 'text-xs rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200 border border-rose-500/30';
+          msgEl.classList.remove('hidden');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Join & Sync Trip'; }
       }
     });
 
