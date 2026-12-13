@@ -279,7 +279,6 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="btn-home-theme-toggle" type="button" class="w-9 h-9 min-w-[36px] min-h-[36px] shrink-0 rounded-full glass hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition" title="Toggle Dark / Frosted Glass"><i data-lucide="sun-moon" class="w-4 h-4"></i></button>
-          <button id="btn-home-quick-signin" type="button" class="glass px-3 h-9 rounded-full inline-flex items-center gap-1.5 text-xs font-bold text-orange-300 border border-orange-400/35 hover:bg-orange-500/15 transition shrink-0"><i data-lucide="user" class="w-3.5 h-3.5"></i><span>Sign In</span></button>
           <button id="btn-home-refresh" type="button" class="w-9 h-9 min-w-[36px] min-h-[36px] shrink-0 rounded-full glass hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition" title="Refresh app">
             <i data-lucide="rotate-cw" class="w-4 h-4"></i>
           </button>
@@ -3848,33 +3847,28 @@
         const subMetaLabel = (day.phaseLabel && day.phaseLabel.toLowerCase() !== String(state.tripMeta?.route || '').toLowerCase() && day.phaseLabel.toLowerCase() !== String(state.tripMeta?.title || '').toLowerCase()) ? `${escapeHtml(day.phaseLabel)} · ` : '';
 
         const inlineHeader = `
-            <div class="pt-2 pb-1 flex items-start gap-3.5">
-              <div class="day-cal-badge relative w-[58px] h-[58px] rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/15 shadow-lg shrink-0 flex flex-col items-center justify-between pb-1.5 mt-0.5">
-                <div class="day-cal-month w-full py-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider leading-none text-center">${escapeHtml(calMonth)}</div>
-                <span class="day-cal-num relative z-10 text-xl leading-none font-extrabold text-white tracking-tight my-auto">${escapeHtml(calNum)}</span>
-              </div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 flex-wrap min-w-0">
-                    <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-[0_0_12px_rgba(249,115,22,0.45)] shrink-0">Day ${dayIdx + 1}</span>
-                    <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400 leading-tight">${subMetaLabel}${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
-                  </div>
-                  <span class="personal-budget-el inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-medium text-zinc-300 shrink-0">
-                    <span class="text-zinc-400">Day Total</span>
-                    <span class="text-zinc-500">·</span>
-                    <span class="font-bold text-teal-300">$${dayEst.toLocaleString()}</span>
-                  </span>
+            <div class="pt-2 pb-1 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                  <span class="px-2.5 py-1 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-[0_0_12px_rgba(249,115,22,0.4)] shrink-0">${escapeHtml(calMonth)} ${escapeHtml(calNum)} · Day ${dayIdx + 1}</span>
+                  ${weekdayFull ? `<span class="text-xs font-medium text-zinc-300">${escapeHtml(weekdayFull)}</span>` : ''}
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400 leading-tight">· ${subMetaLabel}${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
                 </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h2 id="day-title-display-${safeDayId}" class="text-lg sm:text-xl tracking-tight text-white leading-snug break-words inline-flex items-center gap-1.5 flex-wrap">
-                    <span class="font-extrabold">${escapeHtml(destTitle)}</span>${weekdayFull ? ` <span class="font-light text-zinc-300">· ${escapeHtml(weekdayFull)}</span>` : ''}
-                    <button type="button" data-action="edit-day-title" data-day-id="${day.id}" class="edit-only no-print p-1 rounded-lg text-zinc-400 hover:text-orange-400 hover:bg-white/10 transition inline-flex items-center justify-center" title="Edit day title"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                  </h2>
-                  <div id="day-title-edit-${safeDayId}" class="hidden items-center gap-1.5 w-full max-w-md pt-0.5">
-                    <input id="day-title-input-${safeDayId}" type="text" value="${escapeHtml(day.customTitle || '')}" placeholder="Auto: ${escapeHtml(destTitle)} (clear for auto)" class="flex-1 min-w-0 px-2.5 py-1.5 text-sm bg-zinc-950 border border-white/20 rounded-xl text-white focus:outline-none focus:border-orange-400" />
-                    <button type="button" data-action="save-day-title" data-day-id="${day.id}" class="px-2.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold shrink-0">Save</button>
-                    <button type="button" data-action="cancel-day-title" data-day-id="${day.id}" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 text-xs font-semibold shrink-0">Cancel</button>
-                  </div>
+                <span class="personal-budget-el inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-medium text-zinc-300 shrink-0">
+                  <span class="text-zinc-400">Day Total</span>
+                  <span class="text-zinc-500">·</span>
+                  <span class="font-bold text-teal-300">$${dayEst.toLocaleString()}</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="day-title-display-${safeDayId}" class="text-lg sm:text-xl tracking-tight text-white leading-snug break-words inline-flex items-center gap-1.5 flex-wrap">
+                  <span class="font-extrabold">${escapeHtml(destTitle)}</span>
+                  <button type="button" data-action="edit-day-title" data-day-id="${day.id}" class="edit-only no-print p-1 rounded-lg text-zinc-400 hover:text-orange-400 hover:bg-white/10 transition inline-flex items-center justify-center" title="Edit day title"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                </h2>
+                <div id="day-title-edit-${safeDayId}" class="hidden items-center gap-1.5 w-full max-w-md pt-0.5">
+                  <input id="day-title-input-${safeDayId}" type="text" value="${escapeHtml(day.customTitle || '')}" placeholder="Auto: ${escapeHtml(destTitle)} (clear for auto)" class="flex-1 min-w-0 px-2.5 py-1.5 text-sm bg-zinc-950 border border-white/20 rounded-xl text-white focus:outline-none focus:border-orange-400" />
+                  <button type="button" data-action="save-day-title" data-day-id="${day.id}" class="px-2.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold shrink-0">Save</button>
+                  <button type="button" data-action="cancel-day-title" data-day-id="${day.id}" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 text-xs font-semibold shrink-0">Cancel</button>
                 </div>
               </div>
             </div>
@@ -5478,7 +5472,7 @@
     function openTripSettingsModal() {
       const meta = getActiveTripMeta();
       document.getElementById('settings-trip-title').value = meta.title || '';
-      document.getElementById('settings-dates-label').textContent = meta.datesText || `${state.days.length} Days`;
+      document.getElementById('settings-dates-label').textContent = (meta.datesText || `${state.days.length} Days`).replace(/\s*·\s*\d+\s*(Adults?|Travelers?)\b/i, '');
       document.getElementById('settings-travelers').value = meta.travelers || 2;
       document.getElementById('settings-budget').value = Number(state.totalBudgetUsd) || 0;
       openModal('modal-trip-settings');
@@ -5499,7 +5493,7 @@
           saveState();
           renderAll();
           const updatedMeta = getActiveTripMeta();
-          document.getElementById('settings-dates-label').textContent = updatedMeta.datesText || `${state.days.length} Days`;
+          document.getElementById('settings-dates-label').textContent = (updatedMeta.datesText || `${state.days.length} Days`).replace(/\s*·\s*\d+\s*(Adults?|Travelers?)\b/i, '');
           showToast('Trip dates updated');
         }
       });
@@ -9449,7 +9443,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261213-0845';
+    const APP_BUILD_VERSION = '20261213-0905';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
