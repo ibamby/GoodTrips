@@ -2691,7 +2691,17 @@
       return JSON.parse(JSON.stringify(DEFAULT_TRIPS));
     }
     function saveTripsRegistry(list) {
-      try { localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(list)); } catch (e) {}
+      try {
+        localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(list));
+      } catch (e) {
+        try {
+          const slim = (Array.isArray(list) ? list : []).map(t => (t && typeof t.coverBg === 'string' && t.coverBg.startsWith('data:') && t.coverBg.length > 150000) ? { ...t, coverBg: '0' } : t);
+          localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(slim));
+          showToast('Cover photo was too large for browser storage — used theme color instead');
+        } catch (e2) {
+          showToast('Browser storage is full — please sign in or export a backup');
+        }
+      }
       if (typeof pushUserRegistryToCloud === 'function') pushUserRegistryToCloud(list);
     }
     function getActiveTripId() {
@@ -7144,7 +7154,20 @@
       const f = e.target.files?.[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => applyNtCoverPreview(String(r.result || ''));
+      r.onload = () => {
+        const rawUrl = String(r.result || '');
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 1000 / Math.max(img.width, 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          applyNtCoverPreview(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.onerror = () => applyNtCoverPreview(rawUrl);
+        img.src = rawUrl;
+      };
       r.readAsDataURL(f);
     });
 
@@ -7501,10 +7524,18 @@
       const newState = buildBlankTripState(meta);
       tripsRegistry.push(meta);
       saveTripsRegistry(tripsRegistry);
-      try { localStorage.setItem(getTripStorageKey(id), JSON.stringify(newState)); } catch (err) {}
+      try {
+        localStorage.setItem(getTripStorageKey(id), JSON.stringify(newState));
+      } catch (err) {
+        try {
+          const slimState = { ...newState, tripMeta: { ...newState.tripMeta, coverBg: (typeof newState.tripMeta?.coverBg === 'string' && newState.tripMeta.coverBg.startsWith('data:')) ? '0' : newState.tripMeta?.coverBg } };
+          localStorage.setItem(getTripStorageKey(id), JSON.stringify(slimState));
+        } catch (err2) {}
+      }
       e.target.reset();
       ntCoverDataUrl = '';
       enterTrip(id);
+      if (typeof pushRemoteState === 'function') pushRemoteState();
       closeModal('modal-trips');
       if (!currentAuthUser) {
         setTimeout(() => showToast('Trip created! Sign in anytime to sync & share.'), 350);
@@ -9443,7 +9474,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261213-0905';
+    const APP_BUILD_VERSION = '20261213-2030';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
@@ -9643,7 +9674,7 @@
           if (!merged.some(t => t.id === activeTripId)) {
             activeTripId = merged[0].id;
             setActiveTripId(activeTripId);
-            state = loadStateForTrip(activeTripId);
+            state = loadState();
           }
           if (localTrips.length > cloudTrips.length) await pushUserRegistryToCloud(merged);
           renderHomeTrips();
@@ -9696,7 +9727,7 @@
           tripsRegistry = nextReg;
           activeTripId = parsed.activeTripId && map.has(parsed.activeTripId) ? parsed.activeTripId : nextReg[0].id;
           setActiveTripId(activeTripId);
-          state = loadStateForTrip(activeTripId);
+          state = loadState();
           renderHomeTrips();
           renderAll();
           closeModal('modal-profile-settings');
