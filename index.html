@@ -279,6 +279,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="btn-home-theme-toggle" type="button" class="w-9 h-9 min-w-[36px] min-h-[36px] shrink-0 rounded-full glass hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition" title="Toggle Dark / Frosted Glass"><i data-lucide="sun-moon" class="w-4 h-4"></i></button>
+          <button id="btn-home-quick-signin" type="button" class="glass px-3 h-9 rounded-full inline-flex items-center gap-1.5 text-xs font-bold text-orange-300 border border-orange-400/35 hover:bg-orange-500/15 transition shrink-0"><i data-lucide="user" class="w-3.5 h-3.5"></i><span>Sign In</span></button>
           <button id="btn-home-refresh" type="button" class="w-9 h-9 min-w-[36px] min-h-[36px] shrink-0 rounded-full glass hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition" title="Refresh app">
             <i data-lucide="rotate-cw" class="w-4 h-4"></i>
           </button>
@@ -2691,17 +2692,7 @@
       return JSON.parse(JSON.stringify(DEFAULT_TRIPS));
     }
     function saveTripsRegistry(list) {
-      try {
-        localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(list));
-      } catch (e) {
-        try {
-          const slim = (Array.isArray(list) ? list : []).map(t => (t && typeof t.coverBg === 'string' && t.coverBg.startsWith('data:') && t.coverBg.length > 150000) ? { ...t, coverBg: '0' } : t);
-          localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(slim));
-          showToast('Cover photo was too large for browser storage — used theme color instead');
-        } catch (e2) {
-          showToast('Browser storage is full — please sign in or export a backup');
-        }
-      }
+      try { localStorage.setItem(TRIPS_REG_KEY, JSON.stringify(list)); } catch (e) {}
       if (typeof pushUserRegistryToCloud === 'function') pushUserRegistryToCloud(list);
     }
     function getActiveTripId() {
@@ -2819,7 +2810,23 @@
           }
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return loadStateForTrip(activeTripId);
+    }
+
+    function loadStateForTrip(id) {
+      try {
+        const raw = localStorage.getItem(getTripStorageKey(id));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.days) && Array.isArray(parsed.bookings)) {
+            return id === 'sample-maldives-2026' ? { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed } : parsed;
+          }
+        }
+      } catch (e) {}
+      if (id === 'sample-maldives-2026') return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const meta = (tripsRegistry || []).find(t => t.id === id);
+      if (meta && meta.startDate && meta.endDate) return buildBlankTripState(meta);
+      return buildBlankTripState({ id, title: meta?.title || 'My Trip', route: meta?.route || 'Trip', startDate: '2027-01-01', endDate: '2027-01-03', budget: 2500 });
     }
 
     // --- Smart Airport DB & Flight / Hotel Metadata ---
@@ -2965,6 +2972,18 @@
     function setSyncConfig(cfg) {
       try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
     }
+    const CLIENT_ID_KEY = 'goodtrips_client_id_v1';
+    function getClientId() {
+      let id = '';
+      try { id = localStorage.getItem(CLIENT_ID_KEY) || ''; } catch (e) {}
+      if (!id) { id = Math.random().toString(36).slice(2, 10); try { localStorage.setItem(CLIENT_ID_KEY, id); } catch (e) {} }
+      return id;
+    }
+    function makeUpdatedBy(name) { return (name || 'You') + '|' + getClientId(); }
+    function splitUpdatedBy(v) { const s = String(v || ''); const i = s.lastIndexOf('|'); return i < 0 ? { name: s, client: '' } : { name: s.slice(0, i), client: s.slice(i + 1) }; }
+    function setDirty(id, on) { try { on ? localStorage.setItem('goodtrips_dirty_' + id, '1') : localStorage.removeItem('goodtrips_dirty_' + id); } catch (e) {} }
+    function isDirty(id) { try { return localStorage.getItem('goodtrips_dirty_' + id) === '1'; } catch (e) { return false; } }
+    function remoteBase() { return activeTripId === 'sample-maldives-2026' ? JSON.parse(JSON.stringify(DEFAULT_STATE)) : {}; }
     const loadSyncCfg = getSyncConfig;
     const saveSyncCfg = setSyncConfig;
     const pushToSupabase = () => pushRemoteState();
@@ -3040,6 +3059,7 @@
       try { localStorage.setItem(getTripStorageKey(activeTripId), JSON.stringify(state)); } catch (e) {}
       if (!applyingRemote && supaClient && !state.guestMode) {
         clearTimeout(syncPushTimer);
+        setDirty(activeTripId, true);
         syncPushTimer = setTimeout(pushRemoteState, 400);
       }
     }
@@ -3048,14 +3068,17 @@
       if (!supaClient || state.guestMode) return;
       const cfg = { ...getSyncConfig(), tripId: activeTripId };
       if (!cfg.tripId || cfg.role === 'viewer') return;
+      setDirty(cfg.tripId, true);
       try {
-        await supaClient.from('trip_rooms').upsert({
+        const { error } = await supaClient.from('trip_rooms').upsert({
           id: cfg.tripId,
           data: state,
-          updated_by: (typeof getEditorDisplayName === 'function' ? getEditorDisplayName() : cfg.userName) || 'You',
+          updated_by: makeUpdatedBy((typeof getEditorDisplayName === 'function' ? getEditorDisplayName() : cfg.userName) || 'You'),
           updated_at: new Date().toISOString()
         });
-      } catch (e) {}
+        if (error) { console.error('Cloud save failed', error); updateSyncStatusUI(false, 'Save Err'); showToast('Cloud save failed: ' + (error.message || 'unknown error')); return; }
+        setDirty(cfg.tripId, false);
+      } catch (e) { console.error(e); updateSyncStatusUI(false, 'Offline'); }
     }
 
     async function initSupabaseSync(showSuccessToast = false) {
@@ -3065,7 +3088,7 @@
         supaClient = ensureAuthClient() || window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
         attachAuthListener(supaClient);
         const { data, error } = await supaClient.from('trip_rooms').select('data, updated_by').eq('id', cfg.tripId).maybeSingle();
-        if (error) { updateSyncStatusUI(false, 'Sync Err'); return; }
+        if (error) { console.error('Cloud load failed', error); updateSyncStatusUI(false, 'Sync Err'); showToast('Cloud sync error: ' + (error.message || 'unknown')); return; }
         if (data && data.data) {
           const blockedMsg = isRemoteAccessBlocked(data.data, cfg);
           if (blockedMsg) {
@@ -3073,9 +3096,11 @@
             return;
           }
         }
-        if (data && data.data && Array.isArray(data.data.days)) {
+        if (data && data.data && Array.isArray(data.data.days) && isDirty(cfg.tripId) && cfg.role !== 'viewer') {
+          await pushRemoteState();
+        } else if (data && data.data && Array.isArray(data.data.days)) {
           applyingRemote = true;
-          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...data.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
+          state = { ...remoteBase(), ...data.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
           localStorage.setItem(getTripStorageKey(activeTripId), JSON.stringify(state));
           renderAll();
           applyingRemote = false;
@@ -3092,13 +3117,13 @@
                 return;
               }
             }
-            if (payload.new && payload.new.data && payload.new.updated_by !== cfg.userName) {
+            if (payload.new && payload.new.data && Array.isArray(payload.new.data.days) && splitUpdatedBy(payload.new.updated_by).client !== getClientId()) {
               applyingRemote = true;
-              state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...payload.new.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
+              state = { ...remoteBase(), ...payload.new.data, guestMode: cfg.role === 'viewer' ? true : state.guestMode, hidePersonalBudget: cfg.hideBudget ? true : state.hidePersonalBudget };
               localStorage.setItem(getTripStorageKey(activeTripId), JSON.stringify(state));
               renderAll();
               applyingRemote = false;
-              showToast(`Synced from ${payload.new.updated_by || 'Traveler'}`);
+              showToast(`Synced from ${splitUpdatedBy(payload.new.updated_by).name || 'Traveler'}`);
             }
           }).subscribe();
         updateSyncStatusUI(true);
@@ -3857,28 +3882,33 @@
         const subMetaLabel = (day.phaseLabel && day.phaseLabel.toLowerCase() !== String(state.tripMeta?.route || '').toLowerCase() && day.phaseLabel.toLowerCase() !== String(state.tripMeta?.title || '').toLowerCase()) ? `${escapeHtml(day.phaseLabel)} · ` : '';
 
         const inlineHeader = `
-            <div class="pt-2 pb-1 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="px-2.5 py-1 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-[0_0_12px_rgba(249,115,22,0.4)] shrink-0">${escapeHtml(calMonth)} ${escapeHtml(calNum)} · Day ${dayIdx + 1}</span>
-                  ${weekdayFull ? `<span class="text-xs font-medium text-zinc-300">${escapeHtml(weekdayFull)}</span>` : ''}
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400 leading-tight">· ${subMetaLabel}${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
-                </div>
-                <span class="personal-budget-el inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-medium text-zinc-300 shrink-0">
-                  <span class="text-zinc-400">Day Total</span>
-                  <span class="text-zinc-500">·</span>
-                  <span class="font-bold text-teal-300">$${dayEst.toLocaleString()}</span>
-                </span>
+            <div class="pt-2 pb-1 flex items-start gap-3.5">
+              <div class="day-cal-badge relative w-[58px] h-[58px] rounded-2xl overflow-hidden bg-zinc-900/85 backdrop-blur-md border border-white/15 shadow-lg shrink-0 flex flex-col items-center justify-between pb-1.5 mt-0.5">
+                <div class="day-cal-month w-full py-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider leading-none text-center">${escapeHtml(calMonth)}</div>
+                <span class="day-cal-num relative z-10 text-xl leading-none font-extrabold text-white tracking-tight my-auto">${escapeHtml(calNum)}</span>
               </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 id="day-title-display-${safeDayId}" class="text-lg sm:text-xl tracking-tight text-white leading-snug break-words inline-flex items-center gap-1.5 flex-wrap">
-                  <span class="font-extrabold">${escapeHtml(destTitle)}</span>
-                  <button type="button" data-action="edit-day-title" data-day-id="${day.id}" class="edit-only no-print p-1 rounded-lg text-zinc-400 hover:text-orange-400 hover:bg-white/10 transition inline-flex items-center justify-center" title="Edit day title"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                </h2>
-                <div id="day-title-edit-${safeDayId}" class="hidden items-center gap-1.5 w-full max-w-md pt-0.5">
-                  <input id="day-title-input-${safeDayId}" type="text" value="${escapeHtml(day.customTitle || '')}" placeholder="Auto: ${escapeHtml(destTitle)} (clear for auto)" class="flex-1 min-w-0 px-2.5 py-1.5 text-sm bg-zinc-950 border border-white/20 rounded-xl text-white focus:outline-none focus:border-orange-400" />
-                  <button type="button" data-action="save-day-title" data-day-id="${day.id}" class="px-2.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold shrink-0">Save</button>
-                  <button type="button" data-action="cancel-day-title" data-day-id="${day.id}" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 text-xs font-semibold shrink-0">Cancel</button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap min-w-0">
+                    <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-[0_0_12px_rgba(249,115,22,0.45)] shrink-0">Day ${dayIdx + 1}</span>
+                    <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-400 leading-tight">${subMetaLabel}${day.stops.length} ${day.stops.length === 1 ? 'activity' : 'activities'}</span>
+                  </div>
+                  <span class="personal-budget-el inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-medium text-zinc-300 shrink-0">
+                    <span class="text-zinc-400">Day Total</span>
+                    <span class="text-zinc-500">·</span>
+                    <span class="font-bold text-teal-300">$${dayEst.toLocaleString()}</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="day-title-display-${safeDayId}" class="text-lg sm:text-xl tracking-tight text-white leading-snug break-words inline-flex items-center gap-1.5 flex-wrap">
+                    <span class="font-extrabold">${escapeHtml(destTitle)}</span>${weekdayFull ? ` <span class="font-light text-zinc-300">· ${escapeHtml(weekdayFull)}</span>` : ''}
+                    <button type="button" data-action="edit-day-title" data-day-id="${day.id}" class="edit-only no-print p-1 rounded-lg text-zinc-400 hover:text-orange-400 hover:bg-white/10 transition inline-flex items-center justify-center" title="Edit day title"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  </h2>
+                  <div id="day-title-edit-${safeDayId}" class="hidden items-center gap-1.5 w-full max-w-md pt-0.5">
+                    <input id="day-title-input-${safeDayId}" type="text" value="${escapeHtml(day.customTitle || '')}" placeholder="Auto: ${escapeHtml(destTitle)} (clear for auto)" class="flex-1 min-w-0 px-2.5 py-1.5 text-sm bg-zinc-950 border border-white/20 rounded-xl text-white focus:outline-none focus:border-orange-400" />
+                    <button type="button" data-action="save-day-title" data-day-id="${day.id}" class="px-2.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold shrink-0">Save</button>
+                    <button type="button" data-action="cancel-day-title" data-day-id="${day.id}" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 text-xs font-semibold shrink-0">Cancel</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -5482,7 +5512,7 @@
     function openTripSettingsModal() {
       const meta = getActiveTripMeta();
       document.getElementById('settings-trip-title').value = meta.title || '';
-      document.getElementById('settings-dates-label').textContent = (meta.datesText || `${state.days.length} Days`).replace(/\s*·\s*\d+\s*(Adults?|Travelers?)\b/i, '');
+      document.getElementById('settings-dates-label').textContent = meta.datesText || `${state.days.length} Days`;
       document.getElementById('settings-travelers').value = meta.travelers || 2;
       document.getElementById('settings-budget').value = Number(state.totalBudgetUsd) || 0;
       openModal('modal-trip-settings');
@@ -5503,7 +5533,7 @@
           saveState();
           renderAll();
           const updatedMeta = getActiveTripMeta();
-          document.getElementById('settings-dates-label').textContent = (updatedMeta.datesText || `${state.days.length} Days`).replace(/\s*·\s*\d+\s*(Adults?|Travelers?)\b/i, '');
+          document.getElementById('settings-dates-label').textContent = updatedMeta.datesText || `${state.days.length} Days`;
           showToast('Trip dates updated');
         }
       });
@@ -7154,20 +7184,7 @@
       const f = e.target.files?.[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
-        const rawUrl = String(r.result || '');
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, 1000 / Math.max(img.width, 1));
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          applyNtCoverPreview(canvas.toDataURL('image/jpeg', 0.75));
-        };
-        img.onerror = () => applyNtCoverPreview(rawUrl);
-        img.src = rawUrl;
-      };
+      r.onload = () => applyNtCoverPreview(String(r.result || ''));
       r.readAsDataURL(f);
     });
 
@@ -7524,18 +7541,10 @@
       const newState = buildBlankTripState(meta);
       tripsRegistry.push(meta);
       saveTripsRegistry(tripsRegistry);
-      try {
-        localStorage.setItem(getTripStorageKey(id), JSON.stringify(newState));
-      } catch (err) {
-        try {
-          const slimState = { ...newState, tripMeta: { ...newState.tripMeta, coverBg: (typeof newState.tripMeta?.coverBg === 'string' && newState.tripMeta.coverBg.startsWith('data:')) ? '0' : newState.tripMeta?.coverBg } };
-          localStorage.setItem(getTripStorageKey(id), JSON.stringify(slimState));
-        } catch (err2) {}
-      }
+      try { localStorage.setItem(getTripStorageKey(id), JSON.stringify(newState)); } catch (err) {}
       e.target.reset();
       ntCoverDataUrl = '';
       enterTrip(id);
-      if (typeof pushRemoteState === 'function') pushRemoteState();
       closeModal('modal-trips');
       if (!currentAuthUser) {
         setTimeout(() => showToast('Trip created! Sign in anytime to sync & share.'), 350);
@@ -9474,7 +9483,7 @@
 
 
     // Splash Screen dismissal & Automatic Build Version Update Checker
-    const APP_BUILD_VERSION = '20261213-2030';
+    const APP_BUILD_VERSION = '20261213-0845';
     (function initSplashAndAutoUpdate() {
       const splash = document.getElementById('app-splash');
       if (splash) {
@@ -9643,7 +9652,7 @@
           data: { trips: cleanList, activeTripId, updatedAt: new Date().toISOString() },
           updated_by: currentAuthUser.email || 'user',
           updated_at: new Date().toISOString()
-        });
+        }).then(r => { if (r && r.error) { console.error('Trip list sync failed', r.error); showToast('Trip list sync failed: ' + r.error.message); } });
       } catch (e) {}
     }
 
@@ -9656,6 +9665,16 @@
         const { data } = await client.from('trip_rooms').select('data').eq('id', 'gt_user_trips_' + user.id).maybeSingle();
         const cloudTrips = Array.isArray(data?.data?.trips) ? data.data.trips.filter(t => t && t.id && !t.isDefault) : [];
         const localTrips = loadTripsRegistry().filter(t => t && t.id && !t.isDefault);
+        for (const t of localTrips) {
+          if (cloudTrips.some(c => c.id === t.id)) continue;
+          try {
+            const d = JSON.parse(localStorage.getItem(getTripStorageKey(t.id)) || 'null');
+            if (d && Array.isArray(d.days)) {
+              const { data: ex } = await client.from('trip_rooms').select('id').eq('id', t.id).maybeSingle();
+              if (!ex) await client.from('trip_rooms').upsert({ id: t.id, data: d, updated_by: makeUpdatedBy(user.email || 'user'), updated_at: new Date().toISOString() });
+            }
+          } catch (e) {}
+        }
         const mergedMap = new Map();
         cloudTrips.forEach(t => mergedMap.set(t.id, t));
         localTrips.forEach(t => mergedMap.set(t.id, { ...(mergedMap.get(t.id) || {}), ...t }));
@@ -9674,7 +9693,7 @@
           if (!merged.some(t => t.id === activeTripId)) {
             activeTripId = merged[0].id;
             setActiveTripId(activeTripId);
-            state = loadState();
+            state = loadStateForTrip(activeTripId);
           }
           if (localTrips.length > cloudTrips.length) await pushUserRegistryToCloud(merged);
           renderHomeTrips();
@@ -9687,6 +9706,8 @@
         cloudRegSyncInFlight = false;
       }
     }
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && currentAuthUser) syncUserRegistryFromCloud(currentAuthUser); });
 
     document.getElementById('btn-prof-export-backup')?.addEventListener('click', () => {
       const reg = loadTripsRegistry();
@@ -9727,7 +9748,7 @@
           tripsRegistry = nextReg;
           activeTripId = parsed.activeTripId && map.has(parsed.activeTripId) ? parsed.activeTripId : nextReg[0].id;
           setActiveTripId(activeTripId);
-          state = loadState();
+          state = loadStateForTrip(activeTripId);
           renderHomeTrips();
           renderAll();
           closeModal('modal-profile-settings');
